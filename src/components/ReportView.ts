@@ -1004,6 +1004,14 @@ function qualityPages(input: ReportInput): Page[] {
         + 'a large RMSE that is mostly bias is a systematic offset between the sensors, and the '
         + 'two call for different responses.',
       ),
+      note(
+        'Read the per-zone rows, not the All-zones row. The pooled correlation is computed '
+        + 'across zones whose means are far apart, so it is dominated by the fact that forest '
+        + 'is greener than bare dune — something the two sensors would agree on even if '
+        + 'neither tracked a single zone through time. The per-zone correlations are the ones '
+        + 'that say whether the two instruments follow the same year-to-year movement, and they '
+        + 'are the weaker figures.',
+      ),
     );
   }
 

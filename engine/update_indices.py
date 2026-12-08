@@ -38,6 +38,16 @@ HARMONISE = True                           # Roy et al. (2016) TM/ETM+ -> OLI co
 EDGE_BUFFER_M = -30                        # shrink zones by one pixel to avoid mixed edge pixels
 CRS = "EPSG:32637"                         # Landsat grid (UTM 37N, negative northings)
 LOW_QUALITY = 0.7                          # valid-pixel fraction below which a year is flagged
+# Floor below which a zone-year mean is published as null instead of a number.
+#
+# This is not a change to the flagging rule above, which stays "flagged, shown
+# and never dropped". It is a floor underneath it, for the case where there is no
+# value left to flag. Central Dune's 2001 LST was published as 20.12 C -- against
+# 30 to 42 C in every other year -- computed from 9 valid pixels out of 1,666,
+# a 0.55% share. Those survivors are cloud-edge residue, and cloud tops are cold,
+# so the figure is a measurement of cloud. A mean over 0.55% of a zone is not a
+# low-quality estimate of that zone; it is not an estimate of that zone at all.
+MIN_VALID_FRACTION = 0.05
 REHAB_RISE = 0.1                           # NDVI a zone must gain above its minimum to count
 REHAB_SUSTAIN = 2                          # ...and hold for this many consecutive years
 BASELINE_YEARS = (2000, 2012)              # pre-mining reference window for the baseline ratio
@@ -114,6 +124,18 @@ def init():
             "https://www.googleapis.com/auth/cloud-platform",
         ])
     ee.Initialize(creds, project=project)
+
+
+def below_valid_floor(mean, valid, total):
+    """Is this zone-year mean computed from too little of the zone to mean anything?
+
+    True only when a mean exists and the valid share is under MIN_VALID_FRACTION.
+    A missing mean is already absent and needs no floor; a zone with no pixels at
+    all is a different problem and is not reported as a floor breach.
+    """
+    if mean is None or not total:
+        return False
+    return (valid / total) < MIN_VALID_FRACTION
 
 
 def load_geojson(name):
@@ -870,16 +892,40 @@ def main(mode):
     print(f"zone statistics: {len(years)} years x {zones_raw.size().getInfo()} zones")
     feats = fetch_year_stats(landsat, land, region, zones, years)
     rows = []
+    withheld = []
     for f in feats:
         p = f["properties"]
         for idx in INDICES:
+            valid = int(p.get(f"{idx}_count") or 0)
+            total = int(p.get("total_count") or 0)
+            mean = p.get(f"{idx}_mean")
+            sd = p.get(f"{idx}_stdDev")
+            fraction = (valid / total) if total else 0.0
+            below_floor = below_valid_floor(mean, valid, total)
+            if below_floor:
+                withheld.append({
+                    "zoneId": p["zone_id"], "index": idx, "year": int(p["year"]),
+                    "validPixels": valid, "totalPixels": total,
+                    "validFraction": round(fraction, 5),
+                    "discardedMean": round(mean, 4),
+                })
+                mean, sd = None, None
             rows.append({
                 "zoneId": p["zone_id"], "zoneType": p.get("type"), "year": int(p["year"]),
-                "index": idx, "mean": p.get(f"{idx}_mean"), "sd": p.get(f"{idx}_stdDev"),
-                "validPixels": int(p.get(f"{idx}_count") or 0),
-                "totalPixels": int(p.get("total_count") or 0),
+                "index": idx, "mean": mean, "sd": sd,
+                "validPixels": valid,
+                "totalPixels": total,
                 "nScenes": int(p.get("n_scenes") or 0),
+                # Recorded per row so the app can say why a value is absent
+                # rather than rendering an unexplained gap.
+                "belowValidFloor": below_floor,
             })
+    if withheld:
+        print(f"withheld {len(withheld)} zone-year means below "
+              f"{MIN_VALID_FRACTION:.0%} valid pixels:")
+        for w in withheld:
+            print(f"   {w['index']:<5} {w['zoneId']:<16} {w['year']}  "
+                  f"{w['validFraction']:.2%} valid  (discarded mean {w['discardedMean']})")
     rows.sort(key=lambda r: (r["zoneId"], r["index"], r["year"]))
 
     # ---- CHIRPS season rainfall & anomalies ----
@@ -1013,6 +1059,14 @@ def main(mode):
         "harmonisedToOLI": HARMONISE,
         "edgeBufferM": EDGE_BUFFER_M,
         "lowQualityThreshold": LOW_QUALITY,
+        "minValidFraction": MIN_VALID_FRACTION,
+        "minValidFractionNote": (
+            f"A zone-year whose valid-pixel share falls below {MIN_VALID_FRACTION:.0%} is "
+            "published with a null mean rather than a number. Between that floor and "
+            f"{LOW_QUALITY:.0%} the value is flagged, shown and never dropped. The floor "
+            "exists because a mean over a fraction of a per cent of a zone measures the "
+            "surviving pixels -- typically cloud edge, which is cold -- and not the zone."),
+        "withheldBelowFloor": withheld,
         "collection": [COLLECTIONS[k] for k in ("LT05", "LE07", "LC08", "LC09") if k != "LE07" or USE_L7],
         "palette": ["#" + c for c in VEG_PALETTE],
         "palettes": palettes,

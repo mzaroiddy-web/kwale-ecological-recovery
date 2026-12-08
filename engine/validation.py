@@ -164,4 +164,41 @@ def data_quality(rows, indices, low_quality):
         "note": ("Valid-pixel share is the mean across zones and indices for that year. "
                  "A year below the threshold is flagged, shown and never dropped."),
         "rows": out,
+        "coverageCeiling": coverage_ceiling(rows, indices),
     }
+
+
+def coverage_ceiling(rows, indices):
+    """The best valid-pixel share each zone and index ever achieves.
+
+    This separates weather from a hole in the source data, which the per-year
+    share alone cannot. A zone whose NDVI reaches 100% in good years but whose
+    LST never exceeds about a third is not a cloudy zone: the USGS Collection 2
+    Level-2 surface-temperature band simply has no data over most of it, in every
+    scene, before any cloud mask is applied. Published so that a persistently low
+    thermal share is read as a coverage gap rather than as cloud.
+    """
+    best = {}
+    for r in rows:
+        if r["index"] not in indices:
+            continue
+        total = r.get("totalPixels") or 0
+        if not total:
+            continue
+        frac = (r.get("validPixels") or 0) / total
+        key = (r["zoneId"], r["index"])
+        if frac > best.get(key, -1):
+            best[key] = frac
+
+    out = {}
+    for (zid, index), frac in best.items():
+        out.setdefault(zid, {})[index] = _round(100.0 * frac, 2)
+    for zid, per_index in out.items():
+        # Flag an index whose ceiling sits far below the best index for that
+        # zone: that difference is structural, not seasonal.
+        ceiling = max(per_index.values())
+        per_index["structuralGap"] = sorted(
+            i for i, v in per_index.items()
+            if i != "structuralGap" and ceiling - v > 40.0
+        )
+    return out

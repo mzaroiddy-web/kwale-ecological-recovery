@@ -1,190 +1,262 @@
 {
+ "collection": "UCSB-CHC/CHIRPS/V3/PENTAD",
+ "version": "3.0",
+ "citation": "Climate Hazards Center Infrared Precipitation with Stations version 3, doi:10.15780/G2JQ0P (2025)",
  "baselineYears": [
   1991,
   2020
  ],
+ "season": {
+  "startMonth": 10,
+  "endMonth": 3,
+  "label": "October (previous year) - March"
+ },
+ "latestCoveredDate": "2026-10-30",
+ "preliminarySeason": 2026,
+ "excludedSeasons": [],
  "rows": [
   {
    "year": 2000,
-   "rainfallMm": 1294.4,
-   "climMm": 1441.9,
-   "anomalyPct": -10.24,
-   "regime": "Below Normal"
+   "seasonLabel": "Oct 1999 - Mar 2000",
+   "rainfallMm": 367.9,
+   "climMm": 500.6,
+   "anomalyPct": -26.51,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2001,
-   "rainfallMm": 1105.1,
-   "climMm": 1441.9,
-   "anomalyPct": -23.36,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2000 - Mar 2001",
+   "rainfallMm": 385.8,
+   "climMm": 500.6,
+   "anomalyPct": -22.94,
+   "regime": "Dry",
+   "preliminary": false
   },
   {
    "year": 2002,
-   "rainfallMm": 1431.2,
-   "climMm": 1441.9,
-   "anomalyPct": -0.75,
-   "regime": "Near Normal"
+   "seasonLabel": "Oct 2001 - Mar 2002",
+   "rainfallMm": 429.5,
+   "climMm": 500.6,
+   "anomalyPct": -14.21,
+   "regime": "Below Normal",
+   "preliminary": false
   },
   {
    "year": 2003,
-   "rainfallMm": 1042.8,
-   "climMm": 1441.9,
-   "anomalyPct": -27.68,
-   "regime": "Severe Drought"
+   "seasonLabel": "Oct 2002 - Mar 2003",
+   "rainfallMm": 535.1,
+   "climMm": 500.6,
+   "anomalyPct": 6.88,
+   "regime": "Slightly Wet",
+   "preliminary": false
   },
   {
    "year": 2004,
-   "rainfallMm": 1047.8,
-   "climMm": 1441.9,
-   "anomalyPct": -27.34,
-   "regime": "Severe Drought"
+   "seasonLabel": "Oct 2003 - Mar 2004",
+   "rainfallMm": 380.8,
+   "climMm": 500.6,
+   "anomalyPct": -23.92,
+   "regime": "Dry",
+   "preliminary": false
   },
   {
    "year": 2005,
-   "rainfallMm": 1087.7,
-   "climMm": 1441.9,
-   "anomalyPct": -24.57,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2004 - Mar 2005",
+   "rainfallMm": 452.3,
+   "climMm": 500.6,
+   "anomalyPct": -9.65,
+   "regime": "Below Normal",
+   "preliminary": false
   },
   {
    "year": 2006,
-   "rainfallMm": 1949.1,
-   "climMm": 1441.9,
-   "anomalyPct": 35.17,
-   "regime": "Very Wet (El Ni\u00f1o / pIOD)"
+   "seasonLabel": "Oct 2005 - Mar 2006",
+   "rainfallMm": 338.6,
+   "climMm": 500.6,
+   "anomalyPct": -32.37,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2007,
-   "rainfallMm": 1601.3,
-   "climMm": 1441.9,
-   "anomalyPct": 11.05,
-   "regime": "Moderately Wet"
+   "seasonLabel": "Oct 2006 - Mar 2007",
+   "rainfallMm": 812.9,
+   "climMm": 500.6,
+   "anomalyPct": 62.38,
+   "regime": "Very Wet",
+   "preliminary": false
   },
   {
    "year": 2008,
-   "rainfallMm": 1246.8,
-   "climMm": 1441.9,
-   "anomalyPct": -13.53,
-   "regime": "Below Normal"
+   "seasonLabel": "Oct 2007 - Mar 2008",
+   "rainfallMm": 389.9,
+   "climMm": 500.6,
+   "anomalyPct": -22.12,
+   "regime": "Dry",
+   "preliminary": false
   },
   {
    "year": 2009,
-   "rainfallMm": 900.3,
-   "climMm": 1441.9,
-   "anomalyPct": -37.56,
-   "regime": "Severe Drought"
+   "seasonLabel": "Oct 2008 - Mar 2009",
+   "rainfallMm": 313.0,
+   "climMm": 500.6,
+   "anomalyPct": -37.47,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2010,
-   "rainfallMm": 1314.2,
-   "climMm": 1441.9,
-   "anomalyPct": -8.86,
-   "regime": "Below Normal"
+   "seasonLabel": "Oct 2009 - Mar 2010",
+   "rainfallMm": 549.6,
+   "climMm": 500.6,
+   "anomalyPct": 9.79,
+   "regime": "Slightly Wet",
+   "preliminary": false
   },
   {
    "year": 2011,
-   "rainfallMm": 1104.0,
-   "climMm": 1441.9,
-   "anomalyPct": -23.44,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2010 - Mar 2011",
+   "rainfallMm": 233.7,
+   "climMm": 500.6,
+   "anomalyPct": -53.32,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2012,
-   "rainfallMm": 1007.7,
-   "climMm": 1441.9,
-   "anomalyPct": -30.11,
-   "regime": "Severe Drought"
+   "seasonLabel": "Oct 2011 - Mar 2012",
+   "rainfallMm": 417.3,
+   "climMm": 500.6,
+   "anomalyPct": -16.64,
+   "regime": "Dry",
+   "preliminary": false
   },
   {
    "year": 2013,
-   "rainfallMm": 1418.4,
-   "climMm": 1441.9,
-   "anomalyPct": -1.63,
-   "regime": "Near Normal"
+   "seasonLabel": "Oct 2012 - Mar 2013",
+   "rainfallMm": 425.7,
+   "climMm": 500.6,
+   "anomalyPct": -14.97,
+   "regime": "Below Normal",
+   "preliminary": false
   },
   {
    "year": 2014,
-   "rainfallMm": 1567.4,
-   "climMm": 1441.9,
-   "anomalyPct": 8.7,
-   "regime": "Slightly Wet"
+   "seasonLabel": "Oct 2013 - Mar 2014",
+   "rainfallMm": 468.4,
+   "climMm": 500.6,
+   "anomalyPct": -6.42,
+   "regime": "Below Normal",
+   "preliminary": false
   },
   {
    "year": 2015,
-   "rainfallMm": 1667.3,
-   "climMm": 1441.9,
-   "anomalyPct": 15.63,
-   "regime": "Moderately Wet"
+   "seasonLabel": "Oct 2014 - Mar 2015",
+   "rainfallMm": 680.2,
+   "climMm": 500.6,
+   "anomalyPct": 35.88,
+   "regime": "Very Wet",
+   "preliminary": false
   },
   {
    "year": 2016,
-   "rainfallMm": 1134.8,
-   "climMm": 1441.9,
-   "anomalyPct": -21.3,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2015 - Mar 2016",
+   "rainfallMm": 405.0,
+   "climMm": 500.6,
+   "anomalyPct": -19.09,
+   "regime": "Dry",
+   "preliminary": false
   },
   {
    "year": 2017,
-   "rainfallMm": 1742.2,
-   "climMm": 1441.9,
-   "anomalyPct": 20.82,
-   "regime": "Moderately Wet"
+   "seasonLabel": "Oct 2016 - Mar 2017",
+   "rainfallMm": 305.9,
+   "climMm": 500.6,
+   "anomalyPct": -38.9,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2018,
-   "rainfallMm": 2082.2,
-   "climMm": 1441.9,
-   "anomalyPct": 44.41,
-   "regime": "Very Wet (El Ni\u00f1o / pIOD)"
+   "seasonLabel": "Oct 2017 - Mar 2018",
+   "rainfallMm": 683.2,
+   "climMm": 500.6,
+   "anomalyPct": 36.48,
+   "regime": "Very Wet",
+   "preliminary": false
   },
   {
    "year": 2019,
-   "rainfallMm": 2175.8,
-   "climMm": 1441.9,
-   "anomalyPct": 50.89,
-   "regime": "Very Wet (El Ni\u00f1o / pIOD)"
+   "seasonLabel": "Oct 2018 - Mar 2019",
+   "rainfallMm": 444.9,
+   "climMm": 500.6,
+   "anomalyPct": -11.13,
+   "regime": "Below Normal",
+   "preliminary": false
   },
   {
    "year": 2020,
-   "rainfallMm": 2153.9,
-   "climMm": 1441.9,
-   "anomalyPct": 49.38,
-   "regime": "Very Wet (El Ni\u00f1o / pIOD)"
+   "seasonLabel": "Oct 2019 - Mar 2020",
+   "rainfallMm": 1079.7,
+   "climMm": 500.6,
+   "anomalyPct": 115.67,
+   "regime": "Very Wet",
+   "preliminary": false
   },
   {
    "year": 2021,
-   "rainfallMm": 1128.3,
-   "climMm": 1441.9,
-   "anomalyPct": -21.75,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2020 - Mar 2021",
+   "rainfallMm": 575.2,
+   "climMm": 500.6,
+   "anomalyPct": 14.9,
+   "regime": "Wet",
+   "preliminary": false
   },
   {
    "year": 2022,
-   "rainfallMm": 1208.6,
-   "climMm": 1441.9,
-   "anomalyPct": -16.18,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2021 - Mar 2022",
+   "rainfallMm": 490.8,
+   "climMm": 500.6,
+   "anomalyPct": -1.95,
+   "regime": "Near Normal",
+   "preliminary": false
   },
   {
    "year": 2023,
-   "rainfallMm": 2094.7,
-   "climMm": 1441.9,
-   "anomalyPct": 45.27,
-   "regime": "Very Wet (El Ni\u00f1o / pIOD)"
+   "seasonLabel": "Oct 2022 - Mar 2023",
+   "rainfallMm": 316.7,
+   "climMm": 500.6,
+   "anomalyPct": -36.74,
+   "regime": "Very Dry",
+   "preliminary": false
   },
   {
    "year": 2024,
-   "rainfallMm": 1147.8,
-   "climMm": 1441.9,
-   "anomalyPct": -20.4,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2023 - Mar 2024",
+   "rainfallMm": 1203.9,
+   "climMm": 500.6,
+   "anomalyPct": 140.49,
+   "regime": "Very Wet",
+   "preliminary": false
   },
   {
    "year": 2025,
-   "rainfallMm": 1171.6,
-   "climMm": 1441.9,
-   "anomalyPct": -18.75,
-   "regime": "Moderate Drought"
+   "seasonLabel": "Oct 2024 - Mar 2025",
+   "rainfallMm": 528.9,
+   "climMm": 500.6,
+   "anomalyPct": 5.66,
+   "regime": "Slightly Wet",
+   "preliminary": false
+  },
+  {
+   "year": 2026,
+   "seasonLabel": "Oct 2025 - Mar 2026",
+   "rainfallMm": 537.8,
+   "climMm": 500.6,
+   "anomalyPct": 7.43,
+   "regime": "Slightly Wet",
+   "preliminary": true
   }
  ]
 }

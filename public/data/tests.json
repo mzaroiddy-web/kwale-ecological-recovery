@@ -1,0 +1,1177 @@
+{
+ "caveat": "Years are treated as replicates; temporal autocorrelation inflates significance.",
+ "alpha": 0.05,
+ "zonesTested": [
+  "buda_forest",
+  "bumamani",
+  "central_dune",
+  "gongoni_forest",
+  "mine",
+  "north_dune",
+  "south_dune",
+  "tsf"
+ ],
+ "scope": "Zones are compared on their yearly zonal means. Correlations use the study-area mean per year, and rainfall is the October-March season total.",
+ "excluded": {
+  "pairs": [
+   [
+    "NDVI",
+    "SAVI"
+   ]
+  ],
+  "reason": "NDVI and SAVI are two formulas over the same red and NIR bands, so they are correlated by construction. Their correlation is an algebraic consequence, not a finding."
+ },
+ "perIndex": {
+  "NDVI": {
+   "zones": [
+    "buda_forest",
+    "bumamani",
+    "central_dune",
+    "gongoni_forest",
+    "mine",
+    "north_dune",
+    "south_dune",
+    "tsf"
+   ],
+   "yearsPerZone": {
+    "buda_forest": 26,
+    "bumamani": 26,
+    "central_dune": 24,
+    "gongoni_forest": 27,
+    "mine": 27,
+    "north_dune": 23,
+    "south_dune": 27,
+    "tsf": 26
+   },
+   "kruskalWallis": {
+    "test": "Kruskal-Wallis",
+    "k": 8,
+    "n": 206,
+    "statistic": 127.1245,
+    "p": 0.0,
+    "effectSize": 0.6201,
+    "effectSizeName": "epsilon-squared",
+    "significant": true
+   },
+   "dunn": {
+    "adjustment": "Holm",
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 1.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 7.864e-05
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 2.28e-06
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.17463729
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 0.79736183
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 0.48143417
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 0.00010857
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 3.22e-06
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 0.19540529
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 0.20310663
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.79833422
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.8284248
+     }
+    ],
+    "letters": {
+     "buda_forest": "a",
+     "bumamani": "b",
+     "central_dune": "b",
+     "gongoni_forest": "a",
+     "mine": "b",
+     "north_dune": "b",
+     "south_dune": "b",
+     "tsf": "b"
+    },
+    "note": "Zones sharing a letter were not distinguishable at alpha = 0.05. Sharing a letter is a failure to detect a difference, not evidence that two zones are the same."
+   },
+   "anova": {
+    "test": "One-way ANOVA",
+    "k": 8,
+    "n": 206,
+    "statistic": 35.3243,
+    "p": 0.0,
+    "effectSize": 0.5553,
+    "effectSizeName": "eta-squared",
+    "significant": true
+   },
+   "tukeyHsd": {
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 0.99999998
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 2.4e-07
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 1e-08
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 0.99428399
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.08002369
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 0.99999994
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 0.34205989
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 0.3333661
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 0.00905506
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 0.98673982
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 0.06683705
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 0.84694399
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 3.4e-07
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 1e-08
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 0.14277736
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 0.99759779
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 1.709e-05
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.47760499
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 0.29280006
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.00032721
+     }
+    ],
+    "note": "Reported for comparison with the thesis's parametric numbers. ANOVA and Tukey assume normal residuals and equal variances across zones, which zone-year means do not reliably satisfy."
+   }
+  },
+  "SAVI": {
+   "zones": [
+    "buda_forest",
+    "bumamani",
+    "central_dune",
+    "gongoni_forest",
+    "mine",
+    "north_dune",
+    "south_dune",
+    "tsf"
+   ],
+   "yearsPerZone": {
+    "buda_forest": 26,
+    "bumamani": 26,
+    "central_dune": 24,
+    "gongoni_forest": 27,
+    "mine": 27,
+    "north_dune": 23,
+    "south_dune": 27,
+    "tsf": 26
+   },
+   "kruskalWallis": {
+    "test": "Kruskal-Wallis",
+    "k": 8,
+    "n": 206,
+    "statistic": 123.9162,
+    "p": 0.0,
+    "effectSize": 0.6045,
+    "effectSizeName": "epsilon-squared",
+    "significant": true
+   },
+   "dunn": {
+    "adjustment": "Holm",
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 1.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 0.00019672
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 6.38e-06
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.25153615
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 0.98536961
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 0.2662773
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 0.98536961
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 0.00011746
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 3.35e-06
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 0.25153615
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 0.16504854
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.98536961
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.77476142
+     }
+    ],
+    "letters": {
+     "buda_forest": "a",
+     "bumamani": "b",
+     "central_dune": "b",
+     "gongoni_forest": "a",
+     "mine": "b",
+     "north_dune": "b",
+     "south_dune": "b",
+     "tsf": "b"
+    },
+    "note": "Zones sharing a letter were not distinguishable at alpha = 0.05. Sharing a letter is a failure to detect a difference, not evidence that two zones are the same."
+   },
+   "anova": {
+    "test": "One-way ANOVA",
+    "k": 8,
+    "n": 206,
+    "statistic": 35.6535,
+    "p": 0.0,
+    "effectSize": 0.5576,
+    "effectSizeName": "eta-squared",
+    "significant": true
+   },
+   "tukeyHsd": {
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 1.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 2.3e-07
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 0.99266813
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.07659296
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 0.37474373
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 0.41405274
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 0.0076584
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 0.99512208
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 0.07065907
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 0.91259566
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 2.4e-07
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.0
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 0.09030748
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 0.99546723
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 2.928e-05
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.399766
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 0.47565261
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.00070564
+     }
+    ],
+    "note": "Reported for comparison with the thesis's parametric numbers. ANOVA and Tukey assume normal residuals and equal variances across zones, which zone-year means do not reliably satisfy."
+   }
+  },
+  "LST": {
+   "zones": [
+    "buda_forest",
+    "bumamani",
+    "central_dune",
+    "gongoni_forest",
+    "mine",
+    "north_dune",
+    "south_dune",
+    "tsf"
+   ],
+   "yearsPerZone": {
+    "buda_forest": 26,
+    "bumamani": 26,
+    "central_dune": 24,
+    "gongoni_forest": 27,
+    "mine": 27,
+    "north_dune": 23,
+    "south_dune": 27,
+    "tsf": 25
+   },
+   "kruskalWallis": {
+    "test": "Kruskal-Wallis",
+    "k": 8,
+    "n": 205,
+    "statistic": 103.595,
+    "p": 0.0,
+    "effectSize": 0.5078,
+    "effectSizeName": "epsilon-squared",
+    "significant": true
+   },
+   "dunn": {
+    "adjustment": "Holm",
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 6.1e-07
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 1.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 0.00033458
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 4.9e-07
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.00609742
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 1e-08
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.08734303
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 0.01479029
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 2.152e-05
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 0.69331816
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 0.52995095
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 0.00579641
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 1.967e-05
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.05796522
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 0.02063024
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 1.0
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.56169438
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 0.00302429
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.56169438
+     }
+    ],
+    "letters": {
+     "buda_forest": "a",
+     "bumamani": "bc",
+     "central_dune": "bcd",
+     "gongoni_forest": "ae",
+     "mine": "bd",
+     "north_dune": "c",
+     "south_dune": "bcd",
+     "tsf": "de"
+    },
+    "note": "Zones sharing a letter were not distinguishable at alpha = 0.05. Sharing a letter is a failure to detect a difference, not evidence that two zones are the same."
+   },
+   "anova": {
+    "test": "One-way ANOVA",
+    "k": 8,
+    "n": 205,
+    "statistic": 24.4559,
+    "p": 0.0,
+    "effectSize": 0.465,
+    "effectSizeName": "eta-squared",
+    "significant": true
+   },
+   "tukeyHsd": {
+    "pairs": [
+     {
+      "a": "buda_forest",
+      "b": "bumamani",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "central_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "gongoni_forest",
+      "p": 0.9801138
+     },
+     {
+      "a": "buda_forest",
+      "b": "mine",
+      "p": 3.87e-05
+     },
+     {
+      "a": "buda_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "south_dune",
+      "p": 0.0
+     },
+     {
+      "a": "buda_forest",
+      "b": "tsf",
+      "p": 0.00060449
+     },
+     {
+      "a": "bumamani",
+      "b": "central_dune",
+      "p": 0.44289404
+     },
+     {
+      "a": "bumamani",
+      "b": "gongoni_forest",
+      "p": 0.0
+     },
+     {
+      "a": "bumamani",
+      "b": "mine",
+      "p": 0.00147137
+     },
+     {
+      "a": "bumamani",
+      "b": "north_dune",
+      "p": 0.99091553
+     },
+     {
+      "a": "bumamani",
+      "b": "south_dune",
+      "p": 0.35980351
+     },
+     {
+      "a": "bumamani",
+      "b": "tsf",
+      "p": 0.00022238
+     },
+     {
+      "a": "central_dune",
+      "b": "gongoni_forest",
+      "p": 4.8e-07
+     },
+     {
+      "a": "central_dune",
+      "b": "mine",
+      "p": 0.52187002
+     },
+     {
+      "a": "central_dune",
+      "b": "north_dune",
+      "p": 0.09605761
+     },
+     {
+      "a": "central_dune",
+      "b": "south_dune",
+      "p": 1.0
+     },
+     {
+      "a": "central_dune",
+      "b": "tsf",
+      "p": 0.22716543
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "mine",
+      "p": 0.00179837
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "north_dune",
+      "p": 0.0
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "south_dune",
+      "p": 2.7e-07
+     },
+     {
+      "a": "gongoni_forest",
+      "b": "tsf",
+      "p": 0.01647688
+     },
+     {
+      "a": "mine",
+      "b": "north_dune",
+      "p": 7.632e-05
+     },
+     {
+      "a": "mine",
+      "b": "south_dune",
+      "p": 0.52874921
+     },
+     {
+      "a": "mine",
+      "b": "tsf",
+      "p": 0.99935657
+     },
+     {
+      "a": "north_dune",
+      "b": "south_dune",
+      "p": 0.06539678
+     },
+     {
+      "a": "north_dune",
+      "b": "tsf",
+      "p": 1.01e-05
+     },
+     {
+      "a": "south_dune",
+      "b": "tsf",
+      "p": 0.22544911
+     }
+    ],
+    "note": "Reported for comparison with the thesis's parametric numbers. ANOVA and Tukey assume normal residuals and equal variances across zones, which zone-year means do not reliably satisfy."
+   }
+  }
+ },
+ "correlations": [
+  {
+   "x": "LST",
+   "y": "NDVI",
+   "years": [
+    2000,
+    2026
+   ],
+   "spearman": {
+    "method": "spearman",
+    "n": 27,
+    "r": -0.4219,
+    "p": 0.02839636,
+    "rSquared": 0.178,
+    "significant": true
+   },
+   "pearson": {
+    "method": "pearson",
+    "n": 27,
+    "r": -0.3823,
+    "p": 0.04906594,
+    "rSquared": 0.1462,
+    "significant": true
+   }
+  },
+  {
+   "x": "LST",
+   "y": "SAVI",
+   "years": [
+    2000,
+    2026
+   ],
+   "spearman": {
+    "method": "spearman",
+    "n": 27,
+    "r": -0.4689,
+    "p": 0.01362638,
+    "rSquared": 0.2198,
+    "significant": true
+   },
+   "pearson": {
+    "method": "pearson",
+    "n": 27,
+    "r": -0.4468,
+    "p": 0.01946378,
+    "rSquared": 0.1996,
+    "significant": true
+   }
+  },
+  {
+   "x": "rainfall",
+   "y": "NDVI",
+   "years": [
+    2000,
+    2026
+   ],
+   "spearman": {
+    "method": "spearman",
+    "n": 27,
+    "r": -0.0781,
+    "p": 0.69843922,
+    "rSquared": 0.0061,
+    "significant": false
+   },
+   "pearson": {
+    "method": "pearson",
+    "n": 27,
+    "r": -0.1614,
+    "p": 0.42118522,
+    "rSquared": 0.0261,
+    "significant": false
+   }
+  },
+  {
+   "x": "rainfall",
+   "y": "SAVI",
+   "years": [
+    2000,
+    2026
+   ],
+   "spearman": {
+    "method": "spearman",
+    "n": 27,
+    "r": 0.0995,
+    "p": 0.62142003,
+    "rSquared": 0.0099,
+    "significant": false
+   },
+   "pearson": {
+    "method": "pearson",
+    "n": 27,
+    "r": 0.0147,
+    "p": 0.94216068,
+    "rSquared": 0.0002,
+    "significant": false
+   }
+  },
+  {
+   "x": "rainfall",
+   "y": "LST",
+   "years": [
+    2000,
+    2026
+   ],
+   "spearman": {
+    "method": "spearman",
+    "n": 27,
+    "r": -0.265,
+    "p": 0.18167056,
+    "rSquared": 0.0702,
+    "significant": false
+   },
+   "pearson": {
+    "method": "pearson",
+    "n": 27,
+    "r": -0.1494,
+    "p": 0.45695469,
+    "rSquared": 0.0223,
+    "significant": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "sensor": "COPERNICUS/S2_SR_HARMONIZED",
+ "startYear": 2018,
+ "biasDirection": "Sentinel-2 minus Landsat: a positive bias means Sentinel-2 reads higher",
+ "note": "Sentinel-2 is an independent sensor at 10 m over the same January-March season, not ground truth. Agreement shows the two instruments measure the same surface; it is not a classification accuracy assessment.",
+ "indices": [
+  "NDVI",
+  "SAVI"
+ ],
+ "perIndex": {
+  "NDVI": {
+   "perZone": {
+    "buda_forest": {
+     "n": 9,
+     "r": 0.1691,
+     "rSquared": 0.0286,
+     "rmse": 0.04198,
+     "meanBias": -0.02941,
+     "sdDiff": 0.02996,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "bumamani": {
+     "n": 9,
+     "r": 0.9576,
+     "rSquared": 0.9169,
+     "rmse": 0.07367,
+     "meanBias": -0.06034,
+     "sdDiff": 0.04227,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "central_dune": {
+     "n": 9,
+     "r": 0.9916,
+     "rSquared": 0.9834,
+     "rmse": 0.07643,
+     "meanBias": -0.07457,
+     "sdDiff": 0.01676,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "gongoni_forest": {
+     "n": 9,
+     "r": 0.5485,
+     "rSquared": 0.3008,
+     "rmse": 0.02738,
+     "meanBias": 0.00334,
+     "sdDiff": 0.02717,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "mine": {
+     "n": 9,
+     "r": 0.986,
+     "rSquared": 0.9722,
+     "rmse": 0.10466,
+     "meanBias": -0.10037,
+     "sdDiff": 0.02969,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "north_dune": {
+     "n": 9,
+     "r": 0.977,
+     "rSquared": 0.9545,
+     "rmse": 0.10367,
+     "meanBias": -0.09801,
+     "sdDiff": 0.03379,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "south_dune": {
+     "n": 9,
+     "r": 0.8222,
+     "rSquared": 0.6759,
+     "rmse": 0.13142,
+     "meanBias": -0.11739,
+     "sdDiff": 0.0591,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "tsf": {
+     "n": 9,
+     "r": 0.938,
+     "rSquared": 0.8798,
+     "rmse": 0.07799,
+     "meanBias": -0.07579,
+     "sdDiff": 0.0184,
+     "years": [
+      2018,
+      2026
+     ]
+    }
+   },
+   "overall": {
+    "n": 72,
+    "r": 0.9846,
+    "rSquared": 0.9695,
+    "rmse": 0.08576,
+    "meanBias": -0.06907,
+    "sdDiff": 0.05084
+   }
+  },
+  "SAVI": {
+   "perZone": {
+    "buda_forest": {
+     "n": 9,
+     "r": 0.3882,
+     "rSquared": 0.1507,
+     "rmse": 0.04831,
+     "meanBias": -0.04155,
+     "sdDiff": 0.02464,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "bumamani": {
+     "n": 9,
+     "r": 0.8877,
+     "rSquared": 0.788,
+     "rmse": 0.06123,
+     "meanBias": -0.04736,
+     "sdDiff": 0.0388,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "central_dune": {
+     "n": 9,
+     "r": 0.9928,
+     "rSquared": 0.9857,
+     "rmse": 0.05359,
+     "meanBias": -0.05298,
+     "sdDiff": 0.00804,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "gongoni_forest": {
+     "n": 9,
+     "r": 0.6959,
+     "rSquared": 0.4843,
+     "rmse": 0.0246,
+     "meanBias": -0.01267,
+     "sdDiff": 0.02109,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "mine": {
+     "n": 9,
+     "r": 0.9862,
+     "rSquared": 0.9726,
+     "rmse": 0.07101,
+     "meanBias": -0.0688,
+     "sdDiff": 0.01759,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "north_dune": {
+     "n": 9,
+     "r": 0.9426,
+     "rSquared": 0.8884,
+     "rmse": 0.06718,
+     "meanBias": -0.05964,
+     "sdDiff": 0.03093,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "south_dune": {
+     "n": 9,
+     "r": 0.7623,
+     "rSquared": 0.5811,
+     "rmse": 0.09477,
+     "meanBias": -0.08365,
+     "sdDiff": 0.04454,
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "tsf": {
+     "n": 9,
+     "r": 0.9371,
+     "rSquared": 0.8781,
+     "rmse": 0.04979,
+     "meanBias": -0.04918,
+     "sdDiff": 0.00775,
+     "years": [
+      2018,
+      2026
+     ]
+    }
+   },
+   "overall": {
+    "n": 72,
+    "r": 0.9792,
+    "rSquared": 0.9589,
+    "rmse": 0.06182,
+    "meanBias": -0.05198,
+    "sdDiff": 0.03347
+   }
+  }
+ },
+ "dataQuality": {
+  "lowQualityThreshold": 0.7,
+  "note": "Valid-pixel share is the mean across zones and indices for that year. A year below the threshold is flagged, shown and never dropped.",
+  "rows": [
+   {
+    "year": 2000,
+    "scenes": 1,
+    "validPixelPct": 25.31,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "bumamani",
+     "gongoni_forest",
+     "mine",
+     "north_dune",
+     "south_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2001,
+    "scenes": 4,
+    "validPixelPct": 75.17,
+    "lowQuality": false,
+    "lowQualityZones": [
+     "bumamani",
+     "central_dune",
+     "north_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2002,
+    "scenes": 2,
+    "validPixelPct": 57.46,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "gongoni_forest",
+     "mine",
+     "south_dune"
+    ]
+   },
+   {
+    "year": 2003,
+    "scenes": 3,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2004,
+    "scenes": 3,
+    "validPixelPct": 59.33,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "mine"
+    ]
+   },
+   {
+    "year": 2005,
+    "scenes": 3,
+    "validPixelPct": 93.8,
+    "lowQuality": false,
+    "lowQualityZones": [
+     "bumamani"
+    ]
+   },
+   {
+    "year": 2006,
+    "scenes": 3,
+    "validPixelPct": 86.45,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2007,
+    "scenes": 2,
+    "validPixelPct": 78.75,
+    "lowQuality": false,
+    "lowQualityZones": [
+     "central_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2008,
+    "scenes": 1,
+    "validPixelPct": 44.92,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "central_dune",
+     "mine",
+     "north_dune",
+     "south_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2009,
+    "scenes": 4,
+    "validPixelPct": 73.91,
+    "lowQuality": false,
+    "lowQualityZones": [
+     "buda_forest",
+     "mine",
+     "south_dune"
+    ]
+   },
+   {
+    "year": 2010,
+    "scenes": 4,
+    "validPixelPct": 55.5,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "gongoni_forest",
+     "mine",
+     "south_dune"
+    ]
+   },
+   {
+    "year": 2011,
+    "scenes": 4,
+    "validPixelPct": 96.54,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2012,
+    "scenes": 1,
+    "validPixelPct": 29.02,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "bumamani",
+     "central_dune",
+     "mine",
+     "north_dune",
+     "south_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2013,
+    "scenes": 3,
+    "validPixelPct": 67.44,
+    "lowQuality": true,
+    "lowQualityZones": [
+     "buda_forest",
+     "mine",
+     "north_dune",
+     "south_dune",
+     "tsf"
+    ]
+   },
+   {
+    "year": 2014,
+    "scenes": 6,
+    "validPixelPct": 97.32,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2015,
+    "scenes": 9,
+    "validPixelPct": 98.15,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2016,
+    "scenes": 6,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2017,
+    "scenes": 10,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2018,
+    "scenes": 8,
+    "validPixelPct": 99.45,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2019,
+    "scenes": 9,
+    "validPixelPct": 97.23,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2020,
+    "scenes": 7,
+    "validPixelPct": 99.95,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2021,
+    "scenes": 6,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2022,
+    "scenes": 13,
+    "validPixelPct": 99.31,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2023,
+    "scenes": 17,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2024,
+    "scenes": 10,
+    "validPixelPct": 98.98,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2025,
+    "scenes": 11,
+    "validPixelPct": 100.0,
+    "lowQuality": false,
+    "lowQualityZones": []
+   },
+   {
+    "year": 2026,
+    "scenes": 8,
+    "validPixelPct": 85.32,
+    "lowQuality": false,
+    "lowQualityZones": []
+   }
+  ],
+  "coverageCeiling": {
+   "buda_forest": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "bumamani": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "central_dune": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "gongoni_forest": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "mine": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "north_dune": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "south_dune": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   },
+   "tsf": {
+    "NDVI": 100.0,
+    "SAVI": 100.0,
+    "structuralGap": []
+   }
+  }
+ }
+}

@@ -42,6 +42,145 @@
  "harmonisedToOLI": true,
  "edgeBufferM": -30,
  "lowQualityThreshold": 0.7,
+ "minValidFraction": 0.05,
+ "minValidFractionNote": "A zone-year whose valid-pixel share falls below 5% is published with a null mean rather than a number. Between that floor and 70% the value is flagged, shown and never dropped. The floor exists because a mean over a fraction of a per cent of a zone measures the surviving pixels -- typically cloud edge, which is cold -- and not the zone.",
+ "withheldBelowFloor": [
+  {
+   "zoneId": "tsf",
+   "index": "LST",
+   "year": 2000,
+   "validPixels": 102,
+   "totalPixels": 2419,
+   "validFraction": 0.04217,
+   "discardedMean": 34.1968
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "NDVI",
+   "year": 2001,
+   "validPixels": 44,
+   "totalPixels": 1808,
+   "validFraction": 0.02434,
+   "discardedMean": 0.5755
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "SAVI",
+   "year": 2001,
+   "validPixels": 44,
+   "totalPixels": 1808,
+   "validFraction": 0.02434,
+   "discardedMean": 0.3123
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "LST",
+   "year": 2001,
+   "validPixels": 10,
+   "totalPixels": 1808,
+   "validFraction": 0.00553,
+   "discardedMean": 20.1151
+  },
+  {
+   "zoneId": "north_dune",
+   "index": "NDVI",
+   "year": 2001,
+   "validPixels": 2,
+   "totalPixels": 487,
+   "validFraction": 0.00411,
+   "discardedMean": 0.4853
+  },
+  {
+   "zoneId": "north_dune",
+   "index": "SAVI",
+   "year": 2001,
+   "validPixels": 2,
+   "totalPixels": 487,
+   "validFraction": 0.00411,
+   "discardedMean": 0.2081
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "NDVI",
+   "year": 2008,
+   "validPixels": 43,
+   "totalPixels": 1808,
+   "validFraction": 0.02378,
+   "discardedMean": 0.5677
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "SAVI",
+   "year": 2008,
+   "validPixels": 43,
+   "totalPixels": 1808,
+   "validFraction": 0.02378,
+   "discardedMean": 0.2826
+  },
+  {
+   "zoneId": "central_dune",
+   "index": "LST",
+   "year": 2008,
+   "validPixels": 4,
+   "totalPixels": 1808,
+   "validFraction": 0.00221,
+   "discardedMean": 30.7975
+  },
+  {
+   "zoneId": "tsf",
+   "index": "NDVI",
+   "year": 2012,
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "validFraction": 0.00124,
+   "discardedMean": 0.5594
+  },
+  {
+   "zoneId": "tsf",
+   "index": "SAVI",
+   "year": 2012,
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "validFraction": 0.00124,
+   "discardedMean": 0.3338
+  },
+  {
+   "zoneId": "tsf",
+   "index": "LST",
+   "year": 2012,
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "validFraction": 0.00124,
+   "discardedMean": 36.1392
+  },
+  {
+   "zoneId": "buda_forest",
+   "index": "NDVI",
+   "year": 2012,
+   "validPixels": 250,
+   "totalPixels": 8071,
+   "validFraction": 0.03098,
+   "discardedMean": 0.6481
+  },
+  {
+   "zoneId": "buda_forest",
+   "index": "SAVI",
+   "year": 2012,
+   "validPixels": 250,
+   "totalPixels": 8071,
+   "validFraction": 0.03098,
+   "discardedMean": 0.4138
+  },
+  {
+   "zoneId": "buda_forest",
+   "index": "LST",
+   "year": 2012,
+   "validPixels": 246,
+   "totalPixels": 8071,
+   "validFraction": 0.03048,
+   "discardedMean": 35.2097
+  }
+ ],
  "collection": [
   "LANDSAT/LT05/C02/T1_L2",
   "LANDSAT/LE07/C02/T1_L2",
@@ -96,18 +235,31 @@
    1.0
   ],
   "LST": [
-   24.0,
-   38.0
+   20.0,
+   50.0
   ]
  },
  "chirps": {
-  "collection": "UCSB-CHG/CHIRPS/DAILY",
+  "collection": "UCSB-CHC/CHIRPS/V3/PENTAD",
+  "version": "3.0",
+  "citation": "Climate Hazards Center Infrared Precipitation with Stations version 3, doi:10.15780/G2JQ0P (2025)",
+  "band": "precipitation",
   "baselineYears": [
    1991,
    2020
   ],
   "scaleM": 5566,
-  "file": "data/chirps.json"
+  "file": "data/chirps.json",
+  "latestCoveredDate": "2026-10-30",
+  "preliminarySeason": 2026,
+  "excludedSeasons": [],
+  "versionNote": "Version 3 throughout. v2.0 and v3 differ in both the satellite retrieval and the station blending, so the series is never mixed across versions. Version 3 is near-real-time and its most recent season is revised as station reports arrive, so that season is published marked preliminary.",
+  "season": {
+   "startMonth": 10,
+   "endMonth": 3,
+   "label": "October (previous year) - March",
+   "note": "Season total from 1 October of the preceding year through 31 March, against the mean of the same window over 1991-2020. One regional series: CHIRPS cells are wider than most zones, so a per-zone value would carry no extra information."
+  }
  },
  "vectors": {
   "urlTemplate": "data/index_vectors/{index}/{year}.geojson",
@@ -203,44 +355,44 @@
    "LST": [
     {
      "c": 0,
-     "min": 24.0,
-     "max": 26.0,
+     "min": 20.0,
+     "max": 24.2857,
      "color": "#2B83BA"
     },
     {
      "c": 1,
-     "min": 26.0,
-     "max": 28.0,
+     "min": 24.2857,
+     "max": 28.5714,
      "color": "#67A9CF"
     },
     {
      "c": 2,
-     "min": 28.0,
-     "max": 30.0,
+     "min": 28.5714,
+     "max": 32.8571,
      "color": "#ABDDA4"
     },
     {
      "c": 3,
-     "min": 30.0,
-     "max": 32.0,
+     "min": 32.8571,
+     "max": 37.1429,
      "color": "#FEE08B"
     },
     {
      "c": 4,
-     "min": 32.0,
-     "max": 34.0,
+     "min": 37.1429,
+     "max": 41.4286,
      "color": "#FDAE61"
     },
     {
      "c": 5,
-     "min": 34.0,
-     "max": 36.0,
+     "min": 41.4286,
+     "max": 45.7143,
      "color": "#F46D43"
     },
     {
      "c": 6,
-     "min": 36.0,
-     "max": 38.0,
+     "min": 45.7143,
+     "max": 50.0,
      "color": "#D73027"
     }
    ]
@@ -332,501 +484,682 @@
   ],
   "layers": {
    "NDVI:2026": {
-    "polygons": 3810,
+    "polygons": 3834,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1754.1
+    "sizeKb": 1768.2
    },
    "SAVI:2026": {
-    "polygons": 2183,
+    "polygons": 2185,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1281.7
+    "sizeKb": 1285.3
    },
    "LST:2000": {
-    "polygons": 1020,
+    "polygons": 1289,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 445.1
+    "sizeKb": 565.6
    },
    "LST:2001": {
-    "polygons": 3690,
+    "polygons": 2341,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1358.9
+    "sizeKb": 1105.2
    },
    "LST:2002": {
-    "polygons": 1735,
+    "polygons": 1933,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 651.3
+    "sizeKb": 751.9
    },
    "LST:2003": {
-    "polygons": 2026,
+    "polygons": 2265,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 981.1
+    "sizeKb": 1167.5
    },
    "LST:2004": {
-    "polygons": 2559,
+    "polygons": 2166,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 969.7
+    "sizeKb": 957.9
    },
    "LST:2005": {
-    "polygons": 5080,
+    "polygons": 2150,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1756.5
+    "sizeKb": 1102.4
    },
    "LST:2006": {
-    "polygons": 993,
+    "polygons": 2674,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 527.0
+    "sizeKb": 1269.3
    },
    "LST:2007": {
-    "polygons": 3811,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1469.4
-   },
-   "LST:2008": {
-    "polygons": 1013,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 418.5
-   },
-   "LST:2009": {
-    "polygons": 1341,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 551.2
-   },
-   "LST:2010": {
-    "polygons": 1053,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 516.2
-   },
-   "LST:2011": {
-    "polygons": 893,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 484.7
-   },
-   "LST:2012": {
-    "polygons": 434,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 241.4
-   },
-   "LST:2013": {
-    "polygons": 1442,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 635.9
-   },
-   "LST:2014": {
-    "polygons": 493,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 314.2
-   },
-   "LST:2015": {
-    "polygons": 2383,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 939.7
-   },
-   "LST:2016": {
-    "polygons": 199,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 202.4
-   },
-   "LST:2017": {
-    "polygons": 660,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 385.5
-   },
-   "LST:2018": {
-    "polygons": 2700,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1201.8
-   },
-   "LST:2019": {
-    "polygons": 1451,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 744.6
-   },
-   "LST:2020": {
-    "polygons": 1870,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 994.4
-   },
-   "LST:2021": {
-    "polygons": 2281,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1055.2
-   },
-   "LST:2022": {
-    "polygons": 2886,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1163.3
-   },
-   "LST:2023": {
-    "polygons": 2621,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1027.8
-   },
-   "LST:2024": {
-    "polygons": 2327,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1060.7
-   },
-   "LST:2025": {
-    "polygons": 845,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 524.3
-   },
-   "LST:2026": {
-    "polygons": 2028,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 853.9
-   },
-   "NDVI:2000": {
     "polygons": 1836,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 819.4
+    "sizeKb": 944.0
+   },
+   "LST:2008": {
+    "polygons": 1604,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 728.4
+   },
+   "LST:2009": {
+    "polygons": 2232,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 928.6
+   },
+   "LST:2010": {
+    "polygons": 1294,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 716.0
+   },
+   "LST:2011": {
+    "polygons": 2351,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1225.1
+   },
+   "LST:2012": {
+    "polygons": 1386,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 586.0
+   },
+   "LST:2013": {
+    "polygons": 1690,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 849.3
+   },
+   "LST:2014": {
+    "polygons": 1632,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 944.4
+   },
+   "LST:2015": {
+    "polygons": 3197,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1428.7
+   },
+   "LST:2016": {
+    "polygons": 1488,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 908.5
+   },
+   "LST:2017": {
+    "polygons": 2075,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1149.6
+   },
+   "LST:2018": {
+    "polygons": 1476,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 858.5
+   },
+   "LST:2019": {
+    "polygons": 1672,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 965.0
+   },
+   "LST:2020": {
+    "polygons": 1034,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 672.1
+   },
+   "LST:2021": {
+    "polygons": 1378,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 859.8
+   },
+   "LST:2022": {
+    "polygons": 2595,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1279.2
+   },
+   "LST:2023": {
+    "polygons": 2133,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1120.9
+   },
+   "LST:2024": {
+    "polygons": 1233,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 760.3
+   },
+   "LST:2025": {
+    "polygons": 1062,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 759.9
+   },
+   "LST:2026": {
+    "polygons": 1451,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 770.3
+   },
+   "NDVI:2000": {
+    "polygons": 1845,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 824.7
    },
    "SAVI:2000": {
-    "polygons": 1144,
+    "polygons": 1151,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 576.1
+    "sizeKb": 579.9
    },
    "NDVI:2001": {
-    "polygons": 3262,
+    "polygons": 3270,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1544.4
+    "sizeKb": 1549.4
    },
    "SAVI:2001": {
-    "polygons": 1549,
+    "polygons": 1558,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 948.2
+    "sizeKb": 953.5
    },
    "NDVI:2002": {
-    "polygons": 2811,
+    "polygons": 2851,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1151.4
+    "sizeKb": 1173.3
    },
    "SAVI:2002": {
-    "polygons": 1625,
+    "polygons": 1649,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 852.3
+    "sizeKb": 867.2
    },
    "NDVI:2003": {
-    "polygons": 3241,
+    "polygons": 3298,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1696.4
+    "sizeKb": 1726.7
    },
    "SAVI:2003": {
-    "polygons": 1533,
+    "polygons": 1553,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1038.2
+    "sizeKb": 1054.3
    },
    "NDVI:2004": {
-    "polygons": 3233,
+    "polygons": 3280,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1448.3
+    "sizeKb": 1474.8
    },
    "SAVI:2004": {
-    "polygons": 1762,
+    "polygons": 1795,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 948.4
+    "sizeKb": 966.2
    },
    "NDVI:2005": {
-    "polygons": 2788,
+    "polygons": 2822,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1549.3
+    "sizeKb": 1573.3
    },
    "SAVI:2005": {
-    "polygons": 1563,
+    "polygons": 1583,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 934.6
+    "sizeKb": 951.0
    },
    "NDVI:2006": {
-    "polygons": 3525,
+    "polygons": 3588,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1728.9
+    "sizeKb": 1759.9
    },
    "SAVI:2006": {
-    "polygons": 1731,
+    "polygons": 1765,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 989.7
+    "sizeKb": 1010.8
    },
    "NDVI:2007": {
-    "polygons": 2844,
+    "polygons": 2864,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1349.8
+    "sizeKb": 1363.4
    },
    "SAVI:2007": {
-    "polygons": 1500,
+    "polygons": 1514,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 836.1
+    "sizeKb": 846.2
    },
    "NDVI:2008": {
-    "polygons": 2371,
+    "polygons": 2414,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1013.7
+    "sizeKb": 1032.1
    },
    "SAVI:2008": {
-    "polygons": 1212,
+    "polygons": 1228,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 613.5
+    "sizeKb": 624.1
    },
    "NDVI:2009": {
-    "polygons": 2865,
+    "polygons": 2923,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1269.2
+    "sizeKb": 1301.5
    },
    "SAVI:2009": {
-    "polygons": 1439,
+    "polygons": 1468,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 792.1
+    "sizeKb": 813.0
    },
    "NDVI:2010": {
-    "polygons": 2319,
+    "polygons": 2367,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1172.0
+    "sizeKb": 1197.3
    },
    "SAVI:2010": {
-    "polygons": 1171,
+    "polygons": 1207,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 656.5
+    "sizeKb": 675.8
    },
    "NDVI:2011": {
-    "polygons": 3572,
+    "polygons": 3638,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1859.6
+    "sizeKb": 1890.6
    },
    "SAVI:2011": {
-    "polygons": 1431,
+    "polygons": 1460,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 885.0
+    "sizeKb": 905.6
    },
    "NDVI:2012": {
-    "polygons": 2056,
+    "polygons": 2057,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 889.8
+    "sizeKb": 890.0
    },
    "SAVI:2012": {
-    "polygons": 985,
+    "polygons": 986,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 547.3
+    "sizeKb": 547.5
    },
    "NDVI:2013": {
-    "polygons": 3665,
+    "polygons": 3700,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1559.7
+    "sizeKb": 1574.4
    },
    "SAVI:2013": {
-    "polygons": 1683,
+    "polygons": 1699,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 955.4
+    "sizeKb": 964.0
    },
    "NDVI:2014": {
-    "polygons": 4012,
+    "polygons": 4113,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1941.7
+    "sizeKb": 1982.9
    },
    "SAVI:2014": {
-    "polygons": 2111,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1299.9
-   },
-   "NDVI:2015": {
-    "polygons": 3260,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1721.3
-   },
-   "SAVI:2015": {
-    "polygons": 1669,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1000.0
-   },
-   "NDVI:2016": {
-    "polygons": 4258,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 2036.2
-   },
-   "SAVI:2016": {
-    "polygons": 2038,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1238.1
-   },
-   "NDVI:2017": {
-    "polygons": 3597,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1882.7
-   },
-   "SAVI:2017": {
-    "polygons": 1385,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 855.8
-   },
-   "NDVI:2018": {
-    "polygons": 3556,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1848.8
-   },
-   "SAVI:2018": {
-    "polygons": 1907,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1233.6
-   },
-   "NDVI:2019": {
-    "polygons": 4171,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1896.0
-   },
-   "SAVI:2019": {
-    "polygons": 2363,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1393.9
-   },
-   "NDVI:2020": {
-    "polygons": 3342,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1651.5
-   },
-   "SAVI:2020": {
-    "polygons": 2309,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1312.6
-   },
-   "NDVI:2021": {
-    "polygons": 3778,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1839.9
-   },
-   "SAVI:2021": {
-    "polygons": 2038,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1299.1
-   },
-   "NDVI:2022": {
-    "polygons": 3689,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1855.4
-   },
-   "SAVI:2022": {
-    "polygons": 1875,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1151.9
-   },
-   "NDVI:2023": {
-    "polygons": 3226,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1757.8
-   },
-   "SAVI:2023": {
-    "polygons": 1625,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1012.4
-   },
-   "NDVI:2024": {
-    "polygons": 3316,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1637.3
-   },
-   "SAVI:2024": {
-    "polygons": 2062,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1215.8
-   },
-   "NDVI:2025": {
-    "polygons": 3871,
-    "contextScaleM": 60,
-    "detailScaleM": 30,
-    "sizeKb": 1860.9
-   },
-   "SAVI:2025": {
     "polygons": 2162,
     "contextScaleM": 60,
     "detailScaleM": 30,
-    "sizeKb": 1254.1
+    "sizeKb": 1325.9
+   },
+   "NDVI:2015": {
+    "polygons": 3304,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1747.7
+   },
+   "SAVI:2015": {
+    "polygons": 1673,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1011.7
+   },
+   "NDVI:2016": {
+    "polygons": 4313,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 2064.1
+   },
+   "SAVI:2016": {
+    "polygons": 2046,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1248.9
+   },
+   "NDVI:2017": {
+    "polygons": 3628,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1902.4
+   },
+   "SAVI:2017": {
+    "polygons": 1393,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 865.4
+   },
+   "NDVI:2018": {
+    "polygons": 3598,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1867.2
+   },
+   "SAVI:2018": {
+    "polygons": 1918,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1243.2
+   },
+   "NDVI:2019": {
+    "polygons": 4212,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1910.4
+   },
+   "SAVI:2019": {
+    "polygons": 2377,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1403.7
+   },
+   "NDVI:2020": {
+    "polygons": 3370,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1663.0
+   },
+   "SAVI:2020": {
+    "polygons": 2342,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1323.2
+   },
+   "NDVI:2021": {
+    "polygons": 3808,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1850.6
+   },
+   "SAVI:2021": {
+    "polygons": 2049,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1307.6
+   },
+   "NDVI:2022": {
+    "polygons": 3713,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1863.5
+   },
+   "SAVI:2022": {
+    "polygons": 1891,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1159.8
+   },
+   "NDVI:2023": {
+    "polygons": 3248,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1765.0
+   },
+   "SAVI:2023": {
+    "polygons": 1647,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1024.0
+   },
+   "NDVI:2024": {
+    "polygons": 3330,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1641.9
+   },
+   "SAVI:2024": {
+    "polygons": 2071,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1219.7
+   },
+   "NDVI:2025": {
+    "polygons": 3878,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1864.1
+   },
+   "SAVI:2025": {
+    "polygons": 2174,
+    "contextScaleM": 60,
+    "detailScaleM": 30,
+    "sizeKb": 1264.3
    }
   },
   "minPolygonPixels": 2,
   "note": "Classified vector polygons, not raster tiles: statistics are computed at 30 m, zone detail is cut at 30 m and the surrounding study area at 60 m for file size."
  },
+ "change": {
+  "urlTemplate": "data/change_vectors/{index}/{from}_{to}.geojson",
+  "epochs": [
+   2000,
+   2005,
+   2010,
+   2015,
+   2020,
+   2025
+  ],
+  "epochHalfWidth": 1,
+  "epochWindows": {
+   "2000": [
+    2000,
+    2001
+   ],
+   "2005": [
+    2004,
+    2005,
+    2006
+   ],
+   "2010": [
+    2009,
+    2010,
+    2011
+   ],
+   "2015": [
+    2014,
+    2015,
+    2016
+   ],
+   "2020": [
+    2019,
+    2020,
+    2021
+   ],
+   "2025": [
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "intervals": [
+   {
+    "from": 2000,
+    "to": 2005
+   },
+   {
+    "from": 2005,
+    "to": 2010
+   },
+   {
+    "from": 2010,
+    "to": 2015
+   },
+   {
+    "from": 2015,
+    "to": 2020
+   },
+   {
+    "from": 2020,
+    "to": 2025
+   },
+   {
+    "from": 2013,
+    "to": 2026
+   }
+  ],
+  "extraIntervals": [
+   {
+    "from": 2013,
+    "to": 2026
+   }
+  ],
+  "available": [
+   "LST:2000_2005",
+   "LST:2005_2010",
+   "LST:2010_2015",
+   "LST:2013_2026",
+   "LST:2015_2020",
+   "LST:2020_2025",
+   "NDVI:2000_2005",
+   "NDVI:2005_2010",
+   "NDVI:2010_2015",
+   "NDVI:2013_2026",
+   "NDVI:2015_2020",
+   "NDVI:2020_2025",
+   "SAVI:2000_2005",
+   "SAVI:2005_2010",
+   "SAVI:2010_2015",
+   "SAVI:2013_2026",
+   "SAVI:2015_2020",
+   "SAVI:2020_2025"
+  ],
+  "thresholds": {
+   "NDVI": {
+    "moderate": 0.05,
+    "strong": 0.15
+   },
+   "SAVI": {
+    "moderate": 0.05,
+    "strong": 0.15
+   },
+   "LST": {
+    "moderate": 1.0,
+    "strong": 3.0
+   }
+  },
+  "inverted": {
+   "NDVI": false,
+   "SAVI": false,
+   "LST": true
+  },
+  "classes": [
+   {
+    "c": 0,
+    "key": "strong_loss",
+    "label": "Strong loss"
+   },
+   {
+    "c": 1,
+    "key": "loss",
+    "label": "Loss"
+   },
+   {
+    "c": 2,
+    "key": "stable",
+    "label": "Stable"
+   },
+   {
+    "c": 3,
+    "key": "gain",
+    "label": "Gain"
+   },
+   {
+    "c": 4,
+    "key": "strong_gain",
+    "label": "Strong gain"
+   }
+  ],
+  "palettes": {
+   "NDVI": [
+    "#8C510A",
+    "#D8B365",
+    "#F5F5F5",
+    "#7FBC41",
+    "#276419"
+   ],
+   "SAVI": [
+    "#8C510A",
+    "#D8B365",
+    "#F5F5F5",
+    "#7FBC41",
+    "#276419"
+   ],
+   "LST": [
+    "#B2182B",
+    "#EF8A62",
+    "#F5F5F5",
+    "#67A9CF",
+    "#2166AC"
+   ]
+  },
+  "statsFile": "data/change_stats.json",
+  "note": "Each epoch is the median of the dry-season composites of the three years centred on it, clipped to the years on record. Classes are cut at the moderate and strong thresholds above; for LST the sign is flipped first, so warming is reported as loss."
+ },
+ "validation": {
+  "file": "data/validation.json",
+  "sensor": "COPERNICUS/S2_SR_HARMONIZED",
+  "startYear": 2018,
+  "indices": [
+   "NDVI",
+   "SAVI"
+  ],
+  "scaleM": 10,
+  "note": "Sentinel-2 is an independent sensor at 10 m over the same January-March season, not ground truth. Agreement shows the two instruments measure the same surface; it is not a classification accuracy assessment."
+ },
+ "tests": {
+  "file": "data/tests.json",
+  "caveat": "Years are treated as replicates; temporal autocorrelation inflates significance.",
+  "alpha": 0.05
+ },
  "rehabYearInferred": {
   "bumamani": null,
   "central_dune": 2025,
   "north_dune": null,
-  "south_dune": 2024,
-  "south_dune_west": 2025
+  "south_dune": 2023
  },
  "rehabRule": "First year after a zone's NDVI minimum whose value stays at least 0.1 above that minimum for 2 consecutive good-quality years; null when no such year exists yet",
  "baseline": {
@@ -850,16 +1183,11 @@
     "SAVI": 0.2935
    },
    "south_dune": {
-    "NDVI": 0.585647,
-    "SAVI": 0.34881,
-    "LST": 35.50984
-   },
-   "south_dune_west": {
-    "NDVI": 0.603184,
-    "SAVI": 0.371748,
-    "LST": 36.166119
+    "NDVI": 0.585939,
+    "SAVI": 0.349692,
+    "LST": 35.842482
    }
   }
  },
- "generatedAt": "2026-12-05T08:18:47+00:00"
+ "generatedAt": "2026-12-08T16:38:53+00:00"
 }

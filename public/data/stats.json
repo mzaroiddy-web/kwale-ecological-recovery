@@ -9,7 +9,8 @@
    "sd": 2.0483563272595546,
    "validPixels": 2024,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -20,7 +21,8 @@
    "sd": 4.268919939863938,
    "validPixels": 6786,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -31,7 +33,8 @@
    "sd": 4.19224126953943,
    "validPixels": 4267,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -42,7 +45,8 @@
    "sd": 2.215175403961152,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -53,7 +57,8 @@
    "sd": 7.281027498473449,
    "validPixels": 1222,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -64,7 +69,8 @@
    "sd": 1.9049227234888593,
    "validPixels": 7236,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -75,7 +81,8 @@
    "sd": 2.345298102807263,
    "validPixels": 5971,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -86,7 +93,8 @@
    "sd": 1.3836651939691085,
    "validPixels": 6648,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -97,7 +105,8 @@
    "sd": 2.0932577506733545,
    "validPixels": 1668,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -108,7 +117,8 @@
    "sd": 2.3696411688387515,
    "validPixels": 5618,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -119,7 +129,8 @@
    "sd": 1.6226572572021434,
    "validPixels": 3088,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -130,18 +141,20 @@
    "sd": 2.2234496850452174,
    "validPixels": 7714,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
    "zoneType": "reference",
    "year": 2012,
    "index": "LST",
-   "mean": 35.209658157532566,
-   "sd": 4.1848792999090705,
+   "mean": null,
+   "sd": null,
    "validPixels": 246,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "buda_forest",
@@ -152,7 +165,8 @@
    "sd": 2.6760090694630003,
    "validPixels": 5295,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -163,7 +177,8 @@
    "sd": 3.243583020340676,
    "validPixels": 7755,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -174,7 +189,8 @@
    "sd": 3.810959682077992,
    "validPixels": 7834,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -185,7 +201,8 @@
    "sd": 2.465956932597745,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -196,7 +213,8 @@
    "sd": 2.9828282538012023,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -207,7 +225,8 @@
    "sd": 1.5843645264556743,
    "validPixels": 8051,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -218,7 +237,8 @@
    "sd": 1.5153779912710679,
    "validPixels": 8030,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -229,7 +249,8 @@
    "sd": 1.4969193108210517,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -240,7 +261,8 @@
    "sd": 1.7800661043627355,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -251,7 +273,8 @@
    "sd": 2.543602453767846,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -262,7 +285,8 @@
    "sd": 1.6840522131641749,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -273,7 +297,8 @@
    "sd": 1.9218864936225095,
    "validPixels": 7821,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -284,7 +309,8 @@
    "sd": 1.1068517022901807,
    "validPixels": 8052,
    "totalPixels": 8071,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -295,7 +321,8 @@
    "sd": 3.792473701863144,
    "validPixels": 7035,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -306,7 +333,8 @@
    "sd": 0.07522212461690228,
    "validPixels": 2043,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -317,7 +345,8 @@
    "sd": 0.11942991060883365,
    "validPixels": 6691,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -328,7 +357,8 @@
    "sd": 0.0882583168652499,
    "validPixels": 4224,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -339,7 +369,8 @@
    "sd": 0.06923334510198795,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -350,7 +381,8 @@
    "sd": 0.1268254819850955,
    "validPixels": 1235,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -361,7 +393,8 @@
    "sd": 0.06909447067740616,
    "validPixels": 7246,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -372,7 +405,8 @@
    "sd": 0.08281193572284037,
    "validPixels": 5990,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -383,7 +417,8 @@
    "sd": 0.06368086328247813,
    "validPixels": 6667,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -394,7 +429,8 @@
    "sd": 0.08680403305056163,
    "validPixels": 1682,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -405,7 +441,8 @@
    "sd": 0.09573865514008897,
    "validPixels": 5626,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -416,7 +453,8 @@
    "sd": 0.06957330780218797,
    "validPixels": 3092,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -427,18 +465,20 @@
    "sd": 0.07326096715295702,
    "validPixels": 7733,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
    "zoneType": "reference",
    "year": 2012,
    "index": "NDVI",
-   "mean": 0.6481477933936804,
-   "sd": 0.12399930391549294,
+   "mean": null,
+   "sd": null,
    "validPixels": 250,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "buda_forest",
@@ -449,7 +489,8 @@
    "sd": 0.07737118378729625,
    "validPixels": 5314,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -460,7 +501,8 @@
    "sd": 0.07285914630198534,
    "validPixels": 7774,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -471,7 +513,8 @@
    "sd": 0.07560190000106544,
    "validPixels": 7853,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -482,7 +525,8 @@
    "sd": 0.07371005649569999,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -493,7 +537,8 @@
    "sd": 0.08600094740601351,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -504,7 +549,8 @@
    "sd": 0.07028721325290822,
    "validPixels": 8070,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -515,7 +561,8 @@
    "sd": 0.06491555418326467,
    "validPixels": 8049,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -526,7 +573,8 @@
    "sd": 0.039088242063601016,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -537,7 +585,8 @@
    "sd": 0.05097975825893118,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -548,7 +597,8 @@
    "sd": 0.06506245785931454,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -559,7 +609,8 @@
    "sd": 0.051649783020467264,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -570,7 +621,8 @@
    "sd": 0.04749082653281882,
    "validPixels": 7840,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -581,7 +633,8 @@
    "sd": 0.03616720538780906,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -592,7 +645,8 @@
    "sd": 0.0652492326811927,
    "validPixels": 7054,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -603,7 +657,8 @@
    "sd": 0.052201821826595586,
    "validPixels": 2043,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -614,7 +669,8 @@
    "sd": 0.0702154593012297,
    "validPixels": 6691,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -625,7 +681,8 @@
    "sd": 0.07089835670980991,
    "validPixels": 4224,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -636,7 +693,8 @@
    "sd": 0.04496941177548066,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -647,7 +705,8 @@
    "sd": 0.14766212992224828,
    "validPixels": 1235,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -658,7 +717,8 @@
    "sd": 0.040656704013418685,
    "validPixels": 7246,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -669,7 +729,8 @@
    "sd": 0.05807832962783132,
    "validPixels": 5990,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -680,7 +741,8 @@
    "sd": 0.04144974012498615,
    "validPixels": 6667,
    "totalPixels": 8071,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -691,7 +753,8 @@
    "sd": 0.09078735610859086,
    "validPixels": 1682,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -702,7 +765,8 @@
    "sd": 0.07490805286010974,
    "validPixels": 5626,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -713,7 +777,8 @@
    "sd": 0.0776694017342439,
    "validPixels": 3092,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -724,18 +789,20 @@
    "sd": 0.04560478238093576,
    "validPixels": 7733,
    "totalPixels": 8071,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
    "zoneType": "reference",
    "year": 2012,
    "index": "SAVI",
-   "mean": 0.4138451752182301,
-   "sd": 0.08314259167878893,
+   "mean": null,
+   "sd": null,
    "validPixels": 250,
    "totalPixels": 8071,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "buda_forest",
@@ -746,7 +813,8 @@
    "sd": 0.08734635806734355,
    "validPixels": 5314,
    "totalPixels": 8071,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -757,7 +825,8 @@
    "sd": 0.05808997930386729,
    "validPixels": 7774,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -768,7 +837,8 @@
    "sd": 0.06012208041239252,
    "validPixels": 7853,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -779,7 +849,8 @@
    "sd": 0.04638380811259844,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -790,7 +861,8 @@
    "sd": 0.05086024350255789,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -801,7 +873,8 @@
    "sd": 0.04813937138180709,
    "validPixels": 8070,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -812,7 +885,8 @@
    "sd": 0.05586014396977534,
    "validPixels": 8049,
    "totalPixels": 8071,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -823,7 +897,8 @@
    "sd": 0.034889537936357566,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -834,7 +909,8 @@
    "sd": 0.040500512503547755,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -845,7 +921,8 @@
    "sd": 0.05131063072012566,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -856,7 +933,8 @@
    "sd": 0.04520513584643946,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -867,7 +945,8 @@
    "sd": 0.05015860776657019,
    "validPixels": 7840,
    "totalPixels": 8071,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -878,7 +957,8 @@
    "sd": 0.03539641278593599,
    "validPixels": 8071,
    "totalPixels": 8071,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "buda_forest",
@@ -889,7 +969,8 @@
    "sd": 0.04942131353472587,
    "validPixels": 7054,
    "totalPixels": 8071,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -900,7 +981,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -911,7 +993,8 @@
    "sd": 6.80188719077649,
    "validPixels": 201,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -922,7 +1005,8 @@
    "sd": 2.0511682357029115,
    "validPixels": 285,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -933,7 +1017,8 @@
    "sd": 2.940862936965021,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -944,7 +1029,8 @@
    "sd": 3.083594232163307,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -955,7 +1041,8 @@
    "sd": 1.2410480496652898,
    "validPixels": 233,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -966,7 +1053,8 @@
    "sd": 2.353537947848854,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -977,7 +1065,8 @@
    "sd": 3.1836250539419697,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -988,7 +1077,8 @@
    "sd": 2.585235915576164,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -999,7 +1089,8 @@
    "sd": 5.289584456357385,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1010,7 +1101,8 @@
    "sd": 2.115901397834399,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1021,7 +1113,8 @@
    "sd": 2.816021739960812,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1032,7 +1125,8 @@
    "sd": 4.342203500288302,
    "validPixels": 30,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1043,7 +1137,8 @@
    "sd": 3.3126853224652164,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1054,7 +1149,8 @@
    "sd": 2.6593234311014546,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1065,7 +1161,8 @@
    "sd": 4.812956209806848,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1076,7 +1173,8 @@
    "sd": 3.2648939842815454,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1087,7 +1185,8 @@
    "sd": 2.9727879749530595,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1098,7 +1197,8 @@
    "sd": 2.0914747731575423,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1109,7 +1209,8 @@
    "sd": 2.752047888897465,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1120,7 +1221,8 @@
    "sd": 1.9903313284341546,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1131,7 +1233,8 @@
    "sd": 2.463725092670066,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1142,7 +1245,8 @@
    "sd": 2.8238636572501745,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1153,7 +1257,8 @@
    "sd": 2.823874674837707,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1164,7 +1269,8 @@
    "sd": 1.8226236002221001,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1175,7 +1281,8 @@
    "sd": 2.7711284453463096,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1186,7 +1293,8 @@
    "sd": 1.1204746930070277,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1197,7 +1305,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1208,7 +1317,8 @@
    "sd": 0.08935856617186329,
    "validPixels": 201,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1219,7 +1329,8 @@
    "sd": 0.09842411038349165,
    "validPixels": 285,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1230,7 +1341,8 @@
    "sd": 0.09597264633749512,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1241,7 +1353,8 @@
    "sd": 0.11641042451315478,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1252,7 +1365,8 @@
    "sd": 0.053254838888018755,
    "validPixels": 233,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1263,7 +1377,8 @@
    "sd": 0.07562232361700562,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1274,7 +1389,8 @@
    "sd": 0.08388758263316703,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1285,7 +1401,8 @@
    "sd": 0.07638108122839968,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1296,7 +1413,8 @@
    "sd": 0.08283519861733248,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1307,7 +1425,8 @@
    "sd": 0.05305319801513572,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1318,7 +1437,8 @@
    "sd": 0.0649601455087444,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1329,7 +1449,8 @@
    "sd": 0.01579954256054857,
    "validPixels": 30,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1340,7 +1461,8 @@
    "sd": 0.07478893563379431,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1351,7 +1473,8 @@
    "sd": 0.10979896985290248,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1362,7 +1485,8 @@
    "sd": 0.10883342249580087,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1373,7 +1497,8 @@
    "sd": 0.11471315292308004,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1384,7 +1509,8 @@
    "sd": 0.09108333951821079,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1395,7 +1521,8 @@
    "sd": 0.0842570606961806,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1406,7 +1533,8 @@
    "sd": 0.11783893009833786,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1417,7 +1545,8 @@
    "sd": 0.08634265057578708,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1428,7 +1557,8 @@
    "sd": 0.08983236399149885,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1439,7 +1569,8 @@
    "sd": 0.0847232766665278,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1450,7 +1581,8 @@
    "sd": 0.06623934833524536,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1461,7 +1593,8 @@
    "sd": 0.13962486580559577,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1472,7 +1605,8 @@
    "sd": 0.11207645771664843,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1483,7 +1617,8 @@
    "sd": 0.052254055576473224,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1494,7 +1629,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1505,7 +1641,8 @@
    "sd": 0.059760871668834994,
    "validPixels": 201,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1516,7 +1653,8 @@
    "sd": 0.06649619659123979,
    "validPixels": 285,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1527,7 +1665,8 @@
    "sd": 0.06369650345449943,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1538,7 +1677,8 @@
    "sd": 0.07586012466462672,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1549,7 +1689,8 @@
    "sd": 0.03419793263422677,
    "validPixels": 233,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1560,7 +1701,8 @@
    "sd": 0.05049649914062518,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1571,7 +1713,8 @@
    "sd": 0.06423557283452595,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1582,7 +1725,8 @@
    "sd": 0.0478848481814972,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1593,7 +1737,8 @@
    "sd": 0.035803956108702725,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1604,7 +1749,8 @@
    "sd": 0.03085259421544271,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1615,7 +1761,8 @@
    "sd": 0.03996981405887161,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1626,7 +1773,8 @@
    "sd": 0.014893246852892613,
    "validPixels": 30,
    "totalPixels": 342,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1637,7 +1785,8 @@
    "sd": 0.05065392626434307,
    "validPixels": 338,
    "totalPixels": 342,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1648,7 +1797,8 @@
    "sd": 0.07988002417439359,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1659,7 +1809,8 @@
    "sd": 0.08033923535457645,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1670,7 +1821,8 @@
    "sd": 0.07013295352489424,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1681,7 +1833,8 @@
    "sd": 0.049895752028772083,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1692,7 +1845,8 @@
    "sd": 0.05034545292352772,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1703,7 +1857,8 @@
    "sd": 0.07944574127786068,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1714,7 +1869,8 @@
    "sd": 0.054410402603939034,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1725,7 +1881,8 @@
    "sd": 0.049601301475622535,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1736,7 +1893,8 @@
    "sd": 0.049866785720868785,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1747,7 +1905,8 @@
    "sd": 0.043665604501560075,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1758,7 +1917,8 @@
    "sd": 0.08550133515797019,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1769,7 +1929,8 @@
    "sd": 0.07548961288561977,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "bumamani",
@@ -1780,7 +1941,8 @@
    "sd": 0.03885393095766314,
    "validPixels": 342,
    "totalPixels": 342,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1791,18 +1953,20 @@
    "sd": 2.2286490726310455,
    "validPixels": 574,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "LST",
-   "mean": 20.115067666296323,
-   "sd": 5.378609305472633,
+   "mean": null,
+   "sd": null,
    "validPixels": 10,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -1813,7 +1977,8 @@
    "sd": 1.9460622467278073,
    "validPixels": 266,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1824,7 +1989,8 @@
    "sd": 3.03057881988754,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1835,7 +2001,8 @@
    "sd": 4.478331688023276,
    "validPixels": 387,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1846,7 +2013,8 @@
    "sd": 2.533858310311063,
    "validPixels": 573,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1857,7 +2025,8 @@
    "sd": 5.026025051539934,
    "validPixels": 475,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1868,18 +2037,20 @@
    "sd": 4.022505586318248,
    "validPixels": 314,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "LST",
-   "mean": 30.797451978604467,
-   "sd": 0.2821156736270419,
+   "mean": null,
+   "sd": null,
    "validPixels": 4,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -1890,7 +2061,8 @@
    "sd": 3.2331147159856752,
    "validPixels": 555,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1901,7 +2073,8 @@
    "sd": 2.7871533822622383,
    "validPixels": 571,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1912,7 +2085,8 @@
    "sd": 4.067867099761611,
    "validPixels": 579,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1923,7 +2097,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1934,7 +2109,8 @@
    "sd": 3.305723605340642,
    "validPixels": 541,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1945,7 +2121,8 @@
    "sd": 5.50270366667725,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1956,7 +2133,8 @@
    "sd": 4.819017692162899,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1967,7 +2145,8 @@
    "sd": 3.3308796514850685,
    "validPixels": 590,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1978,7 +2157,8 @@
    "sd": 3.813325659690032,
    "validPixels": 588,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -1989,7 +2169,8 @@
    "sd": 4.3872648265136815,
    "validPixels": 589,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2000,7 +2181,8 @@
    "sd": 2.1080342154451244,
    "validPixels": 526,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2011,7 +2193,8 @@
    "sd": 2.291621383312781,
    "validPixels": 590,
    "totalPixels": 1808,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2022,7 +2205,8 @@
    "sd": 2.393083241675905,
    "validPixels": 716,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2033,7 +2217,8 @@
    "sd": 3.9896650541674226,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2044,7 +2229,8 @@
    "sd": 2.4796106740736494,
    "validPixels": 594,
    "totalPixels": 1808,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2055,7 +2241,8 @@
    "sd": 1.7412682350461746,
    "validPixels": 589,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2066,7 +2253,8 @@
    "sd": 2.6212118973371643,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2077,7 +2265,8 @@
    "sd": 1.9699405352078923,
    "validPixels": 585,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2088,18 +2277,20 @@
    "sd": 0.10136797686910205,
    "validPixels": 1797,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "NDVI",
-   "mean": 0.5755114868244234,
-   "sd": 0.12311019445932281,
+   "mean": null,
+   "sd": null,
    "validPixels": 44,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -2110,7 +2301,8 @@
    "sd": 0.08373835806488279,
    "validPixels": 1276,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2121,7 +2313,8 @@
    "sd": 0.11042506657249099,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2132,7 +2325,8 @@
    "sd": 0.12835045560718125,
    "validPixels": 1438,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2143,7 +2337,8 @@
    "sd": 0.0858724450714399,
    "validPixels": 1748,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2154,7 +2349,8 @@
    "sd": 0.10977030475048621,
    "validPixels": 1596,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2165,18 +2361,20 @@
    "sd": 0.09163458525425308,
    "validPixels": 1236,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "NDVI",
-   "mean": 0.5677454738240492,
-   "sd": 0.07609576517367554,
+   "mean": null,
+   "sd": null,
    "validPixels": 43,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -2187,7 +2385,8 @@
    "sd": 0.11084927658799784,
    "validPixels": 1666,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2198,7 +2397,8 @@
    "sd": 0.08178331042375081,
    "validPixels": 1426,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2209,7 +2409,8 @@
    "sd": 0.1107355653263445,
    "validPixels": 1707,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2220,7 +2421,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2231,7 +2433,8 @@
    "sd": 0.12861485921454877,
    "validPixels": 1657,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2242,7 +2445,8 @@
    "sd": 0.1578784648861179,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2253,7 +2457,8 @@
    "sd": 0.17459339865017967,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2264,7 +2469,8 @@
    "sd": 0.19344162635332765,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2275,7 +2481,8 @@
    "sd": 0.19183766131846916,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2286,7 +2493,8 @@
    "sd": 0.21350731784353508,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2297,7 +2505,8 @@
    "sd": 0.058990738553424675,
    "validPixels": 1703,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2308,7 +2517,8 @@
    "sd": 0.06909970798156276,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2319,7 +2529,8 @@
    "sd": 0.05401397332928886,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2330,7 +2541,8 @@
    "sd": 0.03560535100091747,
    "validPixels": 1802,
    "totalPixels": 1808,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2341,7 +2553,8 @@
    "sd": 0.027705613960998413,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2352,7 +2565,8 @@
    "sd": 0.05850934651573261,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2363,7 +2577,8 @@
    "sd": 0.15979084967916793,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2374,7 +2589,8 @@
    "sd": 0.09227211001560064,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2385,18 +2601,20 @@
    "sd": 0.07145617862095507,
    "validPixels": 1797,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "SAVI",
-   "mean": 0.3122636939755858,
-   "sd": 0.09818709024343193,
+   "mean": null,
+   "sd": null,
    "validPixels": 44,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -2407,7 +2625,8 @@
    "sd": 0.0607605033627488,
    "validPixels": 1276,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2418,7 +2637,8 @@
    "sd": 0.07754305952098052,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2429,7 +2649,8 @@
    "sd": 0.08219718725364417,
    "validPixels": 1438,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2440,7 +2661,8 @@
    "sd": 0.0547304553752629,
    "validPixels": 1748,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2451,7 +2673,8 @@
    "sd": 0.07126936126070792,
    "validPixels": 1596,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2462,18 +2685,20 @@
    "sd": 0.07204679276407304,
    "validPixels": 1236,
    "totalPixels": 1808,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "SAVI",
-   "mean": 0.28259564596310005,
-   "sd": 0.05870483757877391,
+   "mean": null,
+   "sd": null,
    "validPixels": 43,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
    "zoneId": "central_dune",
@@ -2484,7 +2709,8 @@
    "sd": 0.0830866006603931,
    "validPixels": 1666,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2495,7 +2721,8 @@
    "sd": 0.05806050608217036,
    "validPixels": 1426,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2506,7 +2733,8 @@
    "sd": 0.07919686847558087,
    "validPixels": 1707,
    "totalPixels": 1808,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2517,7 +2745,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 1808,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2528,7 +2757,8 @@
    "sd": 0.10576776271963934,
    "validPixels": 1657,
    "totalPixels": 1808,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2539,7 +2769,8 @@
    "sd": 0.11085584036712055,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2550,7 +2781,8 @@
    "sd": 0.105698637657482,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2561,7 +2793,8 @@
    "sd": 0.10936439032170016,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2572,7 +2805,8 @@
    "sd": 0.10546629200070204,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2583,7 +2817,8 @@
    "sd": 0.12454550530445527,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2594,7 +2829,8 @@
    "sd": 0.0380367695761922,
    "validPixels": 1703,
    "totalPixels": 1808,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2605,7 +2841,8 @@
    "sd": 0.054093230611531845,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2616,7 +2853,8 @@
    "sd": 0.03803943933900583,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2627,7 +2865,8 @@
    "sd": 0.0248141658615017,
    "validPixels": 1802,
    "totalPixels": 1808,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2638,7 +2877,8 @@
    "sd": 0.01917599105420707,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2649,7 +2889,8 @@
    "sd": 0.04294832980475432,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2660,7 +2901,8 @@
    "sd": 0.10557733708807451,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "central_dune",
@@ -2671,7 +2913,8 @@
    "sd": 0.0684339373928855,
    "validPixels": 1808,
    "totalPixels": 1808,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2682,7 +2925,8 @@
    "sd": 1.7579596181085775,
    "validPixels": 1524,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2693,7 +2937,8 @@
    "sd": 4.054645170284257,
    "validPixels": 7752,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2704,7 +2949,8 @@
    "sd": 2.9595868611243468,
    "validPixels": 4868,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2715,7 +2961,8 @@
    "sd": 2.2328287043995454,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2726,7 +2973,8 @@
    "sd": 2.183864057337438,
    "validPixels": 6389,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2737,7 +2985,8 @@
    "sd": 1.966471292327283,
    "validPixels": 7694,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2748,7 +2997,8 @@
    "sd": 2.2885591481280234,
    "validPixels": 7849,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2759,7 +3009,8 @@
    "sd": 1.2019073611413362,
    "validPixels": 5919,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2770,7 +3021,8 @@
    "sd": 1.9598355136138919,
    "validPixels": 7001,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2781,7 +3033,8 @@
    "sd": 3.2221619690661014,
    "validPixels": 6138,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2792,7 +3045,8 @@
    "sd": 1.5696788833855293,
    "validPixels": 4648,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2803,7 +3057,8 @@
    "sd": 2.168735887310332,
    "validPixels": 8061,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2814,7 +3069,8 @@
    "sd": 2.4400396179320163,
    "validPixels": 6108,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2825,7 +3081,8 @@
    "sd": 1.6324095575710127,
    "validPixels": 7424,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2836,7 +3093,8 @@
    "sd": 1.9462670670652706,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2847,7 +3105,8 @@
    "sd": 2.7782804598401705,
    "validPixels": 8031,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2858,7 +3117,8 @@
    "sd": 2.310232769123225,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2869,7 +3129,8 @@
    "sd": 2.022172927647727,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2880,7 +3141,8 @@
    "sd": 1.7020991775853531,
    "validPixels": 7984,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2891,7 +3153,8 @@
    "sd": 1.9651834053849986,
    "validPixels": 8073,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2902,7 +3165,8 @@
    "sd": 1.0657928087740656,
    "validPixels": 8099,
    "totalPixels": 8175,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2913,7 +3177,8 @@
    "sd": 1.2258665663713957,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2924,7 +3189,8 @@
    "sd": 2.142718456946941,
    "validPixels": 8110,
    "totalPixels": 8175,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2935,7 +3201,8 @@
    "sd": 2.2600773550752478,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2946,7 +3213,8 @@
    "sd": 1.9123164406290616,
    "validPixels": 8110,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2957,7 +3225,8 @@
    "sd": 2.2755639320910634,
    "validPixels": 8111,
    "totalPixels": 8175,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2968,7 +3237,8 @@
    "sd": 3.9759347066890753,
    "validPixels": 6077,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2979,7 +3249,8 @@
    "sd": 0.05651945215505865,
    "validPixels": 1529,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -2990,7 +3261,8 @@
    "sd": 0.11023390380514245,
    "validPixels": 7816,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3001,7 +3273,8 @@
    "sd": 0.08784814142116458,
    "validPixels": 4801,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3012,7 +3285,8 @@
    "sd": 0.060653014077369095,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3023,7 +3297,8 @@
    "sd": 0.0844408980882966,
    "validPixels": 6453,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3034,7 +3309,8 @@
    "sd": 0.0557274768358438,
    "validPixels": 7758,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3045,7 +3321,8 @@
    "sd": 0.06957940566493559,
    "validPixels": 7913,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3056,7 +3333,8 @@
    "sd": 0.05793960291560528,
    "validPixels": 5983,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3067,7 +3345,8 @@
    "sd": 0.06769083040376317,
    "validPixels": 7065,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3078,7 +3357,8 @@
    "sd": 0.07997793355872865,
    "validPixels": 6282,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3089,7 +3369,8 @@
    "sd": 0.058412515513935434,
    "validPixels": 4712,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3100,7 +3381,8 @@
    "sd": 0.06402097963879798,
    "validPixels": 8125,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3111,7 +3393,8 @@
    "sd": 0.07985729400735268,
    "validPixels": 6172,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3122,7 +3405,8 @@
    "sd": 0.07779353398011718,
    "validPixels": 7482,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3133,7 +3417,8 @@
    "sd": 0.05982398583932788,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3144,7 +3429,8 @@
    "sd": 0.0641185153800015,
    "validPixels": 8095,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3155,7 +3441,8 @@
    "sd": 0.05538450784250838,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3166,7 +3453,8 @@
    "sd": 0.06326839398000185,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3177,7 +3465,8 @@
    "sd": 0.07687329711740035,
    "validPixels": 8074,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3188,7 +3477,8 @@
    "sd": 0.05950397557932308,
    "validPixels": 8137,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3199,7 +3489,8 @@
    "sd": 0.03743585655259905,
    "validPixels": 8163,
    "totalPixels": 8175,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3210,7 +3501,8 @@
    "sd": 0.04380225088665255,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3221,7 +3513,8 @@
    "sd": 0.05715351906521711,
    "validPixels": 8174,
    "totalPixels": 8175,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3232,7 +3525,8 @@
    "sd": 0.06074055470222397,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3243,7 +3537,8 @@
    "sd": 0.04747493221191438,
    "validPixels": 8174,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3254,7 +3549,8 @@
    "sd": 0.07037779847590984,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3265,7 +3561,8 @@
    "sd": 0.07402882362971887,
    "validPixels": 6141,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3276,7 +3573,8 @@
    "sd": 0.04992251828527225,
    "validPixels": 1529,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3287,7 +3585,8 @@
    "sd": 0.06836473091575951,
    "validPixels": 7816,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3298,7 +3597,8 @@
    "sd": 0.06669618699876323,
    "validPixels": 4801,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3309,7 +3609,8 @@
    "sd": 0.037592241194497555,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3320,7 +3621,8 @@
    "sd": 0.06384337396866634,
    "validPixels": 6453,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3331,7 +3633,8 @@
    "sd": 0.03603211486327094,
    "validPixels": 7758,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3342,7 +3645,8 @@
    "sd": 0.05361547353703234,
    "validPixels": 7913,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3353,7 +3657,8 @@
    "sd": 0.041973424117734505,
    "validPixels": 5983,
    "totalPixels": 8175,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3364,7 +3669,8 @@
    "sd": 0.04921392359168819,
    "validPixels": 7065,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3375,7 +3681,8 @@
    "sd": 0.07495196321467788,
    "validPixels": 6282,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3386,7 +3693,8 @@
    "sd": 0.039782624033354114,
    "validPixels": 4712,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3397,7 +3705,8 @@
    "sd": 0.04290223947099056,
    "validPixels": 8125,
    "totalPixels": 8175,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3408,7 +3717,8 @@
    "sd": 0.05249263182902184,
    "validPixels": 6172,
    "totalPixels": 8175,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3419,7 +3729,8 @@
    "sd": 0.0621789868230188,
    "validPixels": 7482,
    "totalPixels": 8175,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3430,7 +3741,8 @@
    "sd": 0.04621968083051479,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3441,7 +3753,8 @@
    "sd": 0.05256023216216153,
    "validPixels": 8095,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3452,7 +3765,8 @@
    "sd": 0.0480494230397004,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3463,7 +3777,8 @@
    "sd": 0.0424183460248631,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3474,7 +3789,8 @@
    "sd": 0.053652869333068384,
    "validPixels": 8074,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3485,7 +3801,8 @@
    "sd": 0.05162652664465486,
    "validPixels": 8137,
    "totalPixels": 8175,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3496,7 +3813,8 @@
    "sd": 0.03422949156547999,
    "validPixels": 8163,
    "totalPixels": 8175,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3507,7 +3825,8 @@
    "sd": 0.03927804822433802,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3518,7 +3837,8 @@
    "sd": 0.0511329982584775,
    "validPixels": 8174,
    "totalPixels": 8175,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3529,7 +3849,8 @@
    "sd": 0.051956079098252575,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3540,7 +3861,8 @@
    "sd": 0.04564168153532919,
    "validPixels": 8174,
    "totalPixels": 8175,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3551,7 +3873,8 @@
    "sd": 0.05728509472726299,
    "validPixels": 8175,
    "totalPixels": 8175,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "gongoni_forest",
@@ -3562,7 +3885,980 @@
    "sd": 0.06944811174091568,
    "validPixels": 6141,
    "totalPixels": 8175,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2000,
+   "index": "LST",
+   "mean": 37.95875777504211,
+   "sd": 2.7192570122536743,
+   "validPixels": 487,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2001,
+   "index": "LST",
+   "mean": 32.7915151954107,
+   "sd": 5.3874996227398775,
+   "validPixels": 778,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2002,
+   "index": "LST",
+   "mean": 41.755821333418744,
+   "sd": 3.9464035787523977,
+   "validPixels": 368,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2003,
+   "index": "LST",
+   "mean": 39.93879024804953,
+   "sd": 3.752603839224568,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2004,
+   "index": "LST",
+   "mean": 21.107707358913416,
+   "sd": 4.497677149786143,
+   "validPixels": 567,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2005,
+   "index": "LST",
+   "mean": 32.32800579278881,
+   "sd": 2.9849076966032957,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2006,
+   "index": "LST",
+   "mean": 39.54699645662332,
+   "sd": 3.2754428846303423,
+   "validPixels": 737,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2007,
+   "index": "LST",
+   "mean": 32.00741805195067,
+   "sd": 2.5133277135209586,
+   "validPixels": 757,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2008,
+   "index": "LST",
+   "mean": 35.20821981794227,
+   "sd": 3.3409584508548797,
+   "validPixels": 358,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2009,
+   "index": "LST",
+   "mean": 36.43130746371045,
+   "sd": 3.6077844256466323,
+   "validPixels": 441,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2010,
+   "index": "LST",
+   "mean": 35.27170215575282,
+   "sd": 2.1178978941184377,
+   "validPixels": 444,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2011,
+   "index": "LST",
+   "mean": 39.25831241635275,
+   "sd": 2.8636352053883356,
+   "validPixels": 881,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2012,
+   "index": "LST",
+   "mean": 38.68575920143933,
+   "sd": 4.223931870869623,
+   "validPixels": 80,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2013,
+   "index": "LST",
+   "mean": 35.507135611241594,
+   "sd": 3.930120408573472,
+   "validPixels": 448,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2014,
+   "index": "LST",
+   "mean": 41.969835625809225,
+   "sd": 2.8413221603523593,
+   "validPixels": 905,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2015,
+   "index": "LST",
+   "mean": 33.527859613061175,
+   "sd": 4.052227908957464,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2016,
+   "index": "LST",
+   "mean": 45.441055123413946,
+   "sd": 3.7073796309809346,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2017,
+   "index": "LST",
+   "mean": 41.37748710996982,
+   "sd": 4.49680851570365,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2018,
+   "index": "LST",
+   "mean": 34.48609779019009,
+   "sd": 2.9493075887626987,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2019,
+   "index": "LST",
+   "mean": 36.56727152782493,
+   "sd": 2.6182652685770162,
+   "validPixels": 840,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2020,
+   "index": "LST",
+   "mean": 32.808331474356564,
+   "sd": 1.5526862613096375,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 7,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2021,
+   "index": "LST",
+   "mean": 33.323954673192496,
+   "sd": 3.1799086385161197,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2022,
+   "index": "LST",
+   "mean": 35.27189103350627,
+   "sd": 2.8037895255153407,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 13,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2023,
+   "index": "LST",
+   "mean": 37.286662746011,
+   "sd": 3.2444969875525573,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 17,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2024,
+   "index": "LST",
+   "mean": 37.32231044610659,
+   "sd": 3.306973435212391,
+   "validPixels": 893,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2025,
+   "index": "LST",
+   "mean": 38.62929670756763,
+   "sd": 1.1573858001370296,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 11,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2026,
+   "index": "LST",
+   "mean": 37.751845152402566,
+   "sd": 3.653311850471344,
+   "validPixels": 913,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2000,
+   "index": "NDVI",
+   "mean": 0.622222035555504,
+   "sd": 0.09016791179969007,
+   "validPixels": 487,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2001,
+   "index": "NDVI",
+   "mean": 0.5211797118172973,
+   "sd": 0.15406393716618677,
+   "validPixels": 757,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2002,
+   "index": "NDVI",
+   "mean": 0.583960123574696,
+   "sd": 0.08909926533288416,
+   "validPixels": 368,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2003,
+   "index": "NDVI",
+   "mean": 0.6346755435451531,
+   "sd": 0.10892295902833196,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2004,
+   "index": "NDVI",
+   "mean": 0.5423621185597577,
+   "sd": 0.07875399585503132,
+   "validPixels": 567,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2005,
+   "index": "NDVI",
+   "mean": 0.5898354709201507,
+   "sd": 0.08594541510887936,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2006,
+   "index": "NDVI",
+   "mean": 0.5399621148547057,
+   "sd": 0.10911846674021337,
+   "validPixels": 737,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2007,
+   "index": "NDVI",
+   "mean": 0.6913297677330864,
+   "sd": 0.09468582938828456,
+   "validPixels": 757,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2008,
+   "index": "NDVI",
+   "mean": 0.6025749927890905,
+   "sd": 0.11787346033077686,
+   "validPixels": 358,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2009,
+   "index": "NDVI",
+   "mean": 0.4740573696079019,
+   "sd": 0.06328348932423762,
+   "validPixels": 441,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2010,
+   "index": "NDVI",
+   "mean": 0.6442892322401266,
+   "sd": 0.08333893808181937,
+   "validPixels": 444,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2011,
+   "index": "NDVI",
+   "mean": 0.5293261737326218,
+   "sd": 0.09420962442644233,
+   "validPixels": 881,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2012,
+   "index": "NDVI",
+   "mean": 0.5148845902004876,
+   "sd": 0.11155729036729131,
+   "validPixels": 80,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2013,
+   "index": "NDVI",
+   "mean": 0.5115983967257898,
+   "sd": 0.09745073305296477,
+   "validPixels": 448,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2014,
+   "index": "NDVI",
+   "mean": 0.608237090315945,
+   "sd": 0.11288619773435943,
+   "validPixels": 905,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2015,
+   "index": "NDVI",
+   "mean": 0.5465652083347823,
+   "sd": 0.10213866079542235,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2016,
+   "index": "NDVI",
+   "mean": 0.553348268136688,
+   "sd": 0.12149007244677082,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2017,
+   "index": "NDVI",
+   "mean": 0.506980513860772,
+   "sd": 0.10126552371733974,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2018,
+   "index": "NDVI",
+   "mean": 0.6105699037280393,
+   "sd": 0.09317895239946761,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2019,
+   "index": "NDVI",
+   "mean": 0.6733688928500057,
+   "sd": 0.11210127771388144,
+   "validPixels": 840,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2020,
+   "index": "NDVI",
+   "mean": 0.7712051279509582,
+   "sd": 0.06976408831743292,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 7,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2021,
+   "index": "NDVI",
+   "mean": 0.6453147303106012,
+   "sd": 0.0902797673638047,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2022,
+   "index": "NDVI",
+   "mean": 0.5879569518001939,
+   "sd": 0.1503147223385305,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 13,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2023,
+   "index": "NDVI",
+   "mean": 0.3738344399918952,
+   "sd": 0.23405248724753128,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 17,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2024,
+   "index": "NDVI",
+   "mean": 0.19209537241087693,
+   "sd": 0.1102963388282695,
+   "validPixels": 893,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2025,
+   "index": "NDVI",
+   "mean": 0.5048463113934966,
+   "sd": 0.13637086931812115,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 11,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2026,
+   "index": "NDVI",
+   "mean": 0.498345514492213,
+   "sd": 0.14377236579751357,
+   "validPixels": 913,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2000,
+   "index": "SAVI",
+   "mean": 0.3884127565844295,
+   "sd": 0.05835367941714025,
+   "validPixels": 487,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2001,
+   "index": "SAVI",
+   "mean": 0.35074186851908384,
+   "sd": 0.08658345749770552,
+   "validPixels": 757,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2002,
+   "index": "SAVI",
+   "mean": 0.3585138107993965,
+   "sd": 0.07000213337238566,
+   "validPixels": 368,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2003,
+   "index": "SAVI",
+   "mean": 0.3830037698871903,
+   "sd": 0.07293206015502365,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2004,
+   "index": "SAVI",
+   "mean": 0.2338375470116244,
+   "sd": 0.0445532177364244,
+   "validPixels": 567,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2005,
+   "index": "SAVI",
+   "mean": 0.35698131697585506,
+   "sd": 0.05196779673073429,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2006,
+   "index": "SAVI",
+   "mean": 0.3311524481916555,
+   "sd": 0.06609798157377418,
+   "validPixels": 737,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2007,
+   "index": "SAVI",
+   "mean": 0.42978921616494126,
+   "sd": 0.0692845107943205,
+   "validPixels": 757,
+   "totalPixels": 924,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2008,
+   "index": "SAVI",
+   "mean": 0.3836256682995447,
+   "sd": 0.08029427591396296,
+   "validPixels": 358,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2009,
+   "index": "SAVI",
+   "mean": 0.25548227138765683,
+   "sd": 0.057476179703662915,
+   "validPixels": 441,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2010,
+   "index": "SAVI",
+   "mean": 0.39738953019767437,
+   "sd": 0.0496925492251696,
+   "validPixels": 444,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2011,
+   "index": "SAVI",
+   "mean": 0.31224617873336874,
+   "sd": 0.05424407857596276,
+   "validPixels": 881,
+   "totalPixels": 924,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2012,
+   "index": "SAVI",
+   "mean": 0.3368652294311331,
+   "sd": 0.07544274746833002,
+   "validPixels": 80,
+   "totalPixels": 924,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2013,
+   "index": "SAVI",
+   "mean": 0.3237258738925367,
+   "sd": 0.06544793395351305,
+   "validPixels": 448,
+   "totalPixels": 924,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2014,
+   "index": "SAVI",
+   "mean": 0.3673050182897782,
+   "sd": 0.07873296542069991,
+   "validPixels": 905,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2015,
+   "index": "SAVI",
+   "mean": 0.3462350722193836,
+   "sd": 0.06595187749664437,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2016,
+   "index": "SAVI",
+   "mean": 0.34247549296031216,
+   "sd": 0.07549293698427678,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2017,
+   "index": "SAVI",
+   "mean": 0.31380724536303356,
+   "sd": 0.05804978022653902,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2018,
+   "index": "SAVI",
+   "mean": 0.38649362588905817,
+   "sd": 0.05906805930943653,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2019,
+   "index": "SAVI",
+   "mean": 0.41926327780622724,
+   "sd": 0.09411073167086612,
+   "validPixels": 840,
+   "totalPixels": 924,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2020,
+   "index": "SAVI",
+   "mean": 0.5122601690180681,
+   "sd": 0.05328254942757321,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 7,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2021,
+   "index": "SAVI",
+   "mean": 0.4003071290422515,
+   "sd": 0.06396344133653839,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2022,
+   "index": "SAVI",
+   "mean": 0.3814170084681474,
+   "sd": 0.09791399083394466,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 13,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2023,
+   "index": "SAVI",
+   "mean": 0.24466011623981132,
+   "sd": 0.14499432032832454,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 17,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2024,
+   "index": "SAVI",
+   "mean": 0.1406895841908061,
+   "sd": 0.07824329297982703,
+   "validPixels": 893,
+   "totalPixels": 924,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2025,
+   "index": "SAVI",
+   "mean": 0.3207321327683704,
+   "sd": 0.08649392039124985,
+   "validPixels": 924,
+   "totalPixels": 924,
+   "nScenes": 11,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "mine",
+   "zoneType": "active_mine",
+   "year": 2026,
+   "index": "SAVI",
+   "mean": 0.3158434860080251,
+   "sd": 0.10564878893325858,
+   "validPixels": 913,
+   "totalPixels": 924,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3573,7 +4869,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3584,7 +4881,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3595,7 +4893,8 @@
    "sd": 4.886489368478344,
    "validPixels": 134,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3606,7 +4905,8 @@
    "sd": 5.044169623569133,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3617,7 +4917,8 @@
    "sd": 2.82154068574458,
    "validPixels": 191,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3628,7 +4929,8 @@
    "sd": 2.8369912323089705,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3639,7 +4941,8 @@
    "sd": 3.246459205164182,
    "validPixels": 195,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3650,7 +4953,8 @@
    "sd": 2.3079827221528726,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3661,7 +4965,8 @@
    "sd": 2.360757830576052,
    "validPixels": 56,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3672,7 +4977,8 @@
    "sd": 3.83350083403981,
    "validPixels": 187,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3683,7 +4989,8 @@
    "sd": 2.800992629390466,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3694,7 +5001,8 @@
    "sd": 3.8252064280074896,
    "validPixels": 179,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3705,7 +5013,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3716,7 +5025,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3727,7 +5037,8 @@
    "sd": 2.090481430551826,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3738,7 +5049,8 @@
    "sd": 2.3180105822727923,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3749,7 +5061,8 @@
    "sd": 3.442171239186618,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3760,7 +5073,8 @@
    "sd": 2.382267752893707,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3771,7 +5085,8 @@
    "sd": 3.0191740978284027,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3782,7 +5097,8 @@
    "sd": 1.6206061792468907,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3793,7 +5109,8 @@
    "sd": 2.2459236860505367,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3804,7 +5121,8 @@
    "sd": 1.9875179064311017,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3815,7 +5133,8 @@
    "sd": 4.227064366215923,
    "validPixels": 169,
    "totalPixels": 487,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3826,7 +5145,8 @@
    "sd": 2.120110276134916,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3837,7 +5157,8 @@
    "sd": 1.8793041038358784,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3848,7 +5169,8 @@
    "sd": 3.271058042034795,
    "validPixels": 212,
    "totalPixels": 487,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3859,7 +5181,8 @@
    "sd": 1.5605675015953149,
    "validPixels": 210,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3870,18 +5193,20 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "NDVI",
-   "mean": 0.4852868258264023,
-   "sd": 0.01544758677482605,
+   "mean": null,
+   "sd": null,
    "validPixels": 2,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": true
   },
   {
    "zoneId": "north_dune",
@@ -3892,7 +5217,8 @@
    "sd": 0.08919191043577925,
    "validPixels": 352,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3903,7 +5229,8 @@
    "sd": 0.09963059128658701,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3914,7 +5241,8 @@
    "sd": 0.10567978804438745,
    "validPixels": 464,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3925,7 +5253,8 @@
    "sd": 0.07500546449637704,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3936,7 +5265,8 @@
    "sd": 0.07812427539895646,
    "validPixels": 454,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3947,7 +5277,8 @@
    "sd": 0.06898502951552585,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3958,7 +5289,8 @@
    "sd": 0.08735196225205043,
    "validPixels": 56,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3969,7 +5301,8 @@
    "sd": 0.0915853261209365,
    "validPixels": 461,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3980,7 +5313,8 @@
    "sd": 0.0482601583345972,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -3991,7 +5325,8 @@
    "sd": 0.060280247535254704,
    "validPixels": 451,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4002,7 +5337,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4013,7 +5349,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4024,7 +5361,8 @@
    "sd": 0.07305379170211435,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4035,7 +5373,8 @@
    "sd": 0.07205445632418836,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4046,7 +5385,8 @@
    "sd": 0.0777742735689735,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4057,7 +5397,8 @@
    "sd": 0.06491448115940637,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4068,7 +5409,8 @@
    "sd": 0.07438175789376257,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4079,7 +5421,8 @@
    "sd": 0.08175961129435255,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4090,7 +5433,8 @@
    "sd": 0.06413179739522724,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4101,7 +5445,8 @@
    "sd": 0.08224269301992286,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4112,7 +5457,8 @@
    "sd": 0.08380262992121071,
    "validPixels": 427,
    "totalPixels": 487,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4123,7 +5469,8 @@
    "sd": 0.12092900132188322,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4134,7 +5481,8 @@
    "sd": 0.1237772178301352,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4145,7 +5493,8 @@
    "sd": 0.11728134189506928,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4156,7 +5505,8 @@
    "sd": 0.051106067282974774,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4167,18 +5517,20 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "SAVI",
-   "mean": 0.20812165375389804,
-   "sd": 0.008500337600708008,
+   "mean": null,
+   "sd": null,
    "validPixels": 2,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": true
   },
   {
    "zoneId": "north_dune",
@@ -4189,7 +5541,8 @@
    "sd": 0.053043026813474295,
    "validPixels": 352,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4200,7 +5553,8 @@
    "sd": 0.07876631404178627,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4211,7 +5565,8 @@
    "sd": 0.06872801761282489,
    "validPixels": 464,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4222,7 +5577,8 @@
    "sd": 0.04627980247088562,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4233,7 +5589,8 @@
    "sd": 0.05324770882988627,
    "validPixels": 454,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4244,7 +5601,8 @@
    "sd": 0.03870527234758999,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 2
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4255,7 +5613,8 @@
    "sd": 0.06497382049592168,
    "validPixels": 56,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4266,7 +5625,8 @@
    "sd": 0.05658200099605726,
    "validPixels": 461,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4277,7 +5637,8 @@
    "sd": 0.028222937383859732,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4288,7 +5649,8 @@
    "sd": 0.03795582026114922,
    "validPixels": 451,
    "totalPixels": 487,
-   "nScenes": 4
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4299,7 +5661,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 1
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4310,7 +5673,8 @@
    "sd": null,
    "validPixels": 0,
    "totalPixels": 487,
-   "nScenes": 3
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4321,7 +5685,8 @@
    "sd": 0.04779453903657878,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4332,7 +5697,8 @@
    "sd": 0.04734849254009007,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4343,7 +5709,8 @@
    "sd": 0.05099244759133053,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4354,7 +5721,8 @@
    "sd": 0.037023602883646825,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4365,7 +5733,8 @@
    "sd": 0.056276426596131905,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4376,7 +5745,8 @@
    "sd": 0.05676824803880396,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 9
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4387,7 +5757,8 @@
    "sd": 0.04725867067374064,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 7
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4398,7 +5769,8 @@
    "sd": 0.05242476385624138,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 6
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4409,7 +5781,8 @@
    "sd": 0.0635235562900163,
    "validPixels": 427,
    "totalPixels": 487,
-   "nScenes": 13
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4420,7 +5793,8 @@
    "sd": 0.07022261053548709,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 17
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4431,7 +5805,8 @@
    "sd": 0.06385889308858353,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 10
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4442,7 +5817,8 @@
    "sd": 0.0747171772899554,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 11
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "north_dune",
@@ -4453,1789 +5829,1952 @@
    "sd": 0.03296079330835071,
    "validPixels": 487,
    "totalPixels": 487,
-   "nScenes": 8
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2000,
    "index": "LST",
-   "mean": 36.51950878194363,
+   "mean": 36.51963366107311,
    "sd": 1.6525933679211817,
    "validPixels": 283,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "LST",
-   "mean": 33.90442380554453,
-   "sd": 3.365504321672834,
-   "validPixels": 3806,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 34.23852908614642,
+   "sd": 3.1221121054399696,
+   "validPixels": 3412,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2002,
    "index": "LST",
-   "mean": 42.41793006311588,
-   "sd": 7.241206418026314,
-   "validPixels": 2006,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 42.550517618418496,
+   "sd": 7.3569399254129575,
+   "validPixels": 1892,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2003,
    "index": "LST",
-   "mean": 38.304383030485724,
-   "sd": 3.2036826754138823,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 38.13795810881586,
+   "sd": 3.018151413566514,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2004,
    "index": "LST",
-   "mean": 32.24020183653573,
-   "sd": 7.77876547060711,
-   "validPixels": 2920,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 33.967924563256524,
+   "sd": 6.649971145601669,
+   "validPixels": 2566,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2005,
    "index": "LST",
-   "mean": 32.62086413987415,
-   "sd": 2.3070649748988274,
-   "validPixels": 3959,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 32.635711953840044,
+   "sd": 2.0699816270002964,
+   "validPixels": 3499,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2006,
    "index": "LST",
-   "mean": 38.88077434104585,
-   "sd": 3.624263733072899,
-   "validPixels": 3617,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 38.981745849580896,
+   "sd": 3.662150932289971,
+   "validPixels": 3157,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2007,
    "index": "LST",
-   "mean": 32.65629113598067,
-   "sd": 1.9656792849427378,
-   "validPixels": 3885,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 32.65055225405049,
+   "sd": 1.8347895359002255,
+   "validPixels": 3472,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "LST",
-   "mean": 33.00923865811514,
-   "sd": 2.0419372871049886,
-   "validPixels": 1173,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "mean": 33.02227814137913,
+   "sd": 2.2150780850693756,
+   "validPixels": 925,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2009,
    "index": "LST",
-   "mean": 38.51583048937832,
-   "sd": 4.721056164435952,
-   "validPixels": 2262,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 39.19140463155691,
+   "sd": 4.628582737612529,
+   "validPixels": 1999,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2010,
    "index": "LST",
-   "mean": 36.46755870446961,
-   "sd": 2.3370198580173858,
-   "validPixels": 2278,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 36.741997698599626,
+   "sd": 2.3256074648935954,
+   "validPixels": 1843,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2011,
    "index": "LST",
-   "mean": 39.96194070320029,
-   "sd": 3.531097694715648,
-   "validPixels": 3839,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 40.284950158278555,
+   "sd": 3.4974092154503724,
+   "validPixels": 3426,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2012,
    "index": "LST",
-   "mean": 41.767063473845596,
-   "sd": 4.1667915849943284,
-   "validPixels": 1054,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "mean": 41.97223913611584,
+   "sd": 4.089573425184556,
+   "validPixels": 959,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2013,
    "index": "LST",
-   "mean": 36.52510157444695,
-   "sd": 3.187369756234638,
-   "validPixels": 1291,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 36.74151059400213,
+   "sd": 3.1262732962207975,
+   "validPixels": 1214,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2014,
    "index": "LST",
-   "mean": 42.654373960192274,
-   "sd": 2.9824236205179613,
-   "validPixels": 3652,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 43.06622871557062,
+   "sd": 2.836882527182831,
+   "validPixels": 3218,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2015,
    "index": "LST",
-   "mean": 40.41683241041959,
-   "sd": 4.939804780989262,
-   "validPixels": 3947,
-   "totalPixels": 4054,
-   "nScenes": 9
+   "mean": 41.558740025995185,
+   "sd": 3.980574131775149,
+   "validPixels": 3487,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2016,
    "index": "LST",
-   "mean": 47.105275296160976,
-   "sd": 3.968574431503822,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 47.70633631640379,
+   "sd": 3.735050730520761,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2017,
    "index": "LST",
-   "mean": 42.233969590397145,
-   "sd": 3.6482376844366917,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
+   "mean": 42.471135076793026,
+   "sd": 3.2768810242137083,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2018,
    "index": "LST",
-   "mean": 33.35265257066358,
-   "sd": 1.5576537161556374,
-   "validPixels": 4053,
-   "totalPixels": 4054,
-   "nScenes": 8
+   "mean": 33.536860045517884,
+   "sd": 1.5006028371386693,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2019,
    "index": "LST",
-   "mean": 38.27393611035831,
-   "sd": 4.040230723401708,
-   "validPixels": 3744,
-   "totalPixels": 4054,
-   "nScenes": 9
+   "mean": 38.67423450572135,
+   "sd": 4.123937838016439,
+   "validPixels": 3284,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2020,
    "index": "LST",
-   "mean": 37.70781954691427,
-   "sd": 5.008273620728338,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 7
+   "mean": 38.439160565013715,
+   "sd": 4.853862199061369,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2021,
    "index": "LST",
-   "mean": 38.73236069860552,
-   "sd": 5.203532693466867,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 39.796237496718,
+   "sd": 4.52087421796306,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2022,
    "index": "LST",
-   "mean": 38.77732569409433,
-   "sd": 4.186409697798106,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 13
+   "mean": 39.28831095152299,
+   "sd": 3.9973542670708877,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2023,
    "index": "LST",
-   "mean": 37.270396734395334,
-   "sd": 2.171370520606167,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 17
+   "mean": 37.22108952983398,
+   "sd": 2.023486039148181,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2024,
    "index": "LST",
-   "mean": 38.02992624489977,
-   "sd": 2.5870989563393283,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
+   "mean": 38.006412168781985,
+   "sd": 2.6735978508399105,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2025,
    "index": "LST",
-   "mean": 41.69068197621596,
-   "sd": 3.1882551960502763,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 11
+   "mean": 42.04001514336837,
+   "sd": 3.182068174717417,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2026,
    "index": "LST",
-   "mean": 35.25322832273532,
-   "sd": 5.234942729473751,
-   "validPixels": 3307,
-   "totalPixels": 4054,
-   "nScenes": 8
+   "mean": 34.68292246706616,
+   "sd": 5.109155146760431,
+   "validPixels": 2865,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2000,
    "index": "NDVI",
-   "mean": 0.6356565133569269,
+   "mean": 0.6356640983299255,
    "sd": 0.09425879597301638,
    "validPixels": 283,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "NDVI",
-   "mean": 0.5640933528323607,
-   "sd": 0.13618668746140628,
-   "validPixels": 3768,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 0.5797600493700908,
+   "sd": 0.1236442276552302,
+   "validPixels": 3396,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2002,
    "index": "NDVI",
-   "mean": 0.5445706869564044,
-   "sd": 0.11191978500154816,
-   "validPixels": 1886,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 0.5422262294926791,
+   "sd": 0.11209856685507642,
+   "validPixels": 1772,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2003,
    "index": "NDVI",
-   "mean": 0.6331431466416388,
-   "sd": 0.09848248580486076,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.6308652374713888,
+   "sd": 0.09298394476220838,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2004,
    "index": "NDVI",
-   "mean": 0.5976709314622909,
-   "sd": 0.1045705356524486,
-   "validPixels": 2920,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.6035578212230692,
+   "sd": 0.10511887446762921,
+   "validPixels": 2566,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2005,
    "index": "NDVI",
-   "mean": 0.5745159932456188,
-   "sd": 0.07702383732942734,
-   "validPixels": 3959,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.5730590122994096,
+   "sd": 0.07122664616028973,
+   "validPixels": 3499,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2006,
    "index": "NDVI",
-   "mean": 0.522544934789966,
-   "sd": 0.10819977092483272,
-   "validPixels": 3617,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.5149953934336121,
+   "sd": 0.10504194152026887,
+   "validPixels": 3157,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2007,
    "index": "NDVI",
-   "mean": 0.6912122824675974,
-   "sd": 0.08037522241743256,
-   "validPixels": 3885,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 0.6899961394765568,
+   "sd": 0.07729537611360816,
+   "validPixels": 3472,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "NDVI",
-   "mean": 0.5748978071775066,
-   "sd": 0.10980180360034136,
-   "validPixels": 1173,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "mean": 0.5531835039400887,
+   "sd": 0.10193464011101495,
+   "validPixels": 925,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2009,
    "index": "NDVI",
-   "mean": 0.514377378186909,
-   "sd": 0.10560597156867826,
-   "validPixels": 2262,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 0.5165491868207266,
+   "sd": 0.11040468834824266,
+   "validPixels": 1999,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2010,
    "index": "NDVI",
-   "mean": 0.5914265721272745,
-   "sd": 0.0885258052662924,
-   "validPixels": 2278,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 0.5759910370630795,
+   "sd": 0.08478399022580836,
+   "validPixels": 1843,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2011,
    "index": "NDVI",
-   "mean": 0.5163464802142109,
-   "sd": 0.10342766138094643,
-   "validPixels": 3839,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 0.5093388661849654,
+   "sd": 0.10145200986472415,
+   "validPixels": 3426,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2012,
    "index": "NDVI",
-   "mean": 0.5079218527807863,
-   "sd": 0.10803339788407636,
-   "validPixels": 1054,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "mean": 0.5088070605198433,
+   "sd": 0.10772641291081861,
+   "validPixels": 959,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2013,
    "index": "NDVI",
-   "mean": 0.5110231099804728,
-   "sd": 0.11259782431979709,
-   "validPixels": 1289,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.5060071798031418,
+   "sd": 0.11260973026853467,
+   "validPixels": 1212,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2014,
    "index": "NDVI",
-   "mean": 0.59016467351323,
-   "sd": 0.09827042254356849,
-   "validPixels": 3652,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 0.5794606070135191,
+   "sd": 0.09153314350104019,
+   "validPixels": 3218,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2015,
    "index": "NDVI",
-   "mean": 0.5382540740720021,
-   "sd": 0.09008976207874611,
-   "validPixels": 3947,
-   "totalPixels": 4054,
-   "nScenes": 9
+   "mean": 0.5293914187055786,
+   "sd": 0.084573373561288,
+   "validPixels": 3487,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2016,
    "index": "NDVI",
-   "mean": 0.52723762401413,
-   "sd": 0.11899777925058497,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 0.5128367718568027,
+   "sd": 0.11320537313101202,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2017,
    "index": "NDVI",
-   "mean": 0.4865534055340471,
-   "sd": 0.0944225940814427,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
+   "mean": 0.4766046051589636,
+   "sd": 0.0896415335546727,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2018,
    "index": "NDVI",
-   "mean": 0.628056216075769,
-   "sd": 0.07995950769891728,
-   "validPixels": 4053,
-   "totalPixels": 4054,
-   "nScenes": 8
+   "mean": 0.6224593688117047,
+   "sd": 0.078801328067857,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2019,
    "index": "NDVI",
-   "mean": 0.5855033249261884,
-   "sd": 0.16165932642656983,
-   "validPixels": 3744,
-   "totalPixels": 4054,
-   "nScenes": 9
+   "mean": 0.5699002696652402,
+   "sd": 0.16236991951775284,
+   "validPixels": 3284,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2020,
    "index": "NDVI",
-   "mean": 0.537916900311078,
-   "sd": 0.2670741288163339,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 7
+   "mean": 0.5042933633124916,
+   "sd": 0.26518404737250223,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2021,
    "index": "NDVI",
-   "mean": 0.37705088922984437,
-   "sd": 0.21470479458479536,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
+   "mean": 0.3367874107834355,
+   "sd": 0.19271728974707195,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2022,
    "index": "NDVI",
-   "mean": 0.3406954985627281,
-   "sd": 0.1473201942409306,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 13
+   "mean": 0.31717370389298644,
+   "sd": 0.11778764285651136,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2023,
    "index": "NDVI",
-   "mean": 0.440012583121161,
-   "sd": 0.15971535329049763,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 17
+   "mean": 0.47590539592995534,
+   "sd": 0.13399169379150316,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2024,
    "index": "NDVI",
-   "mean": 0.5693339919154335,
-   "sd": 0.15911680602909356,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
+   "mean": 0.6159296798189424,
+   "sd": 0.09149436725811928,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2025,
    "index": "NDVI",
-   "mean": 0.45644858751144585,
-   "sd": 0.10424497929659648,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 11
+   "mean": 0.45491056272834535,
+   "sd": 0.09585859280024933,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2026,
    "index": "NDVI",
-   "mean": 0.4828268552221193,
-   "sd": 0.09542518652685938,
-   "validPixels": 3307,
-   "totalPixels": 4054,
-   "nScenes": 8
+   "mean": 0.49437058453787264,
+   "sd": 0.0845932038220255,
+   "validPixels": 2865,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2000,
    "index": "SAVI",
-   "mean": 0.4071524620261704,
+   "mean": 0.40716317039141625,
    "sd": 0.062404404603452486,
    "validPixels": 283,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2001,
    "index": "SAVI",
-   "mean": 0.35937931271183554,
-   "sd": 0.07577299133080259,
-   "validPixels": 3768,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "mean": 0.3642763356252782,
+   "sd": 0.07087040010385916,
+   "validPixels": 3396,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2002,
    "index": "SAVI",
-   "mean": 0.33906754689835833,
-   "sd": 0.0684864586309412,
-   "validPixels": 1886,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 0.3426378273035091,
+   "sd": 0.0684268741235403,
+   "validPixels": 1772,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2003,
    "index": "SAVI",
-   "mean": 0.36160108115005785,
-   "sd": 0.07220569643444753,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.358578010902073,
+   "sd": 0.06945834318551429,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2004,
    "index": "SAVI",
-   "mean": 0.3442152749398748,
-   "sd": 0.09117351176297536,
-   "validPixels": 2920,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.361012565384116,
+   "sd": 0.08338037280211255,
+   "validPixels": 2566,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2005,
    "index": "SAVI",
-   "mean": 0.3416947019984994,
-   "sd": 0.048404322025577776,
-   "validPixels": 3959,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.340561419101195,
+   "sd": 0.04547566878441038,
+   "validPixels": 3499,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2006,
    "index": "SAVI",
-   "mean": 0.30340913702293154,
-   "sd": 0.0723678406850689,
-   "validPixels": 3617,
-   "totalPixels": 4054,
-   "nScenes": 3
+   "mean": 0.2968449525640973,
+   "sd": 0.07038364016033177,
+   "validPixels": 3157,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2007,
    "index": "SAVI",
-   "mean": 0.43689214702935525,
-   "sd": 0.05551235114487113,
-   "validPixels": 3885,
-   "totalPixels": 4054,
-   "nScenes": 2
+   "mean": 0.4374011780522294,
+   "sd": 0.05387626153026825,
+   "validPixels": 3472,
+   "totalPixels": 3594,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2008,
    "index": "SAVI",
-   "mean": 0.3373809177724108,
-   "sd": 0.09050024823006597,
-   "validPixels": 1173,
-   "totalPixels": 4054,
-   "nScenes": 1
+   "mean": 0.3177169956410707,
+   "sd": 0.08283171850174295,
+   "validPixels": 925,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
    "zoneId": "south_dune",
    "zoneType": "mined",
    "year": 2009,
    "index": "SAVI",
-   "mean": 0.29434667074651216,
-   "sd": 0.08197879227434417,
+   "mean": 0.303495618497441,
+   "sd": 0.08170661717371676,
+   "validPixels": 1999,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2010,
+   "index": "SAVI",
+   "mean": 0.35657897932461097,
+   "sd": 0.060345317310706054,
+   "validPixels": 1843,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2011,
+   "index": "SAVI",
+   "mean": 0.28917059102319104,
+   "sd": 0.06726395865646377,
+   "validPixels": 3426,
+   "totalPixels": 3594,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2012,
+   "index": "SAVI",
+   "mean": 0.29723783514940877,
+   "sd": 0.08016636017053223,
+   "validPixels": 959,
+   "totalPixels": 3594,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2013,
+   "index": "SAVI",
+   "mean": 0.28423093785411324,
+   "sd": 0.07902304856646197,
+   "validPixels": 1212,
+   "totalPixels": 3594,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2014,
+   "index": "SAVI",
+   "mean": 0.3542776801576464,
+   "sd": 0.06856093047629769,
+   "validPixels": 3218,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2015,
+   "index": "SAVI",
+   "mean": 0.3164305660878146,
+   "sd": 0.05931894016557166,
+   "validPixels": 3487,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2016,
+   "index": "SAVI",
+   "mean": 0.31472516240394877,
+   "sd": 0.07141391888458654,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2017,
+   "index": "SAVI",
+   "mean": 0.2910024440559912,
+   "sd": 0.05099913826977032,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2018,
+   "index": "SAVI",
+   "mean": 0.3949435444672758,
+   "sd": 0.05028111071959327,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2019,
+   "index": "SAVI",
+   "mean": 0.3735120179325469,
+   "sd": 0.11081056254105186,
+   "validPixels": 3284,
+   "totalPixels": 3594,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2020,
+   "index": "SAVI",
+   "mean": 0.32868551317405653,
+   "sd": 0.1676704706231882,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 7,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2021,
+   "index": "SAVI",
+   "mean": 0.21348021031347914,
+   "sd": 0.11885028572537885,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2022,
+   "index": "SAVI",
+   "mean": 0.21639804599186555,
+   "sd": 0.07765046902426813,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 13,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2023,
+   "index": "SAVI",
+   "mean": 0.30854060607844586,
+   "sd": 0.08695337039395819,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 17,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2024,
+   "index": "SAVI",
+   "mean": 0.42469916039103317,
+   "sd": 0.06833611793579017,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2025,
+   "index": "SAVI",
+   "mean": 0.2988388019998419,
+   "sd": 0.07270912045726621,
+   "validPixels": 3594,
+   "totalPixels": 3594,
+   "nScenes": 11,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "south_dune",
+   "zoneType": "mined",
+   "year": 2026,
+   "index": "SAVI",
+   "mean": 0.3063451348133294,
+   "sd": 0.06513541631052558,
+   "validPixels": 2865,
+   "totalPixels": 3594,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2000,
+   "index": "LST",
+   "mean": null,
+   "sd": null,
+   "validPixels": 102,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": true
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2001,
+   "index": "LST",
+   "mean": 26.686223567963413,
+   "sd": 2.315735804874839,
+   "validPixels": 414,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2002,
+   "index": "LST",
+   "mean": 34.31240047979748,
+   "sd": 5.3799320749064,
+   "validPixels": 1292,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2003,
+   "index": "LST",
+   "mean": 35.32975212183318,
+   "sd": 2.508955021652506,
+   "validPixels": 1842,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2004,
+   "index": "LST",
+   "mean": 31.937412094600067,
+   "sd": 2.3631314216369153,
+   "validPixels": 1716,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2005,
+   "index": "LST",
+   "mean": 32.642946914439484,
+   "sd": 3.3285194670658353,
+   "validPixels": 1809,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2006,
+   "index": "LST",
+   "mean": 38.62986028498988,
+   "sd": 3.358580039797499,
+   "validPixels": 1610,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2007,
+   "index": "LST",
+   "mean": 31.0363635537531,
+   "sd": 1.7101869422561669,
+   "validPixels": 1013,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2008,
+   "index": "LST",
+   "mean": 37.42563845862498,
+   "sd": 3.8563287986708503,
+   "validPixels": 899,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2009,
+   "index": "LST",
+   "mean": 37.64217894872039,
+   "sd": 2.8277941524355574,
+   "validPixels": 1702,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2010,
+   "index": "LST",
+   "mean": 38.56805192546423,
+   "sd": 3.3310698656627564,
+   "validPixels": 1629,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2011,
+   "index": "LST",
+   "mean": 38.78130356623192,
+   "sd": 3.1636410988077843,
+   "validPixels": 1762,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2012,
+   "index": "LST",
+   "mean": null,
+   "sd": null,
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": true
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2013,
+   "index": "LST",
+   "mean": 37.634568319408174,
+   "sd": 2.5438107614119665,
+   "validPixels": 436,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2014,
+   "index": "LST",
+   "mean": 43.253852355708574,
+   "sd": 2.7022218441001473,
+   "validPixels": 1845,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2015,
+   "index": "LST",
+   "mean": 39.76955006070901,
+   "sd": 4.036997859591901,
+   "validPixels": 1770,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2016,
+   "index": "LST",
+   "mean": 41.803945845543666,
+   "sd": 4.225743182264586,
+   "validPixels": 1850,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2017,
+   "index": "LST",
+   "mean": 37.945525101083014,
+   "sd": 4.160202735106327,
+   "validPixels": 1842,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2018,
+   "index": "LST",
+   "mean": 32.22985996323053,
+   "sd": 3.1268477294340458,
+   "validPixels": 1852,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2019,
+   "index": "LST",
+   "mean": 36.01995822481407,
+   "sd": 2.938360446921107,
+   "validPixels": 1688,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2020,
+   "index": "LST",
+   "mean": 35.77385204597553,
+   "sd": 2.966339545724244,
+   "validPixels": 1851,
+   "totalPixels": 2419,
+   "nScenes": 7,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2021,
+   "index": "LST",
+   "mean": 36.10834086736126,
+   "sd": 2.416768653095431,
+   "validPixels": 1894,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2022,
+   "index": "LST",
+   "mean": 31.9256475865894,
+   "sd": 3.3637558002628314,
+   "validPixels": 1822,
+   "totalPixels": 2419,
+   "nScenes": 13,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2023,
+   "index": "LST",
+   "mean": 32.590302333020894,
+   "sd": 2.7262314471498366,
+   "validPixels": 1897,
+   "totalPixels": 2419,
+   "nScenes": 17,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2024,
+   "index": "LST",
+   "mean": 37.065496871832984,
+   "sd": 1.2582354649150125,
+   "validPixels": 1843,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2025,
+   "index": "LST",
+   "mean": 36.605021530608205,
+   "sd": 1.7656329241546709,
+   "validPixels": 1880,
+   "totalPixels": 2419,
+   "nScenes": 11,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2026,
+   "index": "LST",
+   "mean": 35.44624042821832,
+   "sd": 3.098917985666255,
+   "validPixels": 1842,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2000,
+   "index": "NDVI",
+   "mean": 0.6860744309611037,
+   "sd": 0.07996812289246047,
+   "validPixels": 397,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2001,
+   "index": "NDVI",
+   "mean": 0.5755828633996736,
+   "sd": 0.05577628413077174,
+   "validPixels": 501,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2002,
+   "index": "NDVI",
+   "mean": 0.6240511171693718,
+   "sd": 0.0977243258991473,
+   "validPixels": 1759,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2003,
+   "index": "NDVI",
+   "mean": 0.6839444654925196,
+   "sd": 0.09904990439651938,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2004,
+   "index": "NDVI",
+   "mean": 0.6261111067729106,
+   "sd": 0.09651154137283956,
+   "validPixels": 2253,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2005,
+   "index": "NDVI",
+   "mean": 0.5562064011475324,
+   "sd": 0.09794218739385221,
+   "validPixels": 2323,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2006,
+   "index": "NDVI",
+   "mean": 0.5231532670313737,
+   "sd": 0.11706763841315677,
+   "validPixels": 2132,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2007,
+   "index": "NDVI",
+   "mean": 0.7197179433498005,
+   "sd": 0.08142485023462172,
+   "validPixels": 1389,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2008,
+   "index": "NDVI",
+   "mean": 0.5544407427044864,
+   "sd": 0.12491304119564024,
+   "validPixels": 1128,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2009,
+   "index": "NDVI",
+   "mean": 0.5956613288299879,
+   "sd": 0.12645423351029203,
+   "validPixels": 2270,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2010,
+   "index": "NDVI",
+   "mean": 0.5432256071717083,
+   "sd": 0.08470679030512124,
+   "validPixels": 1985,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
+  },
+  {
+   "zoneId": "tsf",
+   "zoneType": "tsf",
+   "year": 2011,
+   "index": "NDVI",
+   "mean": 0.5348225397773184,
+   "sd": 0.10790582785817272,
    "validPixels": 2262,
-   "totalPixels": 4054,
-   "nScenes": 4
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2010,
-   "index": "SAVI",
-   "mean": 0.3650430719399993,
-   "sd": 0.06070716267993897,
-   "validPixels": 2278,
-   "totalPixels": 4054,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2011,
-   "index": "SAVI",
-   "mean": 0.2944805194626575,
-   "sd": 0.06788208426379999,
-   "validPixels": 3839,
-   "totalPixels": 4054,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2012,
-   "index": "SAVI",
-   "mean": 0.2996698314339263,
-   "sd": 0.08022946942688286,
-   "validPixels": 1054,
-   "totalPixels": 4054,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2013,
-   "index": "SAVI",
-   "mean": 0.28851874736713023,
-   "sd": 0.07892764742459256,
-   "validPixels": 1289,
-   "totalPixels": 4054,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2014,
-   "index": "SAVI",
-   "mean": 0.3573844864917145,
-   "sd": 0.07304240855871995,
-   "validPixels": 3652,
-   "totalPixels": 4054,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2015,
-   "index": "SAVI",
-   "mean": 0.3240901923189142,
-   "sd": 0.06380148356667,
-   "validPixels": 3947,
-   "totalPixels": 4054,
-   "nScenes": 9
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2016,
-   "index": "SAVI",
-   "mean": 0.3238472602175139,
-   "sd": 0.07463855933960199,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2017,
-   "index": "SAVI",
-   "mean": 0.29721751116184814,
-   "sd": 0.053740510551873906,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2018,
-   "index": "SAVI",
-   "mean": 0.39838846598229233,
-   "sd": 0.051129147940266705,
-   "validPixels": 4053,
-   "totalPixels": 4054,
-   "nScenes": 8
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2019,
-   "index": "SAVI",
-   "mean": 0.3834994146393449,
-   "sd": 0.11040267192157101,
-   "validPixels": 3744,
-   "totalPixels": 4054,
-   "nScenes": 9
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2020,
-   "index": "SAVI",
-   "mean": 0.35164553226282924,
-   "sd": 0.1708445426617116,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 7
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2021,
-   "index": "SAVI",
-   "mean": 0.23851609672694798,
-   "sd": 0.13304995816268583,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2022,
-   "index": "SAVI",
-   "mean": 0.23018994320096664,
-   "sd": 0.0941025944229952,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 13
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2023,
-   "index": "SAVI",
-   "mean": 0.28628105586067476,
-   "sd": 0.10200120265330076,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 17
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2024,
-   "index": "SAVI",
-   "mean": 0.3942945187682444,
-   "sd": 0.10919205259572799,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 10
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2025,
-   "index": "SAVI",
-   "mean": 0.29813844347688473,
-   "sd": 0.07557787554236597,
-   "validPixels": 4054,
-   "totalPixels": 4054,
-   "nScenes": 11
-  },
-  {
-   "zoneId": "south_dune",
-   "zoneType": "mined",
-   "year": 2026,
-   "index": "SAVI",
-   "mean": 0.2999297329027987,
-   "sd": 0.0703773596501921,
-   "validPixels": 3307,
-   "totalPixels": 4054,
-   "nScenes": 8
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2000,
-   "index": "LST",
-   "mean": 37.95864331107617,
-   "sd": 2.7192570122536743,
-   "validPixels": 487,
-   "totalPixels": 503,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2001,
-   "index": "LST",
-   "mean": 34.68634568585268,
-   "sd": 5.847576913363264,
-   "validPixels": 412,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2002,
-   "index": "LST",
-   "mean": 42.16602648419974,
-   "sd": 3.5679943987318845,
-   "validPixels": 267,
-   "totalPixels": 503,
-   "nScenes": 2
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2003,
-   "index": "LST",
-   "mean": 40.21966499993691,
-   "sd": 3.3776118344454145,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2004,
-   "index": "LST",
-   "mean": 22.797524522587274,
-   "sd": 5.535584657526203,
-   "validPixels": 239,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2005,
-   "index": "LST",
-   "mean": 32.15366056472683,
-   "sd": 2.298894634470035,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2006,
-   "index": "LST",
-   "mean": 41.29098891546334,
-   "sd": 2.2532254307509496,
-   "validPixels": 316,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2007,
-   "index": "LST",
-   "mean": 31.255287809670342,
-   "sd": 1.8943854242908211,
-   "validPixels": 379,
-   "totalPixels": 503,
-   "nScenes": 2
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2008,
-   "index": "LST",
-   "mean": 39.20728331566695,
-   "sd": 1.994696220084222,
-   "validPixels": 132,
-   "totalPixels": 503,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2009,
-   "index": "LST",
-   "mean": 40.173066406139746,
-   "sd": 1.8452314964353267,
-   "validPixels": 194,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2010,
-   "index": "LST",
-   "mean": 33.7091463701677,
-   "sd": 1.9671156638053298,
-   "validPixels": 41,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2011,
-   "index": "LST",
-   "mean": 40.72311276886451,
-   "sd": 2.067673644912262,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2012,
-   "index": "LST",
-   "mean": null,
-   "sd": null,
-   "validPixels": 0,
-   "totalPixels": 503,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2013,
-   "index": "LST",
-   "mean": 35.858149816329615,
-   "sd": 4.006674101981921,
-   "validPixels": 386,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2014,
-   "index": "LST",
-   "mean": 43.79693161900404,
-   "sd": 1.8373426131759967,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2015,
-   "index": "LST",
-   "mean": 34.976769443333204,
-   "sd": 4.361875970154644,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 9
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2016,
-   "index": "LST",
-   "mean": 47.93461988576312,
-   "sd": 2.82008869708153,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2017,
-   "index": "LST",
-   "mean": 42.00282337671522,
-   "sd": 3.3660766506304616,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 10
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2018,
-   "index": "LST",
-   "mean": 36.589194166158805,
-   "sd": 2.3436823343729953,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2019,
-   "index": "LST",
-   "mean": 37.8144304235245,
-   "sd": 2.9666761720675505,
-   "validPixels": 419,
-   "totalPixels": 503,
-   "nScenes": 9
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2020,
-   "index": "LST",
-   "mean": 33.516759290982705,
-   "sd": 1.5211504540821437,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 7
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2021,
-   "index": "LST",
-   "mean": 35.7941465649058,
-   "sd": 1.7503499568377228,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2022,
-   "index": "LST",
-   "mean": 36.016046126614455,
-   "sd": 2.1584496522306917,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 13
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2023,
-   "index": "LST",
-   "mean": 36.88886498310937,
-   "sd": 3.317423510215553,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 17
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2024,
-   "index": "LST",
-   "mean": 36.48433976595658,
-   "sd": 4.051106954881369,
-   "validPixels": 472,
-   "totalPixels": 503,
-   "nScenes": 10
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2025,
-   "index": "LST",
-   "mean": 38.48121089732584,
-   "sd": 1.0668102337856509,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 11
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2026,
-   "index": "LST",
-   "mean": 36.266267992677314,
-   "sd": 2.4464088772133237,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2000,
-   "index": "NDVI",
-   "mean": 0.6222252074249984,
-   "sd": 0.09016791179969007,
-   "validPixels": 487,
-   "totalPixels": 503,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2001,
-   "index": "NDVI",
-   "mean": 0.600509645334959,
-   "sd": 0.07486718992455017,
-   "validPixels": 412,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2002,
-   "index": "NDVI",
-   "mean": 0.5836962235831937,
-   "sd": 0.08119334192727883,
-   "validPixels": 267,
-   "totalPixels": 503,
-   "nScenes": 2
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2003,
-   "index": "NDVI",
-   "mean": 0.6230483000545811,
-   "sd": 0.083457822627108,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2004,
-   "index": "NDVI",
-   "mean": 0.5221960421868408,
-   "sd": 0.05828445771968437,
-   "validPixels": 239,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2005,
-   "index": "NDVI",
-   "mean": 0.5923588392286492,
-   "sd": 0.05780721444245584,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2006,
-   "index": "NDVI",
-   "mean": 0.49777856970830353,
-   "sd": 0.07983549336505323,
-   "validPixels": 316,
-   "totalPixels": 503,
-   "nScenes": 3
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2007,
-   "index": "NDVI",
-   "mean": 0.6825673753314109,
-   "sd": 0.0864286052304739,
-   "validPixels": 379,
-   "totalPixels": 503,
-   "nScenes": 2
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2008,
-   "index": "NDVI",
-   "mean": 0.5181897465922694,
-   "sd": 0.08982907400151437,
-   "validPixels": 132,
-   "totalPixels": 503,
-   "nScenes": 1
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2009,
-   "index": "NDVI",
-   "mean": 0.45041490995225764,
-   "sd": 0.07024986196446696,
-   "validPixels": 194,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2010,
-   "index": "NDVI",
-   "mean": 0.5535461836310062,
-   "sd": 0.0864078336651331,
-   "validPixels": 41,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
-   "year": 2011,
-   "index": "NDVI",
-   "mean": 0.4983951051130091,
-   "sd": 0.07305678724974235,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 4
-  },
-  {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2012,
    "index": "NDVI",
    "mean": null,
    "sd": null,
-   "validPixels": 0,
-   "totalPixels": 503,
-   "nScenes": 1
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2013,
    "index": "NDVI",
-   "mean": 0.5005365205279746,
-   "sd": 0.09433086474353633,
-   "validPixels": 386,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.5237730081228212,
+   "sd": 0.13569929291652272,
+   "validPixels": 963,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2014,
    "index": "NDVI",
-   "mean": 0.5590838528620273,
-   "sd": 0.08863042039787282,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.2895996601095634,
+   "sd": 0.13589916386531486,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2015,
    "index": "NDVI",
-   "mean": 0.49642678567557896,
-   "sd": 0.07070964340215256,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 9
+   "mean": 0.23346894720740316,
+   "sd": 0.10514406471257425,
+   "validPixels": 2346,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2016,
    "index": "NDVI",
-   "mean": 0.48159847463540906,
-   "sd": 0.08250596041748393,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.21115057309168492,
+   "sd": 0.12595986707520268,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2017,
    "index": "NDVI",
-   "mean": 0.4603894102430939,
-   "sd": 0.07889482642706472,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 10
+   "mean": 0.16237423284127678,
+   "sd": 0.13374884196742481,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2018,
    "index": "NDVI",
-   "mean": 0.5609622112144824,
-   "sd": 0.07844028329597603,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
+   "mean": 0.1616140548620954,
+   "sd": 0.13797033894272784,
+   "validPixels": 2380,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2019,
    "index": "NDVI",
-   "mean": 0.649273218101196,
-   "sd": 0.11593314531225048,
-   "validPixels": 419,
-   "totalPixels": 503,
-   "nScenes": 9
+   "mean": 0.11472950542249898,
+   "sd": 0.1380090349812687,
+   "validPixels": 2262,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2020,
    "index": "NDVI",
-   "mean": 0.7492755749544205,
-   "sd": 0.0629693166574851,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 7
+   "mean": 0.10262036158953741,
+   "sd": 0.15767085678073253,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2021,
    "index": "NDVI",
-   "mean": 0.6097370686013525,
-   "sd": 0.07019164677409165,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.06754970052541659,
+   "sd": 0.14244913727312414,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2022,
    "index": "NDVI",
-   "mean": 0.6152138286280525,
-   "sd": 0.09020111843524703,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 13
+   "mean": 0.1143664324345072,
+   "sd": 0.07523958181354416,
+   "validPixels": 2308,
+   "totalPixels": 2419,
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2023,
    "index": "NDVI",
-   "mean": 0.5549243182383057,
-   "sd": 0.17425913042692676,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 17
+   "mean": 0.09551969002724155,
+   "sd": 0.05331876715688417,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2024,
    "index": "NDVI",
-   "mean": 0.18365583797815074,
-   "sd": 0.10470689169276244,
-   "validPixels": 472,
-   "totalPixels": 503,
-   "nScenes": 10
+   "mean": 0.09369673855151191,
+   "sd": 0.09067967869453152,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2025,
    "index": "NDVI",
-   "mean": 0.5392048422057596,
-   "sd": 0.10319213658857951,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 11
+   "mean": 0.10614382840173436,
+   "sd": 0.021964497944379966,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2026,
    "index": "NDVI",
-   "mean": 0.5780221921909492,
-   "sd": 0.1052306099181275,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
+   "mean": 0.21887060895471358,
+   "sd": 0.06460060089074099,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2000,
    "index": "SAVI",
-   "mean": 0.388414335178144,
-   "sd": 0.05835367941714025,
-   "validPixels": 487,
-   "totalPixels": 503,
-   "nScenes": 1
+   "mean": 0.41916124242413627,
+   "sd": 0.06423517805257735,
+   "validPixels": 397,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2001,
    "index": "SAVI",
-   "mean": 0.3777667549926696,
-   "sd": 0.056170555901704715,
-   "validPixels": 412,
-   "totalPixels": 503,
-   "nScenes": 4
+   "mean": 0.3790151132195277,
+   "sd": 0.04080463783782917,
+   "validPixels": 501,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2002,
    "index": "SAVI",
-   "mean": 0.38654150296458184,
-   "sd": 0.05932000126142002,
-   "validPixels": 267,
-   "totalPixels": 503,
-   "nScenes": 2
+   "mean": 0.40029943005130314,
+   "sd": 0.06865241676095571,
+   "validPixels": 1759,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2003,
    "index": "SAVI",
-   "mean": 0.38224506388815804,
-   "sd": 0.0570594092061748,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.4062040815164385,
+   "sd": 0.07441332642108571,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2004,
    "index": "SAVI",
-   "mean": 0.25055728594787063,
-   "sd": 0.04834449290948965,
-   "validPixels": 239,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.3929085157642846,
+   "sd": 0.06781818576295034,
+   "validPixels": 2253,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2005,
    "index": "SAVI",
-   "mean": 0.361032270325383,
-   "sd": 0.03631559128461088,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.339877366599619,
+   "sd": 0.06321240872390352,
+   "validPixels": 2323,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2006,
    "index": "SAVI",
-   "mean": 0.30879470482823124,
-   "sd": 0.04982154768324373,
-   "validPixels": 316,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.3183321972429556,
+   "sd": 0.07605130136194947,
+   "validPixels": 2132,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2007,
    "index": "SAVI",
-   "mean": 0.42682598546811695,
-   "sd": 0.07101953219977697,
-   "validPixels": 379,
-   "totalPixels": 503,
-   "nScenes": 2
+   "mean": 0.4448110919735129,
+   "sd": 0.07680018117349979,
+   "validPixels": 1389,
+   "totalPixels": 2419,
+   "nScenes": 2,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2008,
    "index": "SAVI",
-   "mean": 0.3461979929459337,
-   "sd": 0.061334508531074715,
-   "validPixels": 132,
-   "totalPixels": 503,
-   "nScenes": 1
+   "mean": 0.3516588844846096,
+   "sd": 0.08658453617556718,
+   "validPixels": 1128,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2009,
    "index": "SAVI",
-   "mean": 0.30438804943575115,
-   "sd": 0.04557018106210347,
-   "validPixels": 194,
-   "totalPixels": 503,
-   "nScenes": 4
+   "mean": 0.37609723146726304,
+   "sd": 0.08086004097974973,
+   "validPixels": 2270,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2010,
    "index": "SAVI",
-   "mean": 0.35639366567558173,
-   "sd": 0.03492734853719834,
-   "validPixels": 41,
-   "totalPixels": 503,
-   "nScenes": 4
+   "mean": 0.35389606048027644,
+   "sd": 0.055402162812074794,
+   "validPixels": 1985,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2011,
    "index": "SAVI",
-   "mean": 0.2942040076126972,
-   "sd": 0.043445323624370896,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 4
+   "mean": 0.3111104784160369,
+   "sd": 0.06415270038634967,
+   "validPixels": 2262,
+   "totalPixels": 2419,
+   "nScenes": 4,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2012,
    "index": "SAVI",
    "mean": null,
    "sd": null,
-   "validPixels": 0,
-   "totalPixels": 503,
-   "nScenes": 1
+   "validPixels": 3,
+   "totalPixels": 2419,
+   "nScenes": 1,
+   "belowValidFloor": true
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2013,
    "index": "SAVI",
-   "mean": 0.3194648848036182,
-   "sd": 0.06690532161839823,
-   "validPixels": 386,
-   "totalPixels": 503,
-   "nScenes": 3
+   "mean": 0.2793059958135233,
+   "sd": 0.08165504409226515,
+   "validPixels": 963,
+   "totalPixels": 2419,
+   "nScenes": 3,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2014,
    "index": "SAVI",
-   "mean": 0.3505093209883979,
-   "sd": 0.05684775882002527,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.2011031754537166,
+   "sd": 0.08358702193703954,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2015,
    "index": "SAVI",
-   "mean": 0.315903625852499,
-   "sd": 0.04660262598606502,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 9
+   "mean": 0.15336141396057967,
+   "sd": 0.06583854814897074,
+   "validPixels": 2346,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2016,
    "index": "SAVI",
-   "mean": 0.2982617683978222,
-   "sd": 0.055353806863510234,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.13843194139198212,
+   "sd": 0.07604485839629001,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2017,
    "index": "SAVI",
-   "mean": 0.2862780743598765,
-   "sd": 0.04876267006937052,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 10
+   "mean": 0.11345881096621306,
+   "sd": 0.07790788548790169,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2018,
    "index": "SAVI",
-   "mean": 0.35516891789878624,
-   "sd": 0.048793929469809254,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
+   "mean": 0.11758836059906846,
+   "sd": 0.08974725091266775,
+   "validPixels": 2380,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2019,
    "index": "SAVI",
-   "mean": 0.3817037180531568,
-   "sd": 0.09639548100797775,
-   "validPixels": 419,
-   "totalPixels": 503,
-   "nScenes": 9
+   "mean": 0.08721540716450958,
+   "sd": 0.08968044371784943,
+   "validPixels": 2262,
+   "totalPixels": 2419,
+   "nScenes": 9,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2020,
    "index": "SAVI",
-   "mean": 0.49755185107833555,
-   "sd": 0.04613445870410012,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 7
+   "mean": 0.08001595928309972,
+   "sd": 0.08954122240313397,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 7,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2021,
    "index": "SAVI",
-   "mean": 0.37331097097906923,
-   "sd": 0.04762199177131911,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 6
+   "mean": 0.056177321080722785,
+   "sd": 0.08287277255427049,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 6,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2022,
    "index": "SAVI",
-   "mean": 0.40177394632039143,
-   "sd": 0.060065883148298006,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 13
+   "mean": 0.08016470637366165,
+   "sd": 0.04132151668668353,
+   "validPixels": 2308,
+   "totalPixels": 2419,
+   "nScenes": 13,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2023,
    "index": "SAVI",
-   "mean": 0.35645425057508584,
-   "sd": 0.1084709957823079,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 17
+   "mean": 0.0678222719864469,
+   "sd": 0.03231607429984764,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 17,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2024,
    "index": "SAVI",
-   "mean": 0.1288749726575204,
-   "sd": 0.07065947627829043,
-   "validPixels": 472,
-   "totalPixels": 503,
-   "nScenes": 10
+   "mean": 0.07083406197282711,
+   "sd": 0.052714803184462554,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 10,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2025,
    "index": "SAVI",
-   "mean": 0.34654819111954527,
-   "sd": 0.06651081698116147,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 11
+   "mean": 0.07015445205474093,
+   "sd": 0.01806389981555448,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 11,
+   "belowValidFloor": false
   },
   {
-   "zoneId": "south_dune_west",
-   "zoneType": "mined",
+   "zoneId": "tsf",
+   "zoneType": "tsf",
    "year": 2026,
    "index": "SAVI",
-   "mean": 0.36752714824885463,
-   "sd": 0.08998353603505647,
-   "validPixels": 503,
-   "totalPixels": 503,
-   "nScenes": 8
+   "mean": 0.12332936151693068,
+   "sd": 0.03736584550421205,
+   "validPixels": 2419,
+   "totalPixels": 2419,
+   "nScenes": 8,
+   "belowValidFloor": false
   }
  ]
 }

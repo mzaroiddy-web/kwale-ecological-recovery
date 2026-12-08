@@ -45,6 +45,14 @@ export const API_BASE_URL: string =
 /** Request timeout for the real API, in milliseconds. */
 export const API_TIMEOUT_MS = 30_000;
 
+/**
+ * CHIRPS citation, used wherever rainfall provenance is printed. Overridden by
+ * meta.chirps.citation when the engine has written one, so the published data
+ * stays the authority on which dataset produced it.
+ */
+export const CHIRPS_CITATION =
+  'Climate Hazards Center Infrared Precipitation with Stations version 3, doi:10.15780/G2JQ0P (2025)';
+
 /** Study-area GeoJSON files, served from /public/data. */
 export const DATA_FILES = {
   studyArea: 'data/study_area.geojson',

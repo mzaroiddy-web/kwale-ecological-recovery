@@ -10,9 +10,21 @@ export type IndexName = 'NDVI' | 'SAVI' | 'LST' | 'CHIRPS';
 
 export interface ChirpsMeta {
   collection: string;
+  /** CHIRPS version. The series is never mixed across versions. */
+  version?: string;
+  citation?: string;
+  band?: string;
   baselineYears: [number, number] | number[];
   scaleM: number;
   file: string;
+  /** Last day the collection covers; a season is only published once it reaches 31 March. */
+  latestCoveredDate?: string | null;
+  /** Newest published season. Near-real-time, so its value can still be revised. */
+  preliminarySeason?: number | null;
+  /** Seasons withheld because their 31 March is not yet covered. */
+  excludedSeasons?: number[];
+  versionNote?: string;
+  season?: { startMonth: number; endMonth: number; label: string; note?: string };
 }
 
 export interface MetaResponse {

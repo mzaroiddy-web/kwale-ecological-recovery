@@ -15,10 +15,23 @@ export interface ChirpsRow {
   regime: string;
   /** e.g. "Oct 2019 - Mar 2020". Absent in data written before the season change. */
   seasonLabel?: string;
+  /**
+   * True for the newest season only. CHIRPS version 3 is near-real-time: its
+   * most recent values are revised as station reports arrive, so this season's
+   * figure may move. Shown, not withheld -- but never without the label.
+   */
+  preliminary?: boolean;
 }
 
 export interface ChirpsData {
   baselineYears: [number, number];
+  collection?: string;
+  version?: string;
+  citation?: string;
+  latestCoveredDate?: string | null;
+  preliminarySeason?: number | null;
+  excludedSeasons?: number[];
+  season?: { startMonth: number; endMonth: number; label: string };
   rows: ChirpsRow[];
 }
 

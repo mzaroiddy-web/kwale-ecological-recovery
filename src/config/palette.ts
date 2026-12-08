@@ -63,7 +63,7 @@ export const INDEX_FORMULA: Record<IndexName, string> = {
   NDVI: 'NDVI = (NIR − Red) / (NIR + Red)',
   SAVI: 'SAVI = 1.5 · (NIR − Red) / (NIR + Red + 0.5)',
   LST: 'LST (°C) = 0.00341802 · ST_B + 149.0 − 273.15',
-  CHIRPS: 'Anomaly (%) = ((Rain_yr − Clim_1991–2020) / Clim_1991–2020) × 100',
+  CHIRPS: 'Anomaly (%) = ((Rain_Oct–Mar − Clim_Oct–Mar) / Clim_Oct–Mar) × 100',
 };
 
 /** Palette array for a given index. */

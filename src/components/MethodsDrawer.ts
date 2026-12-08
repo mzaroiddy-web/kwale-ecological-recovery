@@ -6,7 +6,7 @@
  * the drawer always describes what the engine actually did.
  */
 
-import { LAYER_SOURCES, LOW_QUALITY_THRESHOLD, MONTH_ABBR, seasonWindowLabel } from '../config/app';
+import { CHIRPS_CITATION, LAYER_SOURCES, LOW_QUALITY_THRESHOLD, MONTH_ABBR, seasonWindowLabel } from '../config/app';
 import { INDEX_DOMAIN, INDEX_FORMULA } from '../config/palette';
 import type { AppController } from '../state/controller';
 import { formatIndex, formatPercent } from '../utils/format';
@@ -58,7 +58,13 @@ export function MethodsDrawer(controller: AppController): HTMLElement[] {
       section('Data source', [
         definitions([
           ['Optical & thermal', meta ? meta.collection.join(', ') : 'awaiting meta.json'],
-          ['Rainfall', meta?.chirps?.collection ?? 'UCSB-CHG/CHIRPS/DAILY'],
+          [
+            'Rainfall',
+            meta?.chirps
+              ? `${meta.chirps.collection}${meta.chirps.version ? ` (v${meta.chirps.version})` : ''}`
+              : 'UCSB-CHC/CHIRPS/V3/PENTAD (v3.0)',
+          ],
+          ['Rainfall citation', meta?.chirps?.citation ?? CHIRPS_CITATION],
           ['Resolution', 'Landsat 30 m (surface reflectance & LST); CHIRPS ~5.5 km'],
           ['Processing', 'Google Earth Engine, server-side; this front end only reads results'],
           ['Provenance', state.isSample ? 'SAMPLE DATA — synthetic values from the mock service' : state.sourceLabel],
@@ -105,8 +111,11 @@ export function MethodsDrawer(controller: AppController): HTMLElement[] {
           class: 'hint',
           text:
             'SAVI uses soil-adjustment factor L = 0.5 for partially bare dunes. LST converts Landsat ' +
-            'Collection 2 Level-2 thermal bands (ST_B6 / ST_B10) to °C. CHIRPS measures annual study-area ' +
-            `rainfall anomalies against the ${b0}–${b1} WMO climatology. Map display domains are clamped: ` +
+            'Collection 2 Level-2 thermal bands (ST_B6 / ST_B10) to °C. CHIRPS measures the ' +
+            'October (previous year) to March season rainfall total for the study area as a whole, ' +
+            `against the mean of that same window over ${b0}–${b1}. It is one regional series: CHIRPS ` +
+            'cells are wider than most zones, so a per-zone value would carry no extra information. ' +
+            'Map display domains are clamped: ' +
             `NDVI ${formatIndex(INDEX_DOMAIN.NDVI[0])} to ${formatIndex(INDEX_DOMAIN.NDVI[1])}, ` +
             `SAVI ${formatIndex(INDEX_DOMAIN.SAVI[0])} to ${formatIndex(INDEX_DOMAIN.SAVI[1])}, ` +
             `LST ${formatIndex(INDEX_DOMAIN.LST[0], 'LST')} to ${formatIndex(INDEX_DOMAIN.LST[1], 'LST')}.`,

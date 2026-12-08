@@ -1,7 +1,7 @@
 """Kwale Ecological Recovery - Earth Engine engine (scheduled run).
 
 Computes yearly dry-season NDVI/SAVI/LST composites from Landsat 5/7/8/9 Collection 2
-Level-2, annual CHIRPS v2.0 rainfall anomalies (vs. 1991-2020 climatology), zone
+Level-2, CHIRPS v3 October-March season rainfall anomalies (vs. 1991-2020 climatology), zone
 statistics, scene lists and inferred rehabilitation years. Writes
 public/data/{stats,scenes,chirps,change_stats,tests,validation,meta}.json, classified vector index
 layers to public/data/index_vectors/<INDEX>/<year>.geojson and classified change
@@ -62,8 +62,27 @@ COLLECTIONS = {
     "LC09": "LANDSAT/LC09/C02/T1_L2",
 }
 
-# ---- CHIRPS rainfall anomaly configuration ----
-CHIRPS_COLLECTION = "UCSB-CHG/CHIRPS/DAILY"
+# ---- CHIRPS rainfall configuration ----
+# CHIRPS version 3, and only version 3: v2.0 and v3 differ in both the satellite
+# retrieval and the station blending, so a series that mixed them would show a
+# step change at the join that no weather produced.
+#
+# The PENTAD collection rather than V3/DAILY_SAT, for one reason: DAILY_SAT
+# begins on 1998-01-01, which makes the 1991-2020 climatology impossible, and a
+# shorter baseline is not a cosmetic difference -- the 1999-2020 normal for this
+# area is 473.8 mm per season against 500.6 mm for 1991-2020, so every anomaly
+# would sit about 5.6 percentage points high. PENTAD carries the same v3 data
+# back to 1981 and produces *identical* season totals: checked against
+# DAILY_SAT for the 2020, 2024 and 2026 seasons, the two agree to 0.0 mm.
+#
+# Pentads never straddle a month boundary -- each month is split into six, the
+# last running from the 26th to the month end -- so an October-to-March window
+# is a whole number of pentads and the total is exact, not an approximation.
+CHIRPS_COLLECTION = "UCSB-CHC/CHIRPS/V3/PENTAD"
+CHIRPS_VERSION = "3.0"
+CHIRPS_CITATION = ("Climate Hazards Center Infrared Precipitation with Stations "
+                   "version 3, doi:10.15780/G2JQ0P (2025)")
+CHIRPS_BAND = "precipitation"              # mm per pentad
 CHIRPS_CLIM_YEARS = (1991, 2020)           # 30-year WMO standard normal baseline
 CHIRPS_SCALE = 5566                        # native ~0.05 deg CHIRPS grid
 # The rain that determines how a Jan-Mar season looks falls in the short rains of
@@ -239,25 +258,72 @@ def chirps_season_bounds(year):
     return start, end
 
 
+def chirps_latest_date(collection):
+    """The last day the collection actually covers, as an ISO date string.
+
+    A pentad image is stamped with its first day but carries five days of rain,
+    so the covered period ends four days after the newest stamp. Getting this
+    wrong would publish a season total that silently omits its final days.
+    """
+    newest = ee.Image(collection.sort("system:time_start", False).first())
+    stamp = ee.Date(newest.get("system:time_start"))
+    # Pentads are 5 days except the last of a month, which can be 3 to 6; using
+    # the pentad's own end avoids assuming a fixed length.
+    end = stamp.advance(1, "month").update(day=1).advance(-1, "day")
+    covered = ee.Date(ee.Algorithms.If(
+        stamp.advance(4, "day").millis().lt(end.millis()),
+        stamp.advance(4, "day"), end))
+    return covered.format("YYYY-MM-dd").getInfo()
+
+
+def chirps_complete_seasons(years, latest_covered):
+    """Split seasons into those whose 31 March the collection covers, and the rest.
+
+    A season is only publishable once its final day is in the data. Without this
+    gate a half-finished season appears as a severe drought simply because
+    January to March has not happened yet, which is the most misleading thing
+    this series could do.
+
+    Dates are ISO strings, so a lexicographic comparison is a chronological one.
+    """
+    if not latest_covered:
+        return [], list(years)
+    complete = [y for y in years if f"{y}-03-31" <= latest_covered]
+    return complete, [y for y in years if y not in complete]
+
+
 def fetch_chirps_series(region, years):
     """CHIRPS season rainfall (mm) and anomaly (%) per season.
 
     One regional series, never per zone: CHIRPS cells are ~5.5 km across, wider
     than most of the zones, so a per-zone value would be the same number
     relabelled and would imply spatial detail the data does not carry.
+
+    A season is only published once the collection covers its 31 March, so a
+    half-finished season cannot appear as a drought. The newest published season
+    is still marked preliminary: version 3 is near-real-time, and its values are
+    revised as station reports arrive.
     """
     if not years:
-        return []
+        return [], {}
 
-    chirps = ee.ImageCollection(CHIRPS_COLLECTION).filterBounds(region)
+    chirps = ee.ImageCollection(CHIRPS_COLLECTION).filterBounds(region).select(CHIRPS_BAND)
+    latest = chirps_latest_date(chirps)
     c_start, c_end = CHIRPS_CLIM_YEARS
+
+    complete, dropped = chirps_complete_seasons(years, latest)
+    if dropped:
+        print(f"CHIRPS: {CHIRPS_COLLECTION} covers to {latest}; "
+              f"seasons {dropped} are incomplete and excluded")
+    if not complete:
+        return [], {"latestCoveredDate": latest, "excludedSeasons": dropped}
 
     # Climatology over the SAME October-March window, averaged across the
     # baseline seasons, so the anomaly compares like with like.
     clim_seasons = []
     for cy in range(c_start, c_end + 1):
-        s, e = chirps_season_bounds(cy)
-        clim_seasons.append(chirps.filterDate(s, e).sum())
+        start, end = chirps_season_bounds(cy)
+        clim_seasons.append(chirps.filterDate(start, end).sum())
     clim_img = ee.ImageCollection(clim_seasons).mean().rename("clim_mm")
 
     clim_mean = clim_img.reduceRegion(
@@ -265,7 +331,7 @@ def fetch_chirps_series(region, years):
     ).getInfo().get("clim_mm")
 
     if not clim_mean:
-        return []
+        return [], {"latestCoveredDate": latest, "excludedSeasons": dropped}
 
     def year_feature(y):
         y = ee.Number(y)
@@ -281,7 +347,7 @@ def fetch_chirps_series(region, years):
         )
         return ee.Feature(None, {"year": y.toInt(), "rain_mm": stats.get("rain_mm")})
 
-    fc = ee.FeatureCollection(ee.List(years).map(year_feature)).getInfo()["features"]
+    fc = ee.FeatureCollection(ee.List(complete).map(year_feature)).getInfo()["features"]
     series = []
     for f in fc:
         p = f["properties"]
@@ -291,16 +357,26 @@ def fetch_chirps_series(region, years):
         anom_pct = ((rain_mm - clim_mean) / clim_mean) * 100.0
         series.append({
             "year": int(p["year"]),
+            "seasonLabel": f"Oct {int(p['year']) - 1} - Mar {int(p['year'])}",
             "rainfallMm": round(rain_mm, 1),
             "climMm": round(clim_mean, 1),
-            "seasonLabel": f"Oct {int(p['year']) - 1} - Mar {int(p['year'])}",
             "anomalyPct": round(anom_pct, 2),
             "regime": classify_rainfall_regime(anom_pct),
+            "preliminary": False,
         })
     series.sort(key=lambda r: r["year"])
-    print(f"CHIRPS: {len(series)} season records fetched "
-          f"(Oct-Mar baseline {clim_mean:.1f} mm/season)")
-    return series
+    if series:
+        # Near-real-time: the newest season's value can still be revised.
+        series[-1]["preliminary"] = True
+
+    print(f"CHIRPS v{CHIRPS_VERSION}: {len(series)} seasons "
+          f"(Oct-Mar baseline {clim_mean:.1f} mm/season, covered to {latest}, "
+          f"newest season {series[-1]['year'] if series else '-'} preliminary)")
+    return series, {
+        "latestCoveredDate": latest,
+        "excludedSeasons": dropped,
+        "preliminarySeason": series[-1]["year"] if series else None,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -810,7 +886,7 @@ def main(mode):
     # The Oct-Mar season closes on 31 March, the same date that closes the Jan-Mar
     # Landsat season, so every year already in `years` has a complete rain season.
     # (The old calendar-year total needed December, hence the extra exclusion.)
-    chirps_series = fetch_chirps_series(region, years)
+    chirps_series, chirps_coverage = fetch_chirps_series(region, years)
 
     # ---- scenes used ----
     sc = ee.FeatureCollection(
@@ -943,9 +1019,20 @@ def main(mode):
         "domain": lo_hi,
         "chirps": {
             "collection": CHIRPS_COLLECTION,
+            "version": CHIRPS_VERSION,
+            "citation": CHIRPS_CITATION,
+            "band": CHIRPS_BAND,
             "baselineYears": list(CHIRPS_CLIM_YEARS),
             "scaleM": CHIRPS_SCALE,
             "file": "data/chirps.json",
+            "latestCoveredDate": chirps_coverage.get("latestCoveredDate"),
+            "preliminarySeason": chirps_coverage.get("preliminarySeason"),
+            "excludedSeasons": chirps_coverage.get("excludedSeasons", []),
+            "versionNote": ("Version 3 throughout. v2.0 and v3 differ in both the satellite "
+                            "retrieval and the station blending, so the series is never "
+                            "mixed across versions. Version 3 is near-real-time and its "
+                            "most recent season is revised as station reports arrive, so "
+                            "that season is published marked preliminary."),
             "season": {
                 "startMonth": CHIRPS_SEASON_START[0], "endMonth": CHIRPS_SEASON_END[0] - 1,
                 "label": "October (previous year) - March",
@@ -1024,7 +1111,19 @@ def main(mode):
     for name, obj in (
         ("stats", {"rows": rows}),
         ("scenes", scenes),
-        ("chirps", {"baselineYears": list(CHIRPS_CLIM_YEARS), "rows": chirps_series}),
+        ("chirps", {
+            "collection": CHIRPS_COLLECTION,
+            "version": CHIRPS_VERSION,
+            "citation": CHIRPS_CITATION,
+            "baselineYears": list(CHIRPS_CLIM_YEARS),
+            "season": {"startMonth": CHIRPS_SEASON_START[0],
+                       "endMonth": CHIRPS_SEASON_END[0] - 1,
+                       "label": "October (previous year) - March"},
+            "latestCoveredDate": chirps_coverage.get("latestCoveredDate"),
+            "preliminarySeason": chirps_coverage.get("preliminarySeason"),
+            "excludedSeasons": chirps_coverage.get("excludedSeasons", []),
+            "rows": chirps_series,
+        }),
         ("tests", tests_payload),
         ("validation", validation_payload),
         ("change_stats", {

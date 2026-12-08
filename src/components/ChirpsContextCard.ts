@@ -50,7 +50,12 @@ export function ChirpsContextCard(controller: AppController): HTMLElement {
     // "mm" next to a year reads as a calendar-year total.
     const season = row.seasonLabel ?? `Oct ${row.year - 1} – Mar ${row.year}`;
     valueEl.textContent = `${row.rainfallMm.toFixed(0)} mm (${sign}${row.anomalyPct.toFixed(1)}%)`;
-    metaEl.textContent = `${row.regime} · ${season} · vs. ${chirpsBaselineYears[0]}–${chirpsBaselineYears[1]} same season (${row.climMm.toFixed(0)} mm)`;
+    // The preliminary marker is not decoration: a near-real-time season total
+    // can be revised, and an unlabelled figure invites a conclusion that the
+    // next engine run may contradict.
+    const prelim = row.preliminary ? ' · preliminary, may be revised' : '';
+    metaEl.textContent = `${row.regime} · ${season} · vs. ${chirpsBaselineYears[0]}–${chirpsBaselineYears[1]} same season (${row.climMm.toFixed(0)} mm)${prelim}`;
+    card.dataset.preliminary = row.preliminary ? 'true' : 'false';
     card.dataset.regime = row.anomalyPct >= 5 ? 'wet' : row.anomalyPct <= -5 ? 'dry' : 'neutral';
   }
 

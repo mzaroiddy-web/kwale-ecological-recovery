@@ -32,3 +32,8 @@ client_secret*.json
 
 # Unrelated local projects that must not enter this repository.
 dunestore-hub/
+
+# Python bytecode: machine-specific and rebuilt on every run.
+__pycache__/
+*.py[cod]
+.pytest_cache/

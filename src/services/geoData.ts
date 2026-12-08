@@ -7,15 +7,33 @@
 
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { DATA_FILES } from '../config/app';
+import { ZONE_TYPE_LABEL, type ZoneType } from '../config/zones';
 import { IndexServiceError } from './IndexService';
 import type { ZoneFeatureInfo } from '../state/appState';
 
 export interface ZoneProperties {
   zone_id: string;
   name: string;
-  type: 'mined' | 'reference';
+  type: ZoneType;
   rehab_year: number | null;
   area_ha: number | null;
+}
+
+/** The zone types the registry knows; anything else in the file is not one. */
+const KNOWN_ZONE_TYPES = new Set<string>(Object.keys(ZONE_TYPE_LABEL));
+
+/**
+ * The zone type as written in zones.geojson.
+ *
+ * An unrecognised value falls back to `mined`, which is the one answer that
+ * cannot quietly inflate a recovery figure: a zone wrongly treated as mined
+ * shows up as a block that is not recovering, where a zone wrongly treated as
+ * reference would raise the benchmark every mined block is measured against.
+ */
+function readZoneType(value: unknown): ZoneType {
+  return typeof value === 'string' && KNOWN_ZONE_TYPES.has(value)
+    ? (value as ZoneType)
+    : 'mined';
 }
 
 export type ZoneFeature = Feature<Geometry, ZoneProperties>;
@@ -80,7 +98,7 @@ export function zoneInfoFromCollection(zones: ZoneCollection): ZoneFeatureInfo[]
       return {
         zoneId: props.zone_id,
         name: props.name ?? props.zone_id,
-        type: props.type === 'reference' ? 'reference' : 'mined',
+        type: readZoneType(props.type),
         rehabYear:
           props.rehab_year === null || props.rehab_year === undefined
             ? null

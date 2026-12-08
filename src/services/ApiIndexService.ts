@@ -15,6 +15,8 @@ import { API_BASE_URL, API_TIMEOUT_MS } from '../config/app';
 import {
   IndexServiceError,
   type ApiErrorBody,
+  type ChangeStatsResponse,
+  type ChangeSurface,
   type IndexName,
   type IndexService,
   type IndexSurface,
@@ -180,6 +182,19 @@ export class ApiIndexService implements IndexService {
    */
   async getSurface(): Promise<IndexSurface | null> {
     return null;
+  }
+
+  /**
+   * The API contract (docs/api-contract.md) has no change endpoint: the change
+   * layers are an Earth Engine output committed as static files. A backend
+   * would have to serve them before this could return anything.
+   */
+  async getChangeSurface(): Promise<ChangeSurface | null> {
+    return null;
+  }
+
+  async getChangeStats(): Promise<ChangeStatsResponse> {
+    return { classes: [], thresholds: {}, rows: [] };
   }
 
   getStats(index: IndexName, year: number): Promise<StatsResponse> {

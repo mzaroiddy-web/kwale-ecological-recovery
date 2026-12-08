@@ -8,8 +8,11 @@
  */
 
 import { STATIC_FILES } from '../config/app';
+import { changeLayerAvailable, changeSurfaceClasses } from './change';
 import {
   IndexServiceError,
+  type ChangeStatsResponse,
+  type ChangeSurface,
   type IndexName,
   type IndexService,
   type IndexSurface,
@@ -76,12 +79,16 @@ export class StaticIndexService implements IndexService {
   private statsCache: Promise<StatRow[]> | null = null;
   private scenesCache: Promise<ScenesFile> | null = null;
   private readonly surfaceCache = new Map<string, Promise<IndexSurface | null>>();
+  private changeStatsCache: Promise<ChangeStatsResponse> | null = null;
+  private readonly changeSurfaceCache = new Map<string, Promise<ChangeSurface | null>>();
 
   clearCache(): void {
     this.metaCache = null;
     this.statsCache = null;
     this.scenesCache = null;
     this.surfaceCache.clear();
+    this.changeStatsCache = null;
+    this.changeSurfaceCache.clear();
   }
 
   getMeta(): Promise<MetaResponse> {
@@ -133,6 +140,102 @@ export class StaticIndexService implements IndexService {
   async getScenes(year: number): Promise<ScenesResponse> {
     const scenes = await this.allScenes();
     return { scenes: scenes[String(year)] ?? [] };
+  }
+
+  /**
+   * Per-zone change statistics for every interval on disk.
+   *
+   * A missing file is an empty result, not an error: change_stats.json only
+   * appears once the engine has run in a mode that builds change layers, and
+   * the rest of the app must keep working until then.
+   */
+  getChangeStats(): Promise<ChangeStatsResponse> {
+    this.changeStatsCache ??= fetchJson<ChangeStatsResponse>(
+      STATIC_FILES.changeStats,
+      'change_stats.json',
+    )
+      .then((file) => ({
+        classes: file.classes ?? [],
+        thresholds: file.thresholds ?? {},
+        rows: (file.rows ?? []).map((row) => ({
+          ...row,
+          index: row.index as IndexName,
+          classPct: row.classPct ?? {},
+        })),
+      }))
+      .catch((err) => {
+        this.changeStatsCache = null;
+        if (err instanceof IndexServiceError && err.code === 'STATIC_NOT_FOUND') {
+          return { classes: [], thresholds: {}, rows: [] };
+        }
+        throw err;
+      });
+    return this.changeStatsCache;
+  }
+
+  getChangeSurface(
+    index: IndexName,
+    from: number,
+    to: number,
+  ): Promise<ChangeSurface | null> {
+    const key = `${index}:${from}_${to}`;
+    const hit = this.changeSurfaceCache.get(key);
+    if (hit) return hit;
+
+    const promise = this.loadChangeSurface(index, from, to).catch((err) => {
+      this.changeSurfaceCache.delete(key);
+      throw err;
+    });
+    this.changeSurfaceCache.set(key, promise);
+    return promise;
+  }
+
+  private async loadChangeSurface(
+    index: IndexName,
+    from: number,
+    to: number,
+  ): Promise<ChangeSurface | null> {
+    const meta = await this.getMeta();
+    const change = meta.change;
+    if (!change?.urlTemplate) return null;
+    if (!changeLayerAvailable(change, index, from, to)) return null;
+
+    const path = change.urlTemplate
+      .replace('{index}', index)
+      .replace('{from}', String(from))
+      .replace('{to}', String(to));
+
+    let response: Response;
+    try {
+      response = await fetch(assetUrl(path));
+    } catch {
+      return null; // offline or blocked: the map shows its notice, not an error
+    }
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw new IndexServiceError(
+        'CHANGE_HTTP_ERROR',
+        `Change layer ${index} ${from}–${to} failed to load: HTTP ${response.status}`,
+        response.status,
+      );
+    }
+
+    const payload = (await response.json()) as {
+      features?: unknown[];
+      epochWindows?: Record<string, number[]>;
+    };
+    const features = Array.isArray(payload.features) ? payload.features : [];
+    if (features.length === 0) return null;
+
+    return {
+      index,
+      from,
+      to,
+      geojson: payload,
+      classes: changeSurfaceClasses(change, index),
+      featureCount: features.length,
+      epochWindows: payload.epochWindows ?? {},
+    };
   }
 
   /** There is no tile server; the index is served as vector polygons instead. */

@@ -11,6 +11,8 @@ import { availableZones, type ZoneConfig } from '../config/zones';
 import { seededNoise, seededRng, seededUnit } from './rng';
 import {
   IndexServiceError,
+  type ChangeStatsResponse,
+  type ChangeSurface,
   type IndexName,
   type IndexService,
   type IndexSurface,
@@ -293,6 +295,29 @@ export class MockIndexService implements IndexService {
     this.assertIndex(index);
     this.assertYear(year);
     return null;
+  }
+
+  /**
+   * No synthetic change layer, for the same reason there is no synthetic index
+   * surface: the map says so rather than drawing an invented one.
+   */
+  async getChangeSurface(index: IndexName): Promise<ChangeSurface | null> {
+    this.assertIndex(index);
+    return null;
+  }
+
+  /**
+   * No synthetic change statistics.
+   *
+   * The mock fabricates zone means, which are clearly labelled as sample data
+   * and are only ever read as a line on a chart. A class breakdown is a
+   * different kind of claim -- that so much of a named zone's area got worse --
+   * and inventing one would put a plausible, citable number in front of a
+   * reader with nothing behind it. An empty result leaves the Change view
+   * saying the layers have not been generated, which is true.
+   */
+  async getChangeStats(): Promise<ChangeStatsResponse> {
+    return { classes: [], thresholds: {}, rows: [] };
   }
 
   async getStats(index: IndexName, year: number): Promise<StatsResponse> {

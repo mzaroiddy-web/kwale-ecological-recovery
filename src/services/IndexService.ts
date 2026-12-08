@@ -27,6 +27,79 @@ export interface ChirpsMeta {
   season?: { startMonth: number; endMonth: number; label: string; note?: string };
 }
 
+/** One of the five change classes the engine writes; `c` is the stored integer. */
+export interface ChangeClass {
+  c: number;
+  key: string;
+  label: string;
+}
+
+/** An epoch pair the engine has differenced, e.g. 2015 -> 2020. */
+export interface ChangeInterval {
+  from: number;
+  to: number;
+}
+
+export interface ChangeMeta {
+  /** e.g. "data/change_vectors/{index}/{from}_{to}.geojson". */
+  urlTemplate: string;
+  epochs: number[];
+  epochHalfWidth?: number;
+  /** The years averaged into each epoch, keyed by epoch year. */
+  epochWindows?: Record<string, number[]>;
+  intervals: ChangeInterval[];
+  extraIntervals?: ChangeInterval[];
+  /** "NDVI:2015_2020" entries actually on disk. */
+  available: string[];
+  thresholds: Partial<Record<IndexName, { moderate: number; strong: number }>>;
+  /** True where a rise is degradation, so the sign is flipped before classing (LST). */
+  inverted?: Partial<Record<IndexName, boolean>>;
+  classes: ChangeClass[];
+  /** Diverging ramp per index, ordered by class code. */
+  palettes: Partial<Record<IndexName, string[]>>;
+  statsFile?: string;
+  note?: string;
+}
+
+/**
+ * One zone's change over one interval: the mean delta and how much of the
+ * zone's area fell into each class. Percentages are of valid pixels, not of
+ * the zone's full area, so a zone with a coverage gap still sums to 100.
+ */
+export interface ChangeStatRow {
+  zoneId: string;
+  zoneType: string | null;
+  index: IndexName;
+  from: number;
+  to: number;
+  meanDelta: number | null;
+  validPixels: number;
+  /** Keyed by ChangeClass.key: strong_loss, loss, stable, gain, strong_gain. */
+  classPct: Record<string, number | null>;
+}
+
+export interface ChangeStatsResponse {
+  classes: ChangeClass[];
+  thresholds: Partial<Record<IndexName, { moderate: number; strong: number }>>;
+  rows: ChangeStatRow[];
+}
+
+/**
+ * The classified change surface for one index-interval. Shaped like
+ * IndexSurface so the map can paint either through one code path: every
+ * feature carries `c`, and `classes` maps `c` to a colour.
+ */
+export interface ChangeSurface {
+  index: IndexName;
+  from: number;
+  to: number;
+  geojson: unknown;
+  classes: SurfaceClass[];
+  featureCount: number;
+  /** The years averaged into each epoch, as the layer recorded them. */
+  epochWindows: Record<string, number[]>;
+}
+
 export interface MetaResponse {
   years: number[];
   indices?: IndexName[];
@@ -65,6 +138,8 @@ export interface MetaResponse {
   chirps?: ChirpsMeta;
   /** Classified vector index layers, in place of raster tiles. */
   vectors?: VectorLayerMeta;
+  /** Epoch-to-epoch change layers, written alongside the index layers. */
+  change?: ChangeMeta;
   /** ISO timestamp of the engine run that produced this data. */
   generatedAt?: string;
 }
@@ -176,6 +251,18 @@ export interface IndexService {
    */
   getSurface(index: IndexName, year: number): Promise<IndexSurface | null>;
   getStats(index: IndexName, year: number): Promise<StatsResponse>;
+  /**
+   * The classified change surface for one index-interval, or null when the
+   * engine has not written that layer. A missing layer is normal: an
+   * incremental run only rebuilds the intervals whose epochs moved.
+   */
+  getChangeSurface(
+    index: IndexName,
+    from: number,
+    to: number,
+  ): Promise<ChangeSurface | null>;
+  /** Per-zone change statistics for every interval the engine has written. */
+  getChangeStats(): Promise<ChangeStatsResponse>;
   getSeries(index: IndexName): Promise<StatsResponse>;
   getScenes(year: number): Promise<ScenesResponse>;
 }

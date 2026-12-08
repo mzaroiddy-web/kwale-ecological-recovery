@@ -2,9 +2,14 @@
  * Shape of the application state, and its initial value.
  */
 
-import { DEFAULT_YEAR, YEAR_START, YEARS } from '../config/app';
+import { DEFAULT_YEAR, YEAR_START, YEARS, defaultPeriod } from '../config/app';
+import type { ZoneType } from '../config/zones';
 import type { ChirpsRow } from '../services/chirps';
 import type {
+  ChangeClass,
+  ChangeInterval,
+  ChangeStatRow,
+  ChangeSurface,
   IndexName,
   IndexSurface,
   MetaResponse,
@@ -16,7 +21,15 @@ import type {
 export type AsyncStatus = 'idle' | 'loading' | 'ready' | 'error';
 export type TileStatus = AsyncStatus | 'unavailable';
 export type BasemapId = 'light' | 'imagery';
-export type TabId = 'trends' | 'recovery' | 'data';
+export type TabId = 'trends' | 'patterns' | 'recovery' | 'data';
+
+/**
+ * What the map is showing: a single year's index, or the difference between
+ * two epochs. These are different questions ("how green is it now?" against
+ * "what changed?") and they need different legends, so they are a mode rather
+ * than another entry in the parameter list.
+ */
+export type MapMode = 'index' | 'change';
 export type AppView = 'hub' | 'dashboard';
 
 export interface TileState {
@@ -32,11 +45,18 @@ export interface SurfaceState {
   error: string | null;
 }
 
+/** The classified change layer for the selected index and interval. */
+export interface ChangeSurfaceState {
+  status: TileStatus;
+  surface: ChangeSurface | null;
+  error: string | null;
+}
+
 /** Zone attributes as delivered in zones.geojson. */
 export interface ZoneFeatureInfo {
   zoneId: string;
   name: string;
-  type: 'mined' | 'reference';
+  type: ZoneType;
   rehabYear: number | null;
   areaHa: number | null;
 }
@@ -52,6 +72,15 @@ export interface AppState {
   years: number[];
   index: IndexName;
   year: number;
+  /** Index for one year, or change between two epochs. */
+  mapMode: MapMode;
+  /** The epoch pair shown in change mode; null until meta names one. */
+  changeInterval: ChangeInterval | null;
+  /**
+   * Year window applied to every chart, inclusive. The enlarged chart view's
+   * zoom brush narrows this further without changing it.
+   */
+  period: [number, number];
   compare: boolean;
   compareYear: number;
   selectedZoneId: string | null;
@@ -100,6 +129,15 @@ export interface AppState {
   tilePrimary: TileState;
   tileCompare: TileState;
 
+  // ---- epoch-to-epoch change -------------------------------------------
+  changeSurface: ChangeSurfaceState;
+  /** Per-zone change rows for every interval the engine has written. */
+  changeRows: ChangeStatRow[];
+  /** Class codes, keys and labels, as the engine defined them. */
+  changeClasses: ChangeClass[];
+  changeStatsStatus: AsyncStatus;
+  changeStatsError: string | null;
+
   // ---- vector index surface (Earth Engine static output) ---------------
   surfacePrimary: SurfaceState;
   surfaceCompare: SurfaceState;
@@ -118,6 +156,11 @@ export interface AppState {
 
 export const idleTile: TileState = { status: 'idle', tile: null, error: null };
 export const idleSurface: SurfaceState = { status: 'idle', surface: null, error: null };
+export const idleChangeSurface: ChangeSurfaceState = {
+  status: 'idle',
+  surface: null,
+  error: null,
+};
 
 export function initialAppState(isSample: boolean, sourceLabel: string): AppState {
   return {
@@ -125,6 +168,9 @@ export function initialAppState(isSample: boolean, sourceLabel: string): AppStat
     years: [...YEARS],
     index: 'NDVI',
     year: DEFAULT_YEAR,
+    mapMode: 'index',
+    changeInterval: null,
+    period: defaultPeriod(YEARS),
     compare: false,
     compareYear: YEARS.includes(YEAR_START) ? YEAR_START : YEARS[0],
     selectedZoneId: null,
@@ -158,6 +204,12 @@ export function initialAppState(isSample: boolean, sourceLabel: string): AppStat
     chirpsBaselineYears: [1991, 2020],
     chirpsStatus: 'idle',
     chirpsError: null,
+
+    changeSurface: idleChangeSurface,
+    changeRows: [],
+    changeClasses: [],
+    changeStatsStatus: 'idle',
+    changeStatsError: null,
 
     tilePrimary: idleTile,
     tileCompare: idleTile,

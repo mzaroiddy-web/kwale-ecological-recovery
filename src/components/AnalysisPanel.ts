@@ -110,6 +110,10 @@ export function AnalysisPanel(controller: AppController): HTMLElement {
   // to redraw for them too.
   controller.store.watch((s) => s.hiddenZoneIds, sync);
   controller.store.watch((s) => s.hoveredZoneId, sync);
+  // The period filter changes every figure in the panel.
+  controller.store.watch((s) => s.period, sync);
+  controller.store.watch((s) => s.changeRows, sync);
+  controller.store.watch((s) => s.changeStatsStatus, sync);
 
   // Figures are measured from their container, so re-render on resize.
   let resizeTimer: number | undefined;

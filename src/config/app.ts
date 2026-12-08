@@ -19,6 +19,59 @@ export const YEARS: number[] = Array.from(
 /** Default year shown on first load (most recent). */
 export const DEFAULT_YEAR = YEAR_END;
 
+/**
+ * The period filter's full range, and the thesis window offered as a preset.
+ *
+ * The full range is stated rather than derived from YEARS so that the filter
+ * keeps saying "the whole record" as seasons are added: a reader who has not
+ * moved the filter should always be looking at everything there is.
+ */
+export const PERIOD_FULL: readonly [number, number] = [2000, 2026];
+
+/** Iddy's study window, the period the written report covers. */
+export const THESIS_PERIOD: readonly [number, number] = [2013, 2026];
+
+export interface PeriodPreset {
+  id: string;
+  label: string;
+  range: [number, number];
+}
+
+/**
+ * Presets clamped to the years actually on record, so a preset can never
+ * select a window with no data in it. A preset whose window falls entirely
+ * outside the record is dropped rather than offered as an empty view.
+ */
+export function periodPresets(years: readonly number[]): PeriodPreset[] {
+  if (years.length === 0) return [];
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  const clamp = (range: readonly [number, number]): [number, number] | null => {
+    const lo = Math.max(first, range[0]);
+    const hi = Math.min(last, range[1]);
+    return lo <= hi ? [lo, hi] : null;
+  };
+
+  const out: PeriodPreset[] = [];
+  const full = clamp(PERIOD_FULL);
+  if (full) out.push({ id: 'full', label: `Full record (${full[0]}–${full[1]})`, range: full });
+  const thesis = clamp(THESIS_PERIOD);
+  if (thesis) {
+    out.push({
+      id: 'thesis',
+      label: `${thesis[0]}–${thesis[1]} (thesis period)`,
+      range: thesis,
+    });
+  }
+  return out;
+}
+
+/** The window the app opens on: the whole record. */
+export function defaultPeriod(years: readonly number[]): [number, number] {
+  const presets = periodPresets(years);
+  return presets[0]?.range ?? [PERIOD_FULL[0], PERIOD_FULL[1]];
+}
+
 /** Dry-season window used for compositing (1-based months, inclusive). */
 export const SEASON = { startMonth: 1, endMonth: 3 } as const;
 

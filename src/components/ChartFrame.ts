@@ -77,7 +77,9 @@ export function createChartFrame(
       width: Math.max(260, plotHost.clientWidth || 360),
       hidden: state.hiddenZoneIds,
       emphasis: state.selectedZoneId,
-      yearRange: null,
+      // The period filter applies to every chart in the panel. The enlarged
+      // view can zoom further inside it, but never outside it.
+      yearRange: state.period,
       lowQualityMode: 'ring',
       index: state.index,
       selectedYear: state.year,

@@ -51,7 +51,11 @@ export function openChartModal(
   openModal?.();
 
   let closed = false;
-  let yearRange: [number, number] | null = null;
+  /**
+   * The brush's zoom, inside the period filter rather than instead of it.
+   * Null means "the whole period", which is what Reset zoom goes back to.
+   */
+  let zoom: [number, number] | null = null;
   let lowQualityMode: LowQualityMode = 'ring';
   let interaction: Interaction | null = null;
   let brush: Interaction | null = null;
@@ -116,13 +120,20 @@ export function openChartModal(
   const backdrop = el('div', { class: 'chart-modal-backdrop' }, [panel]);
   document.body.appendChild(backdrop);
 
+  /** The period, narrowed by the zoom where there is one. */
+  function effectiveRange(): [number, number] {
+    const [lo, hi] = controller.state.period;
+    if (!zoom) return [lo, hi];
+    return [Math.max(lo, zoom[0]), Math.min(hi, zoom[1])];
+  }
+
   function options(): ChartRenderOptions {
     const state = controller.state;
     return {
       width: Math.max(320, plotHost.clientWidth || 800),
       hidden: state.hiddenZoneIds,
       emphasis: state.selectedZoneId,
-      yearRange,
+      yearRange: effectiveRange(),
       lowQualityMode,
       index: state.index,
       selectedYear: state.year,
@@ -187,7 +198,7 @@ export function openChartModal(
     const isChirps = opts.index === 'CHIRPS';
     lowQualityButton.textContent = LOW_QUALITY_LABELS[lowQualityMode];
     lowQualityButton.hidden = isChirps;
-    resetButton.disabled = yearRange === null;
+    resetButton.disabled = zoom === null;
 
     for (const button of indexButtons) {
       const isCurrent = button.dataset.index === opts.index;
@@ -224,7 +235,7 @@ export function openChartModal(
       plotHost,
       visibleYears(series),
       (range) => {
-        yearRange = range;
+        zoom = range;
         render();
       },
       (dragging) => {
@@ -236,8 +247,9 @@ export function openChartModal(
     summaryEl.textContent = spec.summary(opts);
 
     const hiddenCount = isChirps ? 0 : opts.hidden.size;
+    const shown = effectiveRange();
     zoomNote.textContent = [
-      yearRange ? `Zoomed to ${yearRange[0]}–${yearRange[1]}.` : null,
+      zoom ? `Zoomed to ${shown[0]}–${shown[1]}.` : `Period ${shown[0]}–${shown[1]}.`,
       hiddenCount > 0 ? `${hiddenCount} zone${hiddenCount === 1 ? '' : 's'} hidden.` : null,
     ]
       .filter(Boolean)
@@ -353,7 +365,7 @@ export function openChartModal(
       headerLines: [
         `chart: ${spec.title} (${spec.figureNumber})`,
         `parameter: ${opts.index}`,
-        yearRange ? `years: ${yearRange[0]}-${yearRange[1]}` : 'years: all',
+        `years: ${effectiveRange()[0]}-${effectiveRange()[1]}`,
         `low-quality years: ${lowQualityMode}`,
         `exported: ${new Date().toISOString()}`,
       ],
@@ -364,7 +376,7 @@ export function openChartModal(
   // ---- lifecycle ---------------------------------------------------------
 
   resetButton.addEventListener('click', () => {
-    yearRange = null;
+    zoom = null;
     render();
   });
 
@@ -391,6 +403,7 @@ export function openChartModal(
     controller.store.watch((s) => s.zoneFeatures, renderIfIdle),
     controller.store.watch((s) => s.selectedZoneId, renderIfIdle),
     controller.store.watch((s) => s.hiddenZoneIds, renderIfIdle),
+    controller.store.watch((s) => s.period, renderIfIdle),
   ];
 
   const trap: FocusTrap = trapFocus(panel, trigger);

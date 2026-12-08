@@ -6,10 +6,13 @@
  * so that a slow Earth Engine reply cannot overwrite a newer selection.
  */
 
+import { THESIS_PERIOD, defaultPeriod } from '../config/app';
+import { changeIntervals } from '../services/change';
 import { clearChirpsCache, loadChirpsData } from '../services/chirps';
 import { loadGeoBundle, zoneInfoFromCollection, type GeoBundle } from '../services/geoData';
 import {
   IndexServiceError,
+  type ChangeInterval,
   type IndexName,
   type IndexService,
   type StatRow,
@@ -17,12 +20,14 @@ import {
 import { drawnZoneIds, isLowQuality } from './selectors';
 import { createStore, type Store } from './store';
 import {
+  idleChangeSurface,
   idleSurface,
   idleTile,
   initialAppState,
   type AppState,
   type AppView,
   type BasemapId,
+  type MapMode,
   type TabId,
 } from './appState';
 
@@ -48,6 +53,12 @@ export class AppController {
   private compareTileToken = 0;
   private surfaceToken = 0;
   private compareSurfaceToken = 0;
+  private changeSurfaceToken = 0;
+  private changeStatsToken = 0;
+  /** Set once the user picks an interval, so meta cannot move it under them. */
+  private intervalTouched = false;
+  /** Set once the user narrows the period, for the same reason. */
+  private periodTouched = false;
   /** Set once the user picks a year, so meta cannot move it under them. */
   private yearTouched = false;
   /** Ensure the auto-selected initial good-quality year runs at most once. */
@@ -79,6 +90,8 @@ export class AppController {
       this.loadTiles(),
       this.loadSurface(),
       this.loadScenes(this.state.year),
+      this.loadChangeStats(),
+      this.loadChangeSurface(),
       // No-ops while compare is off, but correct if it starts on.
       this.loadCompareStats(),
       this.loadCompareTiles(),
@@ -118,6 +131,16 @@ export class AppController {
       const meta = await this.service.getMeta();
       this.patch({ meta, metaStatus: 'ready' });
       this.adoptMetaYears(meta.years);
+      // meta is what says which change layers exist, so the opening interval
+      // can only be chosen now. A choice the user has already made stands.
+      if (!this.intervalTouched) {
+        this.patch({ changeInterval: this.defaultChangeInterval(this.state.index) });
+      } else {
+        this.reconcileChangeInterval(this.state.index);
+      }
+      if (meta.change?.classes?.length) {
+        this.patch({ changeClasses: meta.change.classes });
+      }
     } catch (err) {
       this.patch({ metaStatus: 'error', metaError: messageFor(err) });
     }
@@ -139,7 +162,56 @@ export class AppController {
       : last;
     const compareYear = Math.min(last, Math.max(first, this.state.compareYear));
 
-    this.patch({ years: sorted, year, compareYear });
+    // The period follows the record until the user narrows it: a new season
+    // should appear without anyone touching the filter.
+    const period: [number, number] = this.periodTouched
+      ? [
+          Math.min(last, Math.max(first, this.state.period[0])),
+          Math.min(last, Math.max(first, this.state.period[1])),
+        ]
+      : defaultPeriod(sorted);
+
+    this.patch({ years: sorted, year, compareYear, period });
+  }
+
+  /**
+   * The interval the Change view opens on.
+   *
+   * Prefers the thesis window, because that is the comparison the written
+   * report makes and the one a reader arriving from it will be looking for.
+   * Otherwise the most recent pair of epochs. Never an interval whose layer is
+   * missing: the selector only offers what the engine actually wrote.
+   */
+  private defaultChangeInterval(index: IndexName): ChangeInterval | null {
+    const available = changeIntervals(this.state.meta?.change, index);
+    if (available.length === 0) return null;
+    const thesis = available.find(
+      (i) => i.from === THESIS_PERIOD[0] && i.to === THESIS_PERIOD[1],
+    );
+    return thesis ?? available[available.length - 1];
+  }
+
+  /**
+   * Keep the selected interval valid for the active index.
+   *
+   * The engine can have written 2013-2026 for NDVI but not yet for LST, so
+   * switching the parameter can strand the selection on a layer that does not
+   * exist. Returns true when the selection moved.
+   */
+  private reconcileChangeInterval(index: IndexName): boolean {
+    const available = changeIntervals(this.state.meta?.change, index);
+    const current = this.state.changeInterval;
+    const stillThere =
+      current !== null &&
+      available.some((i) => i.from === current.from && i.to === current.to);
+    if (stillThere) return false;
+
+    // The user's own choice is kept where the new index also has it; where it
+    // does not, fall back rather than show an empty map.
+    const next = this.defaultChangeInterval(index);
+    if (next === null && current === null) return false;
+    this.patch({ changeInterval: next });
+    return true;
   }
 
   /**
@@ -250,6 +322,71 @@ export class AppController {
         chirpsRows: [],
         chirpsStatus: 'error',
         chirpsError: messageFor(err),
+      });
+    }
+  }
+
+  /**
+   * Per-zone change statistics for every interval on disk.
+   *
+   * Loaded once and kept whole rather than per interval: the file is one small
+   * table and the Change table, the net-change chart and the report all read
+   * different slices of it.
+   */
+  async loadChangeStats(): Promise<void> {
+    const token = ++this.changeStatsToken;
+    this.patch({ changeStatsStatus: 'loading', changeStatsError: null });
+    try {
+      const { rows, classes } = await this.service.getChangeStats();
+      if (token !== this.changeStatsToken) return;
+      this.patch({
+        changeRows: rows,
+        // meta.change is the authority on the classes; this is the fallback for
+        // a service that serves the stats file without serving meta.
+        changeClasses: this.state.meta?.change?.classes ?? classes,
+        changeStatsStatus: 'ready',
+      });
+    } catch (err) {
+      if (token !== this.changeStatsToken) return;
+      this.patch({
+        changeRows: [],
+        changeStatsStatus: 'error',
+        changeStatsError: messageFor(err),
+      });
+    }
+  }
+
+  /**
+   * The change layer for the active index and interval.
+   *
+   * "unavailable" rather than an error when there is no layer, for the same
+   * reason as the index surface: an incremental run only rebuilds the
+   * intervals whose epochs moved, so a gap is expected rather than a fault.
+   */
+  async loadChangeSurface(): Promise<void> {
+    const token = ++this.changeSurfaceToken;
+    const { index, changeInterval } = this.state;
+    if (!changeInterval) {
+      this.patch({ changeSurface: idleChangeSurface });
+      return;
+    }
+    this.patch({ changeSurface: { status: 'loading', surface: null, error: null } });
+    try {
+      const surface = await this.service.getChangeSurface(
+        index,
+        changeInterval.from,
+        changeInterval.to,
+      );
+      if (token !== this.changeSurfaceToken) return;
+      this.patch({
+        changeSurface: surface
+          ? { status: 'ready', surface, error: null }
+          : { status: 'unavailable', surface: null, error: null },
+      });
+    } catch (err) {
+      if (token !== this.changeSurfaceToken) return;
+      this.patch({
+        changeSurface: { status: 'error', surface: null, error: messageFor(err) },
       });
     }
   }
@@ -418,6 +555,8 @@ export class AppController {
       this.loadTiles(),
       this.loadSurface(),
       this.loadScenes(this.state.year),
+      this.loadChangeStats(),
+      this.loadChangeSurface(),
       this.loadCompareStats(),
       this.loadCompareTiles(),
       this.loadCompareSurface(),
@@ -444,6 +583,58 @@ export class AppController {
     void this.loadCompareStats();
     void this.loadCompareTiles();
     void this.loadCompareSurface();
+    this.reconcileChangeInterval(index);
+    void this.loadChangeSurface();
+  }
+
+  // ---- change mode -----------------------------------------------------
+
+  setMapMode(mapMode: MapMode): void {
+    if (this.state.mapMode === mapMode) return;
+    // Pick an interval on the way in rather than on meta load, so the first
+    // switch into Change mode always lands on a layer that exists.
+    if (mapMode === 'change' && this.state.changeInterval === null) {
+      this.patch({ changeInterval: this.defaultChangeInterval(this.state.index) });
+    }
+    this.patch({ mapMode });
+    if (mapMode === 'change') void this.loadChangeSurface();
+  }
+
+  setChangeInterval(interval: ChangeInterval | null): void {
+    const current = this.state.changeInterval;
+    if (
+      current?.from === interval?.from &&
+      current?.to === interval?.to
+    ) {
+      return;
+    }
+    this.intervalTouched = true;
+    this.patch({ changeInterval: interval });
+    void this.loadChangeSurface();
+  }
+
+  // ---- period filter ---------------------------------------------------
+
+  /**
+   * Narrow every chart to a year window. Clamped to the record and ordered, so
+   * a dragged slider cannot produce a window with no years in it.
+   */
+  setPeriod(from: number, to: number): void {
+    const years = this.state.years;
+    if (years.length === 0) return;
+    const first = years[0];
+    const last = years[years.length - 1];
+    const lo = Math.min(last, Math.max(first, Math.round(Math.min(from, to))));
+    const hi = Math.min(last, Math.max(first, Math.round(Math.max(from, to))));
+    const [currentLo, currentHi] = this.state.period;
+    if (currentLo === lo && currentHi === hi) return;
+    this.periodTouched = true;
+    this.patch({ period: [lo, hi] });
+  }
+
+  resetPeriod(): void {
+    this.periodTouched = false;
+    this.patch({ period: defaultPeriod(this.state.years) });
   }
 
   setYear(year: number): void {

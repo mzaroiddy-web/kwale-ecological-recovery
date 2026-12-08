@@ -5,12 +5,14 @@
  * and the rules can be unit-tested against the worked examples.
  */
 
+import type { ZoneType } from '../config/zones';
+
 export type MapTimeMode = 'single' | 'two-year' | 'status';
 
 export interface TitleZone {
   id: string;
   name: string;
-  type: 'mined' | 'reference';
+  type: ZoneType;
 }
 
 export interface MapTitleInput {

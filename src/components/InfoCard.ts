@@ -8,7 +8,7 @@
  */
 
 import { LOW_QUALITY_THRESHOLD, seasonLabel } from '../config/app';
-import { ZONE_TYPE_LABEL } from '../config/zones';
+import { ZONE_TYPE_LABEL, isRecoveryZone } from '../config/zones';
 import { getChirpsForYear, type ChirpsRow } from '../services/chirps';
 import type { IndexName, StatRow } from '../services/IndexService';
 import type { AppController } from '../state/controller';
@@ -152,7 +152,7 @@ export function InfoCard(controller: AppController): HTMLElement {
 }
 
 function rehabText(zone: ZoneView): string {
-  if (zone.type === 'reference') return MISSING;
+  if (!isRecoveryZone(zone.type)) return MISSING;
   if (zone.rehabYearSource === 'recorded' && zone.rehabYear !== null) {
     return formatYear(zone.rehabYear);
   }

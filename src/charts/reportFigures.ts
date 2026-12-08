@@ -8,6 +8,7 @@
 import * as Plot from '@observablehq/plot';
 import { INDEX_DOMAIN } from '../config/palette';
 import { RECOVERY_CLASSES } from '../config/report';
+import type { ZoneType } from '../config/zones';
 import type { IndexName } from '../services/IndexService';
 import type { StatusSnapshot } from '../report/snapshot';
 import { needsDarkOutline } from '../utils/color';
@@ -18,7 +19,7 @@ const REFERENCE_BAND_COLOR = '#009E73';
 interface SeriesPoint {
   zoneId: string;
   zoneName: string;
-  type: 'mined' | 'reference';
+  type: ZoneType;
   color: string;
   year: number;
   mean: number | null;

@@ -195,20 +195,34 @@ cannot drift apart.
 
 Keep `zone_id` values stable: they key the statistics, the figures and the CSV export.
 
-Current zones (all seven delivered):
+Current zones (all eight delivered):
 
 | `zone_id` | Name | Type | Area | Colour |
 | --- | --- | --- | --- | --- |
 | `central_dune` | Central Dune | mined | 171.9 ha | vermillion `#D55E00` |
-| `south_dune` | South Dune | mined | 386.4 ha | orange `#E69F00` |
-| `south_dune_west` | South Dune (western block) | mined | 50.2 ha | black `#000000` |
+| `south_dune` | South Dune | mined | 339.9 ha | orange `#E69F00` |
 | `bumamani` | Bumamani | mined | 36.6 ha | reddish purple `#CC79A7` |
 | `north_dune` | North Dune | mined | 49.9 ha | yellow `#F0E442` |
+| `mine` | Active mine pit (MINE) | active_mine | 96.7 ha | black `#000000` |
+| `tsf` | Tailings storage facility | tsf | 224.3 ha | grey `#6E6E6E` |
 | `gongoni_forest` | Gongoni Forest Reserve | reference | 771.5 ha | bluish green `#009E73` |
 | `buda_forest` | Buda (Mafisini) Forest | reference | 745.7 ha | blue `#0072B2` |
 
-The tailings storage facility (`public/data/tsf.geojson`) is drawn for context only.
-It is never analysed and deliberately not an Earth Engine input.
+### Zone types
+
+`mined` blocks are the subject of the study: only they carry recovery ratios, an
+inferred rehabilitation year and membership of the mined-cohort mean.
+
+`active_mine` and `tsf` are **contrasts**. They are analysed and charted like any other
+zone, but are deliberately excluded from every recovery measure: an active pit has not
+begun recovering, and a tailings facility is engineered infrastructure rather than
+rehabilitated land. Counting either as a mined block would drag the cohort mean down and
+invent a rehabilitation year for ground that was never rehabilitated.
+
+The `mine` zone is both polygons labelled MINE in the Base Titanium study area, so it is
+a MultiPolygon. The eastern of the two lies wholly inside South Dune, and has been
+subtracted from it: South Dune therefore has an interior ring and drops from 386.4 ha to
+339.9 ha, so no pixel is counted in two zones.
 
 ---
 

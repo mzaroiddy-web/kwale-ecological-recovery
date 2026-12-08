@@ -8,6 +8,7 @@
 
 import { DATA_CREDIT, LOW_QUALITY_THRESHOLD, STUDY, seasonWindowLabel } from '../config/app';
 import { INDEX_FORMULA } from '../config/palette';
+import type { ZoneType } from '../config/zones';
 import { RECOVERY_CLASS_NOTE, recoveryClassLegend, type ReportSectionId } from '../config/report';
 import { baselineRatioBarChart, baselineRatioSummary, statusTimeSeriesChart } from '../charts/reportFigures';
 import type { GeoBundle } from '../services/geoData';
@@ -44,7 +45,7 @@ export interface ReportContext {
   zoneColors: Record<string, string>;
   sections: Set<ReportSectionId>;
   /** Every selectable zone, so the title can say "all zones". */
-  allZones?: Array<{ id: string; name: string; type: 'mined' | 'reference' }>;
+  allZones?: Array<{ id: string; name: string; type: ZoneType }>;
   /** The two surfaces a change report compares. */
   changeSurfaces?: Array<{ geojson: unknown; classes: SurfaceClass[] } | null>;
 }

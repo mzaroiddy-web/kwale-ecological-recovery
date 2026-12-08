@@ -15,7 +15,8 @@ import type { IndexName, MetaResponse, StatRow } from '../services/IndexService'
 import { sensSlope } from '../utils/sens';
 import { mannKendall, type MannKendallResult } from './stats';
 
-export type ZoneType = 'mined' | 'reference';
+export type { ZoneType } from '../config/zones';
+import type { ZoneType } from '../config/zones';
 
 /** The zone facts the snapshot needs, independent of the UI's ZoneView. */
 export interface SnapshotZone {

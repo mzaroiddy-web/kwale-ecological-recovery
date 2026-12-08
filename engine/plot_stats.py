@@ -17,18 +17,20 @@ import matplotlib.pyplot as plt       # noqa: E402
 ZONE_COLOR = {
     "central_dune": "#D55E00",
     "south_dune": "#E69F00",
-    "south_dune_west": "#000000",
     "bumamani": "#CC79A7",
     "north_dune": "#F0E442",
+    "mine": "#000000",
+    "tsf": "#6E6E6E",
     "gongoni_forest": "#009E73",
     "buda_forest": "#0072B2",
 }
 ZONE_LABEL = {
     "central_dune": "Central Dune",
     "south_dune": "South Dune",
-    "south_dune_west": "South Dune (west)",
     "bumamani": "Bumamani",
     "north_dune": "North Dune",
+    "mine": "Active mine pit (MINE)",
+    "tsf": "Tailings storage facility",
     "gongoni_forest": "Gongoni Forest Reserve",
     "buda_forest": "Buda (Mafisini) Forest",
 }

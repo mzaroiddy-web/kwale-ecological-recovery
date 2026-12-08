@@ -7,6 +7,7 @@
  */
 
 import { STUDY, seasonWindowLabel } from '../config/app';
+import type { ZoneType } from '../config/zones';
 import { buildMapSubtitle, buildMapTitle, type MapTimeMode, type TitleZone } from '../content/report';
 import type { GeoBundle } from '../services/geoData';
 import type { IndexName, MetaResponse, SurfaceClass } from '../services/IndexService';
@@ -25,7 +26,7 @@ export interface MapPageRequest {
   zones: TitleZone[];
   allZones: TitleZone[];
   zoneColors: Record<string, string>;
-  zoneTypes: Record<string, 'mined' | 'reference'>;
+  zoneTypes: Record<string, ZoneType>;
   mode: MapTimeMode;
   year?: number;
   yearA?: number;

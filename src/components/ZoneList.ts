@@ -6,7 +6,7 @@
  * Clicking an available zone fits the map to it and highlights it everywhere.
  */
 
-import { ZONE_TYPE_LABEL } from '../config/zones';
+import { ZONE_TYPE_LABEL, isRecoveryZone } from '../config/zones';
 import type { AppController } from '../state/controller';
 import { zoneViews, type ZoneView } from '../state/selectors';
 import { MISSING, formatArea, formatYear } from '../utils/format';
@@ -95,12 +95,14 @@ function zoneItem(zone: ZoneView, selected: boolean, controller: AppController):
 }
 
 /**
- * Reference forests are never rehabilitated, so they show an em dash. Mined
- * zones show the recorded year, or the engine's inference as "rehab ~ YEAR
- * (inferred)", so a reader can never mistake an inference for a record.
+ * Only mined blocks have a rehabilitation year. Reference forests were never
+ * mined, the active pit has not been rehabilitated and the tailings facility is
+ * engineered infrastructure, so all three show an em dash. Mined zones show the
+ * recorded year, or the engine's inference as "rehab ~ YEAR (inferred)", so a
+ * reader can never mistake an inference for a record.
  */
 function rehabLabel(zone: ZoneView): string {
-  if (zone.type === 'reference') return `rehab ${MISSING}`;
+  if (!isRecoveryZone(zone.type)) return `rehab ${MISSING}`;
   if (zone.rehabYearSource === 'recorded' && zone.rehabYear !== null) {
     return `rehab ${formatYear(zone.rehabYear)}`;
   }
@@ -113,6 +115,14 @@ function rehabLabel(zone: ZoneView): string {
 
 function rehabTitle(zone: ZoneView): string {
   if (zone.type === 'reference') return 'Natural reference forest: never mined or rehabilitated';
+  if (zone.type === 'active_mine') {
+    return 'Active mine pit: still being worked, so there is no rehabilitation year to '
+      + 'record or infer. Shown as a contrast, not measured for recovery.';
+  }
+  if (zone.type === 'tsf') {
+    return 'Tailings storage facility: engineered infrastructure rather than rehabilitated '
+      + 'land. Shown as a contrast, not measured for recovery.';
+  }
   if (zone.rehabYearSource === 'recorded') return 'Rehabilitation year recorded in zones.geojson';
   if (zone.rehabYearSource === 'inferred') {
     return 'Inferred from the imagery: the first year after this zone’s NDVI minimum from '
@@ -133,6 +143,10 @@ function ariaLabel(zone: ZoneView): string {
     parts.push(formatArea(zone.areaHa));
     if (zone.type === 'reference') {
       parts.push('natural reference forest');
+    } else if (zone.type === 'active_mine') {
+      parts.push('active mine pit, shown as a contrast');
+    } else if (zone.type === 'tsf') {
+      parts.push('tailings storage facility, shown as a contrast');
     } else if (zone.rehabYearSource === 'recorded' && zone.rehabYear !== null) {
       parts.push(`rehabilitated ${zone.rehabYear}`);
     } else if (zone.rehabYearSource === 'inferred' && zone.rehabYearInferred !== null) {

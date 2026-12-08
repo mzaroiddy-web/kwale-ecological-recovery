@@ -8,6 +8,7 @@
  */
 
 import { MAP_PANEL_TEXT } from '../content/report';
+import type { ZoneType } from '../config/zones';
 import type { SurfaceClass } from '../services/IndexService';
 import {
   chooseScaleBar,
@@ -42,7 +43,7 @@ export interface MapPageInput {
 
   zones?: unknown;
   zoneColors?: Record<string, string>;
-  zoneTypes?: Record<string, 'mined' | 'reference'>;
+  zoneTypes?: Record<string, ZoneType>;
   lease?: unknown;
   tsf?: unknown;
   water?: unknown;

@@ -1,7 +1,7 @@
 /**
  * Zone registry.
  *
- * All seven analysis zones are declared here and all seven boundaries have been
+ * All eight analysis zones are declared here and all eight boundaries have been
  * delivered. `available: false` would list a zone as "boundary pending", greyed
  * out, never drawn and never charted; the machinery is kept because further
  * blocks may be added later.
@@ -15,7 +15,18 @@
  * uploaded later.
  */
 
-export type ZoneType = 'mined' | 'reference';
+/**
+ * Mined blocks are the subject of the study: only these carry recovery ratios,
+ * an inferred rehabilitation year and membership of the "mined cohort" mean.
+ *
+ * `active_mine` and `tsf` are shown as contrasts. They are analysed and charted
+ * like any other zone, but they are deliberately excluded from every recovery
+ * measure: an active pit has not begun recovering, and a tailings facility is
+ * engineered infrastructure rather than rehabilitated land. Treating either as
+ * a mined block would drag the cohort mean down and invent a rehabilitation
+ * year for ground that has never been rehabilitated.
+ */
+export type ZoneType = 'mined' | 'reference' | 'active_mine' | 'tsf';
 
 export interface ZoneConfig {
   /** Stable identifier, shared with zones.geojson, the engine and the API. */
@@ -53,16 +64,30 @@ export const ZONES: ZoneConfig[] = [
     color: '#E69F00', // orange
     available: true,
     rehabYear: null,
-    nominalAreaHa: 386.4,
+    nominalAreaHa: 339.9,
   },
   {
-    id: 'south_dune_west',
-    name: 'South Dune (western block)',
-    type: 'mined',
-    color: '#000000', // Okabe-Ito black: the fifth mined hue, distinct from the warm set
+    id: 'mine',
+    name: 'Active mine pit (MINE)',
+    type: 'active_mine',
+    // Okabe-Ito black: reads as "not vegetation", and keeps the pit from being
+    // mistaken for one of the warm-hued rehabilitated blocks.
+    color: '#000000',
     available: true,
     rehabYear: null,
-    nominalAreaHa: 50.2,
+    // Both polygons labelled MINE in the Base Titanium study area, unioned.
+    nominalAreaHa: 96.7,
+  },
+  {
+    id: 'tsf',
+    name: 'Tailings storage facility',
+    type: 'tsf',
+    // Deliberately outside the Okabe-Ito categorical set: a neutral grey marks
+    // the TSF as infrastructure shown for contrast, not a recovery zone.
+    color: '#6E6E6E',
+    available: true,
+    rehabYear: null,
+    nominalAreaHa: 224.3,
   },
   {
     id: 'bumamani',
@@ -132,7 +157,25 @@ export function minedZoneIds(): string[] {
   return availableZones().filter((z) => z.type === 'mined').map((z) => z.id);
 }
 
+/**
+ * Zones shown for contrast rather than measured for recovery: the active pit
+ * and the tailings facility. Kept as one helper so that every recovery
+ * calculation can exclude the same set.
+ */
+export function contrastZoneIds(): string[] {
+  return availableZones()
+    .filter((z) => z.type === 'active_mine' || z.type === 'tsf')
+    .map((z) => z.id);
+}
+
+/** Does this zone carry recovery ratios, a rehab year and cohort membership? */
+export function isRecoveryZone(type: ZoneType): boolean {
+  return type === 'mined';
+}
+
 export const ZONE_TYPE_LABEL: Record<ZoneType, string> = {
   mined: 'Mined',
   reference: 'Reference',
+  active_mine: 'Active mine',
+  tsf: 'Tailings facility',
 };

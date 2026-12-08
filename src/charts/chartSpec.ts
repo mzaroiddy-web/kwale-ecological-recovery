@@ -7,6 +7,7 @@
  * later means writing one spec, not wiring two components.
  */
 
+import type { ZoneType } from '../config/zones';
 import type { IndexName } from '../services/IndexService';
 
 export type LowQualityMode = 'show' | 'hide' | 'ring';
@@ -36,7 +37,7 @@ export interface ChartSeries {
   zoneId: string;
   label: string;
   color: string;
-  type: 'mined' | 'reference';
+  type: ZoneType;
   points: ChartPoint[];
 }
 

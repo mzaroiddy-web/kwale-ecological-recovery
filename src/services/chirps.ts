@@ -1,11 +1,20 @@
 import { STATIC_FILES } from '../config/app';
 
 export interface ChirpsRow {
+  /** The season's end year: season 2020 runs Oct 2019 - Mar 2020. */
   year: number;
+  /** Season total over October (previous year) to March, not a calendar year. */
   rainfallMm: number;
+  /** Mean of the same October-March window across the baseline years. */
   climMm: number;
   anomalyPct: number;
+  /**
+   * Wet/dry class of the anomaly, from the engine. Named for the observed
+   * departure only: CHIRPS totals cannot attribute a season to a climate driver.
+   */
   regime: string;
+  /** e.g. "Oct 2019 - Mar 2020". Absent in data written before the season change. */
+  seasonLabel?: string;
 }
 
 export interface ChirpsData {

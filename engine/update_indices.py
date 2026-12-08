@@ -42,7 +42,10 @@ LST_PALETTE = ["2B83BA", "67A9CF", "ABDDA4", "FEE08B", "FDAE61", "F46D43", "D730
 VIS = {
     "NDVI": {"min": -0.1, "max": 0.9, "palette": VEG_PALETTE},
     "SAVI": {"min": -0.1, "max": 1.0, "palette": VEG_PALETTE},
-    "LST":  {"min": 24.0, "max": 38.0, "palette": LST_PALETTE},
+    # 20-50 C spans every value the dry-season thermal composites actually
+    # produce, pit and tailings included, so one fixed domain can be used in
+    # the app, the report and the forecast without any of them rescaling.
+    "LST":  {"min": 20.0, "max": 50.0, "palette": LST_PALETTE},
 }
 
 KEEP = ["system:time_start", "LANDSAT_PRODUCT_ID", "DATE_ACQUIRED", "CLOUD_COVER", "SPACECRAFT_ID"]
@@ -57,6 +60,13 @@ COLLECTIONS = {
 CHIRPS_COLLECTION = "UCSB-CHG/CHIRPS/DAILY"
 CHIRPS_CLIM_YEARS = (1991, 2020)           # 30-year WMO standard normal baseline
 CHIRPS_SCALE = 5566                        # native ~0.05 deg CHIRPS grid
+# The rain that determines how a Jan-Mar season looks falls in the short rains of
+# the preceding October-December and the first months of the year itself, so the
+# season total runs from 1 October of year-1 to 31 March of year. The climatology
+# is the mean of the same October-March window across CHIRPS_CLIM_YEARS, never a
+# calendar-year total, so anomaly and season are measured over the same months.
+CHIRPS_SEASON_START = (10, 1)              # 1 October of the preceding year
+CHIRPS_SEASON_END = (4, 1)                 # exclusive: through 31 March
 
 # ---- vector index layers (display only; statistics stay at 30 m) ----
 ANALYSIS_SCALE = 30                        # native Landsat grid, used inside the zones
@@ -193,31 +203,56 @@ def fetch_year_stats(landsat, land, region, zones, years):
 # ---------------------------------------------------------------------------
 
 def classify_rainfall_regime(anom_pct):
+    """Wet/dry class for a season total, as a percentage anomaly.
+
+    Deliberately named for the observed departure only. Earlier labels named a
+    climate driver ("El Nino / pIOD"), which asserted a cause this project never
+    tests: a wet season here is evidence of rain, not of a driver, and CHIRPS
+    totals cannot attribute one.
+    """
     if anom_pct <= -25:
-        return "Severe Drought"
+        return "Very Dry"
     if anom_pct <= -15:
-        return "Moderate Drought"
+        return "Dry"
     if anom_pct <= -5:
         return "Below Normal"
     if anom_pct >= 25:
-        return "Very Wet (El Niño / pIOD)"
+        return "Very Wet"
     if anom_pct >= 10:
-        return "Moderately Wet"
+        return "Wet"
     if anom_pct >= 5:
         return "Slightly Wet"
     return "Near Normal"
 
 
+def chirps_season_bounds(year):
+    """The October(year-1)-March(year) window for a given season, as ee.Dates."""
+    start = ee.Date.fromYMD(ee.Number(year).subtract(1), CHIRPS_SEASON_START[0],
+                            CHIRPS_SEASON_START[1])
+    end = ee.Date.fromYMD(ee.Number(year), CHIRPS_SEASON_END[0], CHIRPS_SEASON_END[1])
+    return start, end
+
+
 def fetch_chirps_series(region, years):
-    """Annual CHIRPS rainfall (mm) and anomaly (%) vs 1991-2020 climatology over completed years."""
+    """CHIRPS season rainfall (mm) and anomaly (%) per season.
+
+    One regional series, never per zone: CHIRPS cells are ~5.5 km across, wider
+    than most of the zones, so a per-zone value would be the same number
+    relabelled and would imply spatial detail the data does not carry.
+    """
     if not years:
         return []
 
     chirps = ee.ImageCollection(CHIRPS_COLLECTION).filterBounds(region)
     c_start, c_end = CHIRPS_CLIM_YEARS
-    n_clim_years = c_end - c_start + 1
-    clim_img = (chirps.filterDate(f"{c_start}-01-01", f"{c_end + 1}-01-01")
-                .sum().divide(n_clim_years).rename("clim_mm"))
+
+    # Climatology over the SAME October-March window, averaged across the
+    # baseline seasons, so the anomaly compares like with like.
+    clim_seasons = []
+    for cy in range(c_start, c_end + 1):
+        s, e = chirps_season_bounds(cy)
+        clim_seasons.append(chirps.filterDate(s, e).sum())
+    clim_img = ee.ImageCollection(clim_seasons).mean().rename("clim_mm")
 
     clim_mean = clim_img.reduceRegion(
         reducer=ee.Reducer.mean(), geometry=region, scale=CHIRPS_SCALE, maxPixels=1e9
@@ -228,8 +263,7 @@ def fetch_chirps_series(region, years):
 
     def year_feature(y):
         y = ee.Number(y)
-        start = ee.Date.fromYMD(y, 1, 1)
-        end = start.advance(1, "year")
+        start, end = chirps_season_bounds(y)
         yr_col = chirps.filterDate(start, end)
         rain_img = ee.Image(ee.Algorithms.If(
             yr_col.size().gt(0),
@@ -253,11 +287,13 @@ def fetch_chirps_series(region, years):
             "year": int(p["year"]),
             "rainfallMm": round(rain_mm, 1),
             "climMm": round(clim_mean, 1),
+            "seasonLabel": f"Oct {int(p['year']) - 1} - Mar {int(p['year'])}",
             "anomalyPct": round(anom_pct, 2),
             "regime": classify_rainfall_regime(anom_pct),
         })
     series.sort(key=lambda r: r["year"])
-    print(f"CHIRPS: {len(series)} annual records fetched (baseline {clim_mean:.1f} mm/yr)")
+    print(f"CHIRPS: {len(series)} season records fetched "
+          f"(Oct-Mar baseline {clim_mean:.1f} mm/season)")
     return series
 
 
@@ -460,9 +496,11 @@ def main(mode):
             })
     rows.sort(key=lambda r: (r["zoneId"], r["index"], r["year"]))
 
-    # ---- CHIRPS annual rainfall & anomalies (completed calendar years only) ----
-    chirps_years = [y for y in years if y < today.year]
-    chirps_series = fetch_chirps_series(region, chirps_years)
+    # ---- CHIRPS season rainfall & anomalies ----
+    # The Oct-Mar season closes on 31 March, the same date that closes the Jan-Mar
+    # Landsat season, so every year already in `years` has a complete rain season.
+    # (The old calendar-year total needed December, hence the extra exclusion.)
+    chirps_series = fetch_chirps_series(region, years)
 
     # ---- scenes used ----
     sc = ee.FeatureCollection(
@@ -547,6 +585,15 @@ def main(mode):
             "baselineYears": list(CHIRPS_CLIM_YEARS),
             "scaleM": CHIRPS_SCALE,
             "file": "data/chirps.json",
+            "season": {
+                "startMonth": CHIRPS_SEASON_START[0], "endMonth": CHIRPS_SEASON_END[0] - 1,
+                "label": "October (previous year) - March",
+                "note": ("Season total from 1 October of the preceding year through 31 March, "
+                         "against the mean of the same window over "
+                         f"{CHIRPS_CLIM_YEARS[0]}-{CHIRPS_CLIM_YEARS[1]}. One regional series: "
+                         "CHIRPS cells are wider than most zones, so a per-zone value would "
+                         "carry no extra information."),
+            },
         },
         "vectors": {
             "urlTemplate": f"data/{VECTOR_DIR}/{{index}}/{{year}}.geojson",

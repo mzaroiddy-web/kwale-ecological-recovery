@@ -46,8 +46,11 @@ export function ChirpsContextCard(controller: AppController): HTMLElement {
     }
 
     const sign = row.anomalyPct > 0 ? '+' : '';
+    // Name the window: the figure is an October-March season total, and a bare
+    // "mm" next to a year reads as a calendar-year total.
+    const season = row.seasonLabel ?? `Oct ${row.year - 1} – Mar ${row.year}`;
     valueEl.textContent = `${row.rainfallMm.toFixed(0)} mm (${sign}${row.anomalyPct.toFixed(1)}%)`;
-    metaEl.textContent = `${row.regime} · vs. ${chirpsBaselineYears[0]}–${chirpsBaselineYears[1]} (${row.climMm.toFixed(0)} mm)`;
+    metaEl.textContent = `${row.regime} · ${season} · vs. ${chirpsBaselineYears[0]}–${chirpsBaselineYears[1]} same season (${row.climMm.toFixed(0)} mm)`;
     card.dataset.regime = row.anomalyPct >= 5 ? 'wet' : row.anomalyPct <= -5 ? 'dry' : 'neutral';
   }
 

@@ -51,7 +51,10 @@ export const INDEX_PALETTES: Record<IndexName, string[]> = {
 export const INDEX_DOMAIN: Record<IndexName, [number, number]> = {
   NDVI: [-0.1, 0.9],
   SAVI: [-0.1, 1.0],
-  LST: [24.0, 38.0],
+  // Fixed 20-50 C: the same domain the engine classes into (VIS in
+  // engine/update_indices.py) and the one the forecast and report use, so a
+  // colour means the same temperature everywhere in the app.
+  LST: [20.0, 50.0],
   CHIRPS: [-40, 40],
 };
 

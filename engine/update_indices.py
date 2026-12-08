@@ -693,10 +693,35 @@ def change_palette(index):
     return CHANGE_PALETTE_LST if index == "LST" else CHANGE_PALETTE_VEG
 
 
+MEAN_DELTA_KEY = "delta_mean"
+
+
+def read_mean_delta(props):
+    """The mean delta out of one reduceRegions feature.
+
+    reduceRegions names every output <band>_<reducer output>, so the mean of the
+    band called "delta" is "delta_mean". Renaming the reducer's own output to
+    "delta" produced "delta_delta" instead, and reading "delta_mean" then
+    silently returned None for every zone and interval: the whole of
+    change_stats.json published a null mean delta, and the report's "Mean delta"
+    column printed an em dash everywhere.
+
+    So a missing key raises rather than returning None. None is a real answer
+    here - a zone with no valid pixels in the interval has no mean - and a bug
+    that looks exactly like a real answer is the kind that survives a run.
+    """
+    if MEAN_DELTA_KEY not in props:
+        raise KeyError(
+            f"{MEAN_DELTA_KEY} missing from the reduction; got {sorted(props)}. "
+            "The reducer output names and this read have drifted apart."
+        )
+    return props[MEAN_DELTA_KEY]
+
+
 def change_zone_stats(delta, classed, zones, index, y_from, y_to):
     """Per-zone mean delta and the share of each zone's area in each class."""
     img = delta.rename("delta").addBands(classed)
-    reducer = (ee.Reducer.mean().setOutputs(["delta"])
+    reducer = (ee.Reducer.mean()
                .combine(ee.Reducer.frequencyHistogram().setOutputs(["hist"]), "", True))
     fc = img.reduceRegions(collection=zones, reducer=reducer,
                            scale=ANALYSIS_SCALE, crs=CRS)
@@ -709,7 +734,7 @@ def change_zone_stats(delta, classed, zones, index, y_from, y_to):
         for code, key, _label in CHANGE_CLASSES:
             n = hist.get(str(code), 0.0)
             shares[key] = round(100.0 * n / total, 2) if total else None
-        mean_delta = p.get("delta_mean")
+        mean_delta = read_mean_delta(p)
         out.append({
             "zoneId": p["zone_id"],
             "zoneType": p.get("type"),

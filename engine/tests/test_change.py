@@ -5,6 +5,7 @@ layers are cut at, so a threshold cannot be edited without a test saying so.
 
 Run:  python -m pytest engine/tests -q
 """
+import inspect
 import os
 import sys
 
@@ -165,3 +166,31 @@ def test_vegetation_change_palette_paints_loss_brown():
     assert palette[0] == "8C510A"                # bare ground brown
     assert palette[4] == "276419"                # dense vegetation green
     assert u.change_palette("SAVI") == palette
+
+
+class TestMeanDeltaRead:
+    """The null-mean-delta bug: reduceRegions names outputs <band>_<output>."""
+
+    def test_reads_the_key_reduce_regions_actually_writes(self):
+        props = {"zone_id": "south_dune", "delta_mean": 0.0421, "c_hist": {"2": 10.0}}
+        assert u.read_mean_delta(props) == pytest.approx(0.0421)
+
+    def test_passes_through_a_genuine_null(self):
+        # A zone with no valid pixels in the interval has no mean. That is data,
+        # not a fault, and must not raise.
+        props = {"zone_id": "north_dune", "delta_mean": None}
+        assert u.read_mean_delta(props) is None
+
+    def test_raises_when_the_key_is_absent(self):
+        # What the bug looked like: delta_delta present, delta_mean never
+        # written, and .get() quietly reporting None for every zone.
+        props = {"zone_id": "south_dune", "delta_delta": 0.0421}
+        with pytest.raises(KeyError, match="delta_mean"):
+            u.read_mean_delta(props)
+
+    def test_the_mean_reducer_output_is_not_renamed(self):
+        # Renaming it is what broke the read, so pin the source text: the
+        # reducer and the key have to agree and nothing else checks that.
+        source = inspect.getsource(u.change_zone_stats)
+        assert 'ee.Reducer.mean()' in source
+        assert 'setOutputs(["delta"])' not in source

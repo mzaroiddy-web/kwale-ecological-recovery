@@ -214,6 +214,66 @@ export function MethodsDrawer(controller: AppController): HTMLElement[] {
     );
 
     sections.push(
+      section('Change detection', (() => {
+        const change = meta?.change;
+        if (!change) {
+          return [
+            el('p', {
+              class: 'hint',
+              text:
+                'No change layers have been generated yet. Run the engine in full mode to build '
+                + 'them.',
+            }),
+          ];
+        }
+        const thresholdText = Object.entries(change.thresholds ?? {})
+          .map(([index, t]) =>
+            t ? `${index} ±${t.moderate} / ±${t.strong}` : null,
+          )
+          .filter(Boolean)
+          .join('; ');
+        const invertedIndices = Object.entries(change.inverted ?? {})
+          .filter(([, flipped]) => flipped)
+          .map(([index]) => index);
+        return [
+          el('p', { class: 'hint', text: change.note ?? '' }),
+          el('p', {
+            class: 'hint',
+            text:
+              `Epochs: ${(change.epochs ?? []).join(', ')}, each the median of the `
+              + `${(change.epochHalfWidth ?? 1) * 2 + 1} dry seasons centred on it and clipped `
+              + 'to the years on record. A single cloudy season can move a one-year mean by '
+              + 'more than the moderate threshold, which is why an epoch is a multi-year '
+              + 'median rather than a single year.',
+          }),
+          thresholdText
+            ? el('p', {
+                class: 'hint',
+                text:
+                  `Class boundaries (moderate / strong): ${thresholdText}. A value exactly on a `
+                  + 'boundary falls into the more severe class.',
+              })
+            : null,
+          invertedIndices.length > 0
+            ? el('p', {
+                class: 'hint',
+                text:
+                  `For ${invertedIndices.join(' and ')} the sign is flipped before classing, `
+                  + 'because warming is the degradation signal: "loss" there means a warmer '
+                  + 'surface, and it is coloured red.',
+              })
+            : null,
+          el('p', {
+            class: 'hint',
+            text:
+              'The percentages in the change table are shares of each zone’s valid pixels, '
+              + 'not of its full area, so a zone with a coverage gap still sums to 100 %.',
+          }),
+        ].filter((n) => n !== null) as Node[];
+      })()),
+    );
+
+    sections.push(
       section('Boundary sources', [
         definitions([
           ['Study area', LAYER_SOURCES.studyArea],
@@ -225,8 +285,11 @@ export function MethodsDrawer(controller: AppController): HTMLElement[] {
         el('p', {
           class: 'hint',
           text:
-            'The tailings storage facility is drawn for context only: it is never analysed and ' +
-            'never contributes to a statistic.',
+            'The active mine pit and the tailings storage facility are analysed and charted as ' +
+            'contrasts, but they are excluded from every recovery measure: a pit still being ' +
+            'worked has not begun recovering, and a tailings facility is engineered ' +
+            'infrastructure rather than rehabilitated land. Neither is counted into the mined ' +
+            'cohort mean or given a rehabilitation year.',
         }),
       ]),
     );

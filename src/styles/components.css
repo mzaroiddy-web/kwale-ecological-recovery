@@ -1077,3 +1077,75 @@
     display: none !important;
   }
 }
+
+/* ---- change legend ------------------------------------------------------ */
+
+/*
+ * The diverging change ramp, as five labelled rows rather than a gradient bar.
+ * The classes are discrete in the data -- the engine writes a class code per
+ * polygon, not a value -- so a continuous bar would promise a precision the
+ * layer does not have, and there would be nowhere to put "Strong loss".
+ */
+.legend-classes {
+  display: grid;
+  gap: 1px;
+}
+
+.legend-class {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.legend-class-swatch {
+  width: 12px;
+  height: 10px;
+  border: var(--hairline) solid var(--rule);
+  border-radius: 2px;
+}
+
+.legend-class-range {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- map mode and period controls -------------------------------------- */
+
+.rail-field {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-2);
+}
+
+.rail-field select {
+  width: 100%;
+}
+
+/*
+ * Not .segmented--grid: the presets are full-width labels of their own length
+ * ("2013-2026 (thesis period)"), so they stack rather than share a row.
+ */
+.period-presets {
+  display: grid;
+  gap: 4px;
+}
+
+.period-presets button {
+  text-align: left;
+  font-size: var(--text-xs);
+}
+
+.period-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.period-range input[type='number'] {
+  width: 5.5em;
+  font-variant-numeric: tabular-nums;
+}

@@ -38,6 +38,8 @@ export function CompareControl(controller: AppController): HTMLElement {
   };
   syncSeason();
 
+  const modeNote = el('p', { class: 'hint' });
+
   const secondary = el('div', { class: 'rail-block' }, [
     el('div', { class: 'year-row' }, [
       el('label', { for: 'compare-year', class: 'hint', text: 'Second year' }),
@@ -58,8 +60,24 @@ export function CompareControl(controller: AppController): HTMLElement {
     },
   );
 
+  /**
+   * In change mode the map is already showing a comparison, of two epochs, so
+   * comparing two single years at the same time has nothing to show on the
+   * second map. Disabled with the reason stated rather than hidden, so the
+   * control does not vanish from under the reader.
+   */
+  const syncMode = () => {
+    const isChange = controller.state.mapMode === 'change';
+    checkbox.disabled = isChange;
+    modeNote.textContent = isChange
+      ? 'Not available while the map is showing change: a change layer already compares two epochs.'
+      : '';
+  };
+
   controller.store.watch((s) => s.years, fillYears);
   controller.store.watch((s) => s.index, syncSeason);
+  controller.store.watch((s) => s.mapMode, syncMode);
+  syncMode();
 
   controller.store.watch(
     (s) => s.compareYear,
@@ -77,6 +95,7 @@ export function CompareControl(controller: AppController): HTMLElement {
         'Two years side by side',
       ]),
     ]),
+    modeNote,
     secondary,
   ]);
 }

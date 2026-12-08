@@ -11,7 +11,14 @@ import {
 } from 'maplibre-gl';
 import { MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '../config/app';
 import type { GeoBundle } from '../services/geoData';
-import type { BasemapId, SurfaceState, TileState } from '../state/appState';
+import type { IndexName, SurfaceClass } from '../services/IndexService';
+import type {
+  BasemapId,
+  ChangeSurfaceState,
+  MapMode,
+  SurfaceState,
+  TileState,
+} from '../state/appState';
 import type { ZoneView } from '../state/selectors';
 import { BASEMAPS, basemapAttribution } from './basemaps';
 import {
@@ -94,7 +101,9 @@ export class MapView {
 
   private basemapId: BasemapId = 'light';
   private rasterUrl: string | null = null;
+  /** What is painted into src-surface right now; null when nothing is. */
   private surfaceKey: string | null = null;
+  private mapMode: MapMode = 'index';
   private surfaceVisible = true;
   private opacity = 0.85;
   private zoneBounds = new Map<string, LngLatBounds>();
@@ -103,6 +112,7 @@ export class MapView {
 
   private latestGeo: { bundle: GeoBundle; zoneViews: ZoneView[] } | null = null;
   private latestSurface: SurfaceState | null = null;
+  private latestChangeSurface: ChangeSurfaceState | null = null;
   private latestTile: TileState | null = null;
 
   private readonly onZoneClick?: (zoneId: string) => void;
@@ -249,7 +259,7 @@ export class MapView {
       this.applyBasemap();
       if (this.latestGeo) this.applyGeo(this.latestGeo.bundle, this.latestGeo.zoneViews);
       if (this.latestTile) this.applyTile(this.latestTile);
-      if (this.latestSurface) this.applySurface(this.latestSurface);
+      this.paintSurface();
       this.applySurfaceVisibility();
       this.applyOpacity();
       this.applySelectionPaint();
@@ -439,32 +449,80 @@ export class MapView {
     this.applyTile(tileState);
   }
 
-  private applySurface(state: SurfaceState): void {
-    const surface = state.status === 'ready' ? state.surface : null;
-    const key = surface ? `${surface.index}:${surface.year}` : null;
-    if (key === this.surfaceKey) return;
-    this.surfaceKey = key;
+  /**
+   * Paint whichever surface the active mode calls for into the one fill layer.
+   *
+   * The index surface and the change surface are the same kind of thing -- a
+   * classified polygon layer whose features carry a class code -- so they share
+   * a source, a layer, the opacity slider and the visibility switch. Only the
+   * mode decides which one is in it, and the key includes the mode so switching
+   * back and forth always repaints.
+   */
+  private paintSurface(): void {
+    if (!this.styleReady) return;
+
+    const payload = this.activeSurface();
+    if (payload?.key === this.surfaceKey) return;
+    this.surfaceKey = payload?.key ?? null;
 
     const src = this.map.getSource('src-surface') as GeoJSONSource | undefined;
-    if (!surface) {
+    if (!payload) {
       src?.setData(EMPTY_FC);
       return;
     }
-    src?.setData(surface.geojson as GeoData);
+    src?.setData(payload.geojson as GeoData);
     if (this.map.getLayer('index-surface')) {
       this.map.setPaintProperty(
         'index-surface',
         'fill-color',
-        buildSurfaceColorExpression(surface.classes, surface.index),
+        buildSurfaceColorExpression(payload.classes, payload.index),
       );
       this.map.setPaintProperty('index-surface', 'fill-opacity', this.opacity);
     }
   }
 
+  private activeSurface(): {
+    key: string;
+    geojson: unknown;
+    classes: SurfaceClass[];
+    index: IndexName;
+  } | null {
+    if (this.mapMode === 'change') {
+      const state = this.latestChangeSurface;
+      const surface = state?.status === 'ready' ? state.surface : null;
+      if (!surface) return null;
+      return {
+        key: `change:${surface.index}:${surface.from}_${surface.to}`,
+        geojson: surface.geojson,
+        classes: surface.classes,
+        index: surface.index,
+      };
+    }
+    const state = this.latestSurface;
+    const surface = state?.status === 'ready' ? state.surface : null;
+    if (!surface) return null;
+    return {
+      key: `index:${surface.index}:${surface.year}`,
+      geojson: surface.geojson,
+      classes: surface.classes,
+      index: surface.index,
+    };
+  }
+
   setSurface(state: SurfaceState): void {
     this.latestSurface = state;
-    if (!this.styleReady) return;
-    this.applySurface(state);
+    this.paintSurface();
+  }
+
+  setChangeSurface(state: ChangeSurfaceState): void {
+    this.latestChangeSurface = state;
+    this.paintSurface();
+  }
+
+  setMapMode(mode: MapMode): void {
+    if (mode === this.mapMode) return;
+    this.mapMode = mode;
+    this.paintSurface();
   }
 
   private applySurfaceVisibility(): void {

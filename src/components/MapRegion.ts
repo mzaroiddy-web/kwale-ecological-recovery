@@ -59,7 +59,9 @@ export function MapRegion(controller: AppController): HTMLElement {
   primary.setRasterOpacity(controller.state.rasterOpacity);
   primary.setSurfaceVisible(controller.state.surfaceVisible);
   primary.setTile(controller.state.tilePrimary);
+  primary.setMapMode(controller.state.mapMode);
   primary.setSurface(controller.state.surfacePrimary);
+  primary.setChangeSurface(controller.state.changeSurface);
 
   const applyGeo = (view: MapView) => {
     if (geo) view.setGeo(geo, zoneViews(controller.state));
@@ -96,7 +98,11 @@ export function MapRegion(controller: AppController): HTMLElement {
     compareView.setRasterOpacity(controller.state.rasterOpacity);
     compareView.setTile(controller.state.tileCompare);
     compareView.setSurfaceVisible(controller.state.surfaceVisible);
+    compareView.setMapMode(controller.state.mapMode);
     compareView.setSurface(controller.state.surfaceCompare);
+    // Compare mode puts two YEARS side by side, which is a different question
+    // from the change layer's two epochs, so the second map never paints one.
+    compareView.setChangeSurface({ status: 'idle', surface: null, error: null });
 
     sync = syncMaps(primary.map, compareView.map);
     primary.setCornerLabel(seasonLabel(controller.state.year));
@@ -176,6 +182,19 @@ export function MapRegion(controller: AppController): HTMLElement {
   );
 
   controller.store.watch(
+    (s) => s.changeSurface,
+    (surface) => primary.setChangeSurface(surface),
+  );
+
+  controller.store.watch(
+    (s) => s.mapMode,
+    (mode) => {
+      primary.setMapMode(mode);
+      compareView?.setMapMode(mode);
+    },
+  );
+
+  controller.store.watch(
     (s) => s.surfaceVisible,
     (visible) => {
       primary.setSurfaceVisible(visible);
@@ -251,11 +270,14 @@ function statusOverlay(controller: AppController) {
       ? [state.surfacePrimary, state.surfaceCompare]
       : [state.surfacePrimary];
 
+    const isChange = state.mapMode === 'change';
+
     const errorMessage =
       state.geoError ??
       state.metaError ??
       state.statsError ??
       state.seriesError ??
+      (isChange ? state.changeSurface.error : null) ??
       surfaceStates.find((s) => s.status === 'error')?.error ??
       tileStates.find((t) => t.status === 'error')?.error ??
       null;
@@ -265,7 +287,8 @@ function statusOverlay(controller: AppController) {
       state.seriesStatus === 'loading' ||
       state.metaStatus === 'loading' ||
       state.geoStatus === 'loading' ||
-      surfaceStates.some((s) => s.status === 'loading') ||
+      (isChange && state.changeSurface.status === 'loading') ||
+      (!isChange && surfaceStates.some((s) => s.status === 'loading')) ||
       tileStates.some((t) => t.status === 'loading');
 
     const missingYears: number[] = [];
@@ -285,10 +308,18 @@ function statusOverlay(controller: AppController) {
     }
 
     const isChirps = state.index === 'CHIRPS';
-    const unavailable = !isChirps && missingYears.length > 0;
+    const unavailable = !isChirps && !isChange && missingYears.length > 0;
+    // In change mode the map has one layer, not one per year, so "which years
+    // are missing" is the wrong question: either the interval's layer is there
+    // or it is not.
+    const changeUnavailable =
+      isChange && !isChirps && state.changeSurface.status !== 'ready';
 
     element.classList.toggle('is-error', Boolean(errorMessage));
-    element.classList.toggle('is-notice', !errorMessage && !loading && (unavailable || isChirps));
+    element.classList.toggle(
+      'is-notice',
+      !errorMessage && !loading && (unavailable || changeUnavailable || isChirps),
+    );
 
     if (errorMessage) {
       element.hidden = false;
@@ -310,8 +341,20 @@ function statusOverlay(controller: AppController) {
       element.hidden = false;
       spinner.hidden = true;
       retry.hidden = true;
-      text.textContent =
-        'CHIRPS is a study-area annual rainfall series — switch to NDVI, SAVI or LST for a 30 m map layer.';
+      text.textContent = isChange
+        ? 'CHIRPS is one regional rainfall series, so it has no change layer — switch to NDVI, SAVI or LST.'
+        : 'CHIRPS is a study-area annual rainfall series — switch to NDVI, SAVI or LST for a 30 m map layer.';
+      return;
+    }
+
+    if (changeUnavailable) {
+      element.hidden = false;
+      spinner.hidden = true;
+      retry.hidden = true;
+      const interval = state.changeInterval;
+      text.textContent = interval
+        ? `No change layer for ${state.index} ${interval.from}–${interval.to} yet — run the engine in full mode to generate it`
+        : `No change layers for ${state.index} yet — run the engine in full mode to generate them`;
       return;
     }
 

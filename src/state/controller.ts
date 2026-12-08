@@ -597,7 +597,18 @@ export class AppController {
       this.patch({ changeInterval: this.defaultChangeInterval(this.state.index) });
     }
     this.patch({ mapMode });
-    if (mapMode === 'change') void this.loadChangeSurface();
+    if (mapMode === 'change') {
+      // Compare mode is two YEARS side by side; a change layer is already a
+      // comparison, of two epochs. Running both would put one layer next to an
+      // empty map and invite the reader to compare the wrong pair.
+      this.setCompare(false);
+      // The zone change table lives in the Patterns tab, and it is part of
+      // what "show me the change" means. Switching the panel on the way in
+      // puts it in front of the reader; switching back out leaves whatever
+      // tab they then chose alone.
+      this.patch({ tab: 'patterns' });
+      void this.loadChangeSurface();
+    }
   }
 
   setChangeInterval(interval: ChangeInterval | null): void {

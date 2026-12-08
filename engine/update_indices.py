@@ -611,8 +611,14 @@ CHANGE_CLASSES = (
 )
 # Brown-white-green for vegetation; blue-white-red for temperature, with
 # warming red. Both are colour-blind safe diverging ramps.
+#
+# Both arrays are indexed by CLASS CODE, not by the sign of the delta, so entry
+# 0 is always "strong loss" and entry 4 always "strong gain". For LST that
+# means the red end sits at index 0: loss is warming there, because the sign is
+# flipped before classing. Listing the thermal ramp blue-first would paint the
+# hottest ground the coolest colour.
 CHANGE_PALETTE_VEG = ["8C510A", "D8B365", "F5F5F5", "7FBC41", "276419"]
-CHANGE_PALETTE_LST = ["2166AC", "67A9CF", "F5F5F5", "EF8A62", "B2182B"]
+CHANGE_PALETTE_LST = ["B2182B", "EF8A62", "F5F5F5", "67A9CF", "2166AC"]
 
 
 def epoch_window(epoch, years):

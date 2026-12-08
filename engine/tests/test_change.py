@@ -132,3 +132,36 @@ class TestChangeTargets:
         # Nothing on disk, so every interval is a target even though only the
         # newest epochs moved.
         assert len(targets) == len(u.change_intervals(YEARS)) * len(u.INDICES)
+
+
+# ---------------------------------------------------------------------------
+# palette orientation
+
+
+def test_change_palettes_are_indexed_by_class_code():
+    """Entry 0 is strong loss and entry 4 strong gain, for every index."""
+    for index in ("NDVI", "SAVI", "LST"):
+        palette = u.change_palette(index)
+        assert len(palette) == len(u.CHANGE_CLASSES)
+
+
+def test_lst_change_palette_paints_warming_red():
+    """Loss is warming for LST, so the red end must sit at the loss end.
+
+    The palette is indexed by class code, so an honest blue-to-red listing
+    would put blue on class 0 and colour the strongest warming as if it were
+    the strongest cooling.
+    """
+    palette = u.change_palette("LST")
+    strong_loss, _, _ = u.CHANGE_CLASSES[0]
+    strong_gain = u.CHANGE_CLASSES[-1][0]
+    assert palette[strong_loss] == "B2182B"      # red: hottest
+    assert palette[strong_gain] == "2166AC"      # blue: coolest
+    assert palette[2] == "F5F5F5"                # stable stays neutral
+
+
+def test_vegetation_change_palette_paints_loss_brown():
+    palette = u.change_palette("NDVI")
+    assert palette[0] == "8C510A"                # bare ground brown
+    assert palette[4] == "276419"                # dense vegetation green
+    assert u.change_palette("SAVI") == palette

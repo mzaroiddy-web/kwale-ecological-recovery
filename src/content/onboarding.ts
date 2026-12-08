@@ -10,7 +10,7 @@
 import { STUDY } from '../config/app';
 
 /** Part of the localStorage key: kwale.onboarding.v<N>. */
-export const ONBOARDING_VERSION = 2;
+export const ONBOARDING_VERSION = 3;
 
 export const STORAGE_KEY = `kwale.onboarding.v${ONBOARDING_VERSION}`;
 
@@ -47,6 +47,19 @@ export const WELCOME_PAGES: WelcomePage[] = [
         '2 reference forests (Gongoni Forest Reserve and Buda (Mafisini) Forest), and 2 ' +
         'contrasts that are charted but never counted as recovering: the active mine pit and ' +
         'the tailings storage facility.',
+    ],
+  },
+  {
+    title: 'Two ways to look at the map',
+    bullets: [
+      'Index: one year at a time, on the colour ramp in the legend.',
+      'Change: the difference between two multi-year epochs, e.g. 2013 → 2026. '
+        + 'Each end is the median of the three dry seasons centred on that year, so a single '
+        + 'cloudy season cannot move it. Loss is brown, gain is green; for temperature, '
+        + 'warming is the loss and is coloured red.',
+      'The Period filter narrows every chart to a window of years. It opens on the whole '
+        + 'record, with 2013–2026 offered as a preset: that is the window the written '
+        + 'study covers.',
     ],
   },
   {
@@ -113,6 +126,14 @@ export const TOUR_STEPS: TourStep[] = [
     optional: true,
   },
   {
+    id: 'map-mode',
+    anchor: '[data-tour="map-mode"]',
+    title: 'Index or Change',
+    body:
+      'Switch the map between one year’s index values and the change between two epochs. '
+      + 'In Change mode, pick the interval below and read the class legend on the map.',
+  },
+  {
     id: 'compare',
     anchor: '[data-tour="compare"]',
     title: 'Compare',
@@ -139,8 +160,9 @@ export const TOUR_STEPS: TourStep[] = [
     anchor: '[data-tour="tabs"]',
     title: 'Trends, Recovery, Data',
     body:
-      'Trends shows trajectories over time; Recovery shows forest and baseline ratios; Data lets ' +
-      'you download the full table as CSV.',
+      'Trends shows trajectories over time; Patterns compares the dunes with the forests and ' +
+      'the open pit and shows every zone-year as a tile; Recovery shows forest and baseline ' +
+      'ratios; Data lets you download the full table as CSV.',
   },
   {
     id: 'forecast',

@@ -10,11 +10,13 @@ import type { AppController } from '../state/controller';
 import type { TabId } from '../state/appState';
 import { el } from '../ui/dom';
 import { DataTab } from './DataTab';
+import { PatternsTab } from './PatternsTab';
 import { RecoveryTab } from './RecoveryTab';
 import { TrendsTab } from './TrendsTab';
 
 const TABS: Array<{ id: TabId; label: string }> = [
   { id: 'trends', label: 'Trends' },
+  { id: 'patterns', label: 'Patterns' },
   { id: 'recovery', label: 'Recovery' },
   { id: 'data', label: 'Data' },
 ];
@@ -114,6 +116,8 @@ export function AnalysisPanel(controller: AppController): HTMLElement {
   controller.store.watch((s) => s.period, sync);
   controller.store.watch((s) => s.changeRows, sync);
   controller.store.watch((s) => s.changeStatsStatus, sync);
+  controller.store.watch((s) => s.changeInterval, sync);
+  controller.store.watch((s) => s.changeSurface, sync);
 
   // Figures are measured from their container, so re-render on resize.
   let resizeTimer: number | undefined;
@@ -145,6 +149,7 @@ function TrendsRecoveryData(controller: AppController): Record<
 > {
   return {
     trends: TrendsTab(controller),
+    patterns: PatternsTab(controller),
     recovery: RecoveryTab(controller),
     data: DataTab(controller),
   };

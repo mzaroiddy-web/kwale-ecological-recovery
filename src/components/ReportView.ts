@@ -243,23 +243,15 @@ function mapSheet(element: HTMLElement): Page {
   };
 }
 
+/**
+ * The map fills its sheet, so there is no room for an HTML footer beside it and
+ * the page number goes inside the SVG's credit panel. buildMapPage leaves a
+ * placed, empty element there for exactly this; writing the coordinates again
+ * here would duplicate the panel's layout in a second place.
+ */
 function writeMapPageNumber(mapPage: HTMLElement, label: string): void {
-  const svg = mapPage.querySelector('svg');
-  if (!svg) return;
-  const existing = svg.querySelector('[data-page-label]');
-  if (existing) {
-    existing.textContent = label;
-    return;
-  }
-  const node = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  node.setAttribute('data-page-label', '');
-  // Level with the figure number, at the other end of the credit panel.
-  node.setAttribute('x', '8');
-  node.setAttribute('y', '938');
-  node.setAttribute('font-size', '9');
-  node.setAttribute('fill', '#5F5F5A');
-  node.textContent = label;
-  svg.appendChild(node);
+  const slot = mapPage.querySelector('[data-page-label]');
+  if (slot) slot.textContent = label;
 }
 
 // ---------------------------------------------------------------------------

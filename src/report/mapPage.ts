@@ -742,16 +742,21 @@ export function createMapPage(input: MapPageInput): SVGSVGElement {
     }),
   );
 
-  if (input.pageLabel) {
-    svg.appendChild(
-      text(input.pageLabel, {
-        x: 8,
-        y: panelY - 8,
-        'font-size': 9,
-        fill: '#5F5F5A',
-      }),
-    );
-  }
+  /*
+   * Always emitted, empty when unknown. The page number is only settled once
+   * the whole document has been assembled, and leaving a placed, empty element
+   * here means the caller fills in text rather than guessing coordinates that
+   * belong to this layout.
+   */
+  svg.appendChild(
+    text(input.pageLabel ?? '', {
+      x: 8,
+      y: panelY - 8,
+      'font-size': 9,
+      fill: '#5F5F5A',
+      'data-page-label': '',
+    }),
+  );
 
   return svg;
 }

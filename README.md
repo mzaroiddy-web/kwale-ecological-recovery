@@ -1,14 +1,19 @@
 # Kwale Ecological Recovery
 
 Vegetation recovery at the Base Titanium mineral sands mine, Kwale, Kenya: dry-season
-NDVI and SAVI from Landsat, compared between mined/rehabilitated dune blocks and
-natural reference forests, 2000 onwards.
+NDVI, SAVI and land surface temperature from Landsat, compared between
+mined/rehabilitated dune blocks and natural reference forests, with the active mine pit
+and the tailings facility carried as contrasts, 2000 onwards. CHIRPS season rainfall is
+published alongside as regional context.
 
 **Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery/
 
 - Analysis engine: Google Earth Engine, run monthly by GitHub Actions.
 - Front end: Vite + TypeScript + MapLibre GL, no UI framework, deployed to GitHub Pages.
 - No server and no paid cloud services: the engine commits plain JSON, the site reads it.
+  Earth Engine runs under its free research tier, GitHub Actions and Pages under the
+  free tier for a public repository, and there is no Cloud Storage bucket, no database
+  and no API key anywhere in the build. Nothing the project needs is behind billing.
 
 ---
 
@@ -16,12 +21,20 @@ natural reference forests, 2000 onwards.
 
 ```
 engine/update_indices.py          Earth Engine: composites, zonal stats, scene lists,
-   │                              inferred rehab years, classified vector index layers
+   │                              inferred rehab years, classified vector index layers,
+   │                              epoch change detection
+   │  engine/stats_tests.py       Kruskal-Wallis + Dunn, ANOVA + Tukey, correlations
+   │  engine/validation.py        Sentinel-2 cross-check, per-year data quality
    │  reads  public/data/*.geojson        (zones, water, study area)
    │  writes public/data/meta.json
    │         public/data/stats.json
    │         public/data/scenes.json
+   │         public/data/chirps.json
+   │         public/data/change_stats.json
+   │         public/data/tests.json
+   │         public/data/validation.json
    │         public/data/index_vectors/<INDEX>/<year>.geojson
+   │         public/data/change_vectors/<INDEX>/<from>_<to>.geojson
    ▼
 .github/workflows/update-indices.yml      monthly cron + manual dispatch
    │  auth: Workload Identity Federation (no service-account key in the repo)
@@ -33,6 +46,24 @@ engine/update_indices.py          Earth Engine: composites, zonal stats, scene l
    ▼
 src/  StaticIndexService reads those JSON files; one store drives map, figures, tables
 ```
+
+### Data files
+
+| File | What it carries |
+| --- | --- |
+| `meta.json` | the study design, palettes, class breaks, baseline window, inferred rehabilitation years, and `meta.change` — the single authority on change class codes, labels, thresholds, inversion and palettes |
+| `stats.json` | zonal mean, SD and valid-pixel count per zone, year and parameter |
+| `scenes.json` | the Landsat scenes behind each year's composite |
+| `chirps.json` | October–March season rainfall and its anomaly against the 1991–2020 climatology, one regional series |
+| `change_stats.json` | per-zone mean delta and the share of each change class, per interval |
+| `tests.json` | Kruskal–Wallis with Dunn's post-hoc comparisons, one-way ANOVA with Tukey HSD, and the rainfall correlations |
+| `validation.json` | the Landsat-against-Sentinel-2 agreement, scenes and valid-pixel share per year, and the coverage ceiling per zone |
+| `index_vectors/<INDEX>/<year>.geojson` | the classified composite, for display |
+| `change_vectors/<INDEX>/<from>_<to>.geojson` | the classified change surface for one interval |
+
+Nothing restates what `meta.json` publishes. The app reads its class codes, labels and
+palettes from there, so a legend cannot claim a boundary the published layer does not
+use.
 
 The front end never calls Earth Engine. It reads committed files, so the site is
 static, free to host, and still correct if Earth Engine is unreachable.
@@ -58,6 +89,49 @@ scale. Those are display choices only and change no statistic.
 If a bucket becomes available later, the raster path is still in the code
 (`meta.tiles`, `ApiIndexService.getTiles`) and can be re-enabled without touching the
 front end.
+
+---
+
+## What the app shows
+
+**Map.** An `Index | Change` switch. In Index mode the classified composite for one
+year, with a continuous legend. In Change mode a classified change surface for one
+published interval, with five labelled classes on a diverging ramp: brown–white–green
+for NDVI and SAVI, red–white–blue for LST, warming in red. Both modes share one
+MapLibre layer, so the opacity slider and the zone outlines behave identically.
+
+Each end of a change interval is the **median of the three years centred on the epoch**,
+so a single cloudy season cannot move it. Change and Compare are mutually exclusive: a
+change layer already compares two epochs, so the second map would have nothing to show.
+
+**Analysis panel.** Four tabs — Trends, Patterns, Recovery, Data.
+
+- *Patterns* carries the three comparisons the report leads with: a cohort chart of the
+  rehabilitated dunes against the reference forests and the active pit, a zone × year
+  matrix on the map's own colour ramp, and net change per zone.
+- A **period filter** (default the full record, with a `2013–2026 (thesis period)`
+  preset) sets the outer window for every chart. The enlarged chart's brush is a zoom
+  inside it, so *Reset zoom* returns to the period rather than to all years.
+
+**Report builder.** One A4 portrait document, maps included, in eleven numbered
+sections: executive summary, key indicators, trajectories, change detection, zone × year
+matrices, accuracy and data quality, statistical tests, rainfall context, limitations and
+recommendations, outlook (off by default), conclusion — plus a methods appendix.
+
+- The cover's fields (title, prepared by, institution, date, period) and the editable
+  text of sections 9 and 11 are remembered per browser in `localStorage`.
+- Every footer carries a real page number and the data version. Pagination is explicit
+  in the DOM, because no browser engine exposes a page counter to CSS `content` in a way
+  that works everywhere; a map page carries its number inside the SVG credit panel.
+- Section 10 extrapolates each block's fitted trend with 95 % prediction intervals, and
+  says in its first line that it is arithmetic, not a projection of recovery.
+- *Download data (.zip)* exports the CSVs behind the printed tables, including all five
+  change classes.
+
+**Contrast zones.** The active mine pit and the tailings storage facility are measured
+and charted but excluded from every recovery measure: neither is land under
+rehabilitation, and counting either would drag the cohort mean down with ground that was
+never rehabilitated.
 
 ---
 
@@ -121,6 +195,15 @@ npm install
 npm run dev                 # http://localhost:5173, reads public/data/*.json
 npm run build               # type-check + production build
 npm test                    # Vitest suite
+```
+
+The engine has its own suite, which needs no Earth Engine credentials: the change
+classing, epoch windows, statistical tests and the Sentinel-2 cross-check are all pure
+functions over fixtures.
+
+```bash
+python -m pip install pytest scipy
+python -m pytest engine/tests -q
 ```
 
 The engine needs Python 3.11+ and Application Default Credentials with the Earth
@@ -243,10 +326,20 @@ because every figure depends on it.
 | Zone geometry | 30 m inward buffer, to drop mixed edge pixels |
 | Reduction | mean, standard deviation and valid-pixel count at 30 m, EPSG:32637 |
 | Indices | NDVI = (NIR − Red)/(NIR + Red); SAVI = 1.5·(NIR − Red)/(NIR + Red + 0.5) |
+| LST | Collection 2 Level-2 `ST_B*` surface temperature, scaled to °C |
 | Quality flag | a zone-year with < 70 % valid pixels is flagged, shown and never dropped |
 | Forest ratio | zone mean ÷ mean of the reference forests, same year |
 | Baseline ratio | zone mean ÷ that zone's own pre-mining mean (good-quality years 2000–2012, `BASELINE_YEARS`) |
-| Trend | Sen's slope from each zone's rehabilitation year onwards |
+| Trend | Sen's slope from each zone's rehabilitation year onwards, with the Mann-Kendall test; reported only with four or more good-quality years |
+| Withheld means | below 5 % valid pixels the mean is withheld entirely: at that point it describes cloud edges rather than the zone |
+| Change epochs | 2000, 2005, 2010, 2015, 2020, 2025, each the median of the three years centred on it, plus the extra 2013 → 2026 interval |
+| Change classes | five, worst to best, at ±0.05 / ±0.15 for NDVI and SAVI and ±1.0 / ±3.0 °C for LST; a value exactly on a boundary falls into the more severe class |
+| Change inversion | LST only: warming is the degradation signal, so its sign is flipped before classing |
+| Tests | Kruskal–Wallis with ε² and Dunn's test (Holm-adjusted, compact letter display); one-way ANOVA with η² and Tukey HSD reported alongside because the written study uses them |
+| Correlations | Spearman and Pearson on the study-area mean per year against season rainfall |
+| Cross-sensor check | `COPERNICUS/S2_SR_HARMONIZED` from 2018: n, r, RMSE and mean bias (S2 − Landsat) per parameter and zone |
+| Cohort means | unweighted across zones: each block is one rehabilitation outcome and counts once, so South Dune's nine-fold area does not become the figure for four blocks |
+| Rainfall | CHIRPS v3, October (previous year) – March season total and its anomaly against 1991–2020; one regional series, never per zone, because the ~5 km grid is coarser than every zone |
 
 ### Two recovery measures
 
@@ -263,6 +356,10 @@ rehabilitation. The app therefore shows both:
 The pre-mining window is `BASELINE_YEARS` in `engine/update_indices.py`, published as
 `meta.baseline.years` and shown in the Methods drawer. Only good-quality years inside
 it contribute.
+
+For LST neither ratio is meaningful — a quotient of Celsius values depends on the
+scale's arbitrary zero — so the report uses **gap closure** instead: the share of the
+pre-mining-to-forest temperature gap that has been closed.
 
 ### Rehabilitation years
 
@@ -302,3 +399,17 @@ precedence automatically: put them in `rehab_year`.
   (0.11 to 0.55), so SAVI uses only the lower half of the colour ramp.
 - 2000, 2008 and 2012 rest on a single usable scene each.
 - The mining lease area still needs its source confirmed.
+- The statistical tests treat years as replicates. Consecutive years of the same zone
+  are not independent, so the p-values are optimistic. The caveat is printed under every
+  table that reports them, in the app and in the report.
+- Land surface temperature for Central Dune and North Dune is measured over well under
+  half of each zone in every year: the Collection 2 Level-2 thermal band has no data
+  over the rest, before any cloud mask is applied. `validation.json` flags this as a
+  structural gap, and those two thermal series describe part of the zone, not all of it.
+- No thematic classification accuracy assessment. That needs reference points collected
+  independently of the imagery, and none have been supplied; the Sentinel-2 comparison
+  is a cross-sensor agreement check between two continuous measurements, which is a
+  different thing. Deferred to Phase 2.
+- Section 10 of the report extrapolates a straight line. It contains no growth model,
+  no saturation ceiling and no rainfall response, so it will eventually predict values
+  vegetation cannot reach. It is off by default.

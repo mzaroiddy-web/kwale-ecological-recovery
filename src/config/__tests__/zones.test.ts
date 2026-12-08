@@ -108,7 +108,9 @@ describe('zones.geojson', () => {
     }));
 
     const [minX, minY, maxX, maxY] = bbox(zones.flatMap((z) => z.rings));
-    const STEPS = 220; // ~120 m spacing across the study area, finer than a Landsat pixel run
+    // Coarse on purpose: this pass is the broad sweep, and the test below
+    // resamples the only places two zones can actually meet at pixel scale.
+    const STEPS = 220;
     const dx = (maxX - minX) / STEPS;
     const dy = (maxY - minY) / STEPS;
 
@@ -129,6 +131,70 @@ describe('zones.geojson', () => {
     expect(clashes.slice(0, 10)).toEqual([]);
     // Guard against the sampler silently testing nothing at all.
     expect(covered).toBeGreaterThan(500);
+  });
+
+  /**
+   * The broad sweep above steps about 120 m, which is four Landsat pixels. It
+   * would catch a zone drawn over another but could step straight over a
+   * 30 m sliver of double-counted ground along a shared boundary -- which is
+   * exactly where such a sliver would be, since the mine pit was subtracted
+   * from South Dune and the two now share a ring.
+   *
+   * So resample at the pixel scale, but only where it can matter: the
+   * intersection of two zones' bounding boxes. Everywhere else the bounding
+   * boxes are disjoint and no point can be in both.
+   */
+  it('puts no pixel-scale point inside two zones, where two zones can meet', () => {
+    // 30 m in degrees, which is what the engine's zonal reduction works at.
+    // Latitude is about -4.4 here, so a degree of longitude is within half a
+    // percent of a degree of latitude; one step for both is close enough, and
+    // erring small only samples more finely.
+    const STEP = 30 / 111_320;
+
+    const zones = geojson.features.map((f) => {
+      const rings = allRings(f);
+      return { id: f.properties.zone_id, rings, box: bbox(rings) };
+    });
+
+    const clashes: string[] = [];
+    let pairsTested = 0;
+    let probed = 0;
+
+    for (let a = 0; a < zones.length; a++) {
+      for (let b = a + 1; b < zones.length; b++) {
+        const [aMinX, aMinY, aMaxX, aMaxY] = zones[a].box;
+        const [bMinX, bMinY, bMaxX, bMaxY] = zones[b].box;
+        const minX = Math.max(aMinX, bMinX);
+        const minY = Math.max(aMinY, bMinY);
+        const maxX = Math.min(aMaxX, bMaxX);
+        const maxY = Math.min(aMaxY, bMaxY);
+        if (minX > maxX || minY > maxY) continue;
+        pairsTested++;
+
+        // Offset by half a step so the grid cannot land on a shared vertex,
+        // where ray casting is indeterminate.
+        for (let x = minX + STEP / 2; x <= maxX; x += STEP) {
+          for (let y = minY + STEP / 2; y <= maxY; y += STEP) {
+            probed++;
+            if (
+              pointInZone(x, y, zones[a].rings)
+              && pointInZone(x, y, zones[b].rings)
+            ) {
+              clashes.push(
+                `(${x.toFixed(6)}, ${y.toFixed(6)}) is in both `
+                + `${zones[a].id} and ${zones[b].id}`,
+              );
+            }
+          }
+        }
+      }
+    }
+
+    expect(clashes.slice(0, 10)).toEqual([]);
+    // Guard against the sampler testing nothing: the pit sits inside South
+    // Dune, so at least one pair must have overlapping bounding boxes.
+    expect(pairsTested).toBeGreaterThan(0);
+    expect(probed).toBeGreaterThan(1000);
   });
 
   it('places the zone centroids in distinct zones', () => {

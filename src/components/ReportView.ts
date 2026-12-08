@@ -1286,7 +1286,7 @@ function correlationTable(rows: CorrelationRow[]): HTMLElement {
         td(`${row.x} × ${row.y}`),
         td(row.years.length === 2 ? `${row.years[0]}–${row.years[1]}` : MISSING, 'mono'),
         td(String(row.spearman?.n ?? row.pearson?.n ?? MISSING), 'numeric'),
-        td(fixed(row.spearman?.rho), 'numeric'),
+        td(fixed(row.spearman?.r), 'numeric'),
         td(p(row.spearman?.p), 'numeric'),
         td(fixed(row.pearson?.r), 'numeric'),
         td(p(row.pearson?.p), 'numeric'),

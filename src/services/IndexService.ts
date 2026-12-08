@@ -70,12 +70,20 @@ export interface IndexTests {
   tukeyHsd: PostHoc;
 }
 
+/**
+ * The engine publishes the coefficient as `r` for Spearman as well as Pearson.
+ * There is deliberately no `rho` here: an optional second name for the same
+ * number is an invitation to read the one the file does not carry, which is
+ * exactly what the report did -- it asked for `rho` and printed an em dash for
+ * every Spearman coefficient.
+ */
 export interface CorrelationResult {
   method?: string;
   n?: number;
-  rho?: number | null;
   r?: number | null;
   p?: number | null;
+  rSquared?: number | null;
+  significant?: boolean;
   note?: string;
 }
 

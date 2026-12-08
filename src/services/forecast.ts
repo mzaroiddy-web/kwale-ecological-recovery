@@ -1,224 +1,289 @@
+/**
+ * Trend extrapolation for mined zones and the mined cohort.
+ *
+ * NOT a process model. It fits one straight line by ordinary least squares to a
+ * zone's good-quality years since its rehabilitation began, and extends that
+ * line. It contains no vegetation growth model, no soil or seed-bank state, no
+ * saturation ceiling and no rainfall response. A straight line will eventually
+ * predict an NDVI above anything vegetation can reach, and nothing here stops
+ * it: clamping the output would hide the extrapolation's failure rather than
+ * fix it, and a reader who sees the line leave the plausible range learns
+ * something true about how far it can be trusted.
+ *
+ * The previous implementation blended two slopes at fixed weights, clamped
+ * values and slopes to hand-chosen bounds, damped the step towards an invented
+ * ceiling, applied a rainfall multiplier, and built its interval from
+ * `1.96 * sigma * sqrt(step * 0.45)`. None of those had a stated basis, and the
+ * last is not a prediction interval at all. All of it is gone.
+ *
+ * Intervals here are 95% prediction intervals from the regression itself, using
+ * the t distribution at the fit's own degrees of freedom.
+ */
+import { fitOls, predictionInterval, slopePValue, slopeStandardError, type OlsFit } from '../utils/ols';
 import type { IndexName } from './IndexService';
+
+/** Printed wherever a projection appears. Not optional. */
+export const FORECAST_DISCLAIMER = 'Trend extrapolation, not a process model';
+
+/**
+ * Minimum good-quality years since rehabilitation before a projection is shown.
+ *
+ * Below this the line is fitted to so little that its slope is dominated by
+ * which seasons happened to be cloud-free. Three points are enough to compute a
+ * slope and an interval; they are not enough to publish one.
+ */
+export const MIN_YEARS_FOR_FORECAST = 5;
+
+/** Parity targets, as a fraction of the reference. */
+export const PARITY_TARGETS = [0.9, 1.0] as const;
+
+export type ForecastStatus = 'ok' | 'insufficient-data' | 'no-rehab-year' | 'not-applicable';
 
 export interface ForecastPoint {
   year: number;
   value: number;
-  lowerCI: number;
-  upperCI: number;
+  /** 95% prediction interval, from the regression. */
+  lower: number;
+  upper: number;
+  /** False for the fitted years, true beyond the last observation. */
+  extrapolated: boolean;
+}
+
+export type ParityBasis = 'ratio' | 'gap-closure';
+
+export interface ParityResult {
+  /** 0.9 or 1.0. */
+  target: number;
+  /** The value being aimed at, in index units. */
+  targetValue: number;
+  /** The year the fitted line reaches it, or null if it does not by the horizon. */
+  year: number | null;
+  /** True when the zone had already reached it by the last observed year. */
+  alreadyReached: boolean;
+  label: string;
+  basis: ParityBasis;
+}
+
+export interface ForecastReference {
+  /** The zone's own pre-mining mean. */
+  baseline: ParityResult[] | null;
+  /** The mean of the reference forests. */
+  forest: ParityResult[] | null;
 }
 
 export interface ForecastResult {
+  status: ForecastStatus;
+  index: IndexName;
+  zoneId: string;
+  /** Good-quality years used, after the rehabilitation-year cut. */
+  yearsUsed: number[];
+  n: number;
+  /** Index units per year. Positive means rising, whatever that means for the index. */
+  slope: number;
+  slopeStandardError: number;
+  /** Two-sided p for the slope being zero. */
+  slopeP: number;
+  rSquared: number;
+  /** Residual standard error of the fit. */
+  sigma: number;
   points: ForecastPoint[];
-  annualRate: number;
-  parity90: string;
-  parity100: string;
+  parity: ForecastReference;
+  disclaimer: string;
+  note: string;
 }
 
-export interface ForecastParamConfig {
-  unit: string;
-  decimals: number;
-  lowerIsBetter: boolean;
-  minVal: number;
-  maxVal: number;
-  minSlope: number;
-  maxSlope: number;
-  minSigma: number;
-  maxSigma: number;
-  defaultSigma: number;
-  dampingScale: number;
-  defaultBenchmark: number;
+export interface ForecastInput {
+  zoneId: string;
+  index: IndexName;
+  /** Good-quality observations only: [year, value]. */
+  observations: Array<[number, number]>;
+  /** Recorded or inferred. Null means no projection is made. */
+  rehabYear: number | null;
+  /** Last year to project to. */
+  horizonYear: number;
+  /** The zone's own pre-mining mean, if known. */
+  baseline?: number | null;
+  /** Mean of the reference forests for this index, if known. */
+  forestBenchmark?: number | null;
 }
 
-export const FORECAST_PARAM_CONFIG: Record<IndexName, ForecastParamConfig> = {
-  NDVI: {
-    unit: '',
-    decimals: 3,
-    lowerIsBetter: false,
-    minVal: 0.05,
-    maxVal: 0.95,
-    minSlope: -0.025,
-    maxSlope: 0.055,
-    minSigma: 0.028,
-    maxSigma: 0.09,
-    defaultSigma: 0.04,
-    dampingScale: 0.35,
-    defaultBenchmark: 0.833,
-  },
-  SAVI: {
-    unit: '',
-    decimals: 3,
-    lowerIsBetter: false,
-    minVal: 0.05,
-    maxVal: 0.9,
-    minSlope: -0.025,
-    maxSlope: 0.055,
-    minSigma: 0.028,
-    maxSigma: 0.09,
-    defaultSigma: 0.04,
-    dampingScale: 0.35,
-    defaultBenchmark: 0.539,
-  },
-  LST: {
-    unit: ' °C',
-    decimals: 2,
-    lowerIsBetter: true,
-    minVal: 20.0,
-    maxVal: 50.0,
-    minSlope: -0.75,
-    maxSlope: 0.35,
-    minSigma: 0.85,
-    maxSigma: 2.4,
-    defaultSigma: 1.2,
-    dampingScale: 6.0,
-    defaultBenchmark: 31.49,
-  },
-  CHIRPS: {
-    unit: '%',
-    decimals: 1,
-    lowerIsBetter: false,
-    minVal: -40,
-    maxVal: 45,
-    minSlope: -2.5,
-    maxSlope: 2.5,
-    minSigma: 4.0,
-    maxSigma: 14.0,
-    defaultSigma: 7.5,
-    dampingScale: 20.0,
-    defaultBenchmark: 0.0,
-  },
-};
-
-export function getParamConfig(index: IndexName): ForecastParamConfig {
-  return FORECAST_PARAM_CONFIG[index] ?? FORECAST_PARAM_CONFIG.NDVI;
+/** LST recovery means getting cooler, so a falling line is improvement. */
+export function lowerIsBetter(index: IndexName): boolean {
+  return index === 'LST';
 }
 
-export function describeChirpsScenario(pct: number): string {
-  if (pct <= -20) return `${pct}% (Severe Drought)`;
-  if (pct <= -10) return `${pct}% (Dry / Below Normal)`;
-  if (pct >= 20) return `+${pct}% (El Niño / Wet)`;
-  if (pct >= 10) return `+${pct}% (Moderately Wet)`;
-  return `${pct > 0 ? '+' : ''}${pct}% (Near Normal)`;
-}
-
-export function fitLinearSlope(points: [number, number][]): { slope: number; rmse: number } {
-  if (points.length < 2) return { slope: 0, rmse: 0.03 };
-  const n = points.length;
-  const mx = points.reduce((s, p) => s + p[0], 0) / n;
-  const my = points.reduce((s, p) => s + p[1], 0) / n;
-
-  let sxx = 0;
-  let sxy = 0;
-  for (const [x, y] of points) {
-    sxx += (x - mx) ** 2;
-    sxy += (x - mx) * (y - my);
-  }
-
-  const slope = sxx > 0 ? sxy / sxx : 0;
-  const intercept = my - slope * mx;
-  const sse = points.reduce((s, [x, y]) => s + (y - (intercept + slope * x)) ** 2, 0);
-  const rmse = Math.sqrt(sse / Math.max(1, n - 2));
-  return { slope, rmse };
-}
-
-export function projectZoneSeries(
-  histYears: number[],
-  histVals: (number | null)[],
-  benchmark: number,
-  index: IndexName,
-  horizonYear: number,
-  chirpsDeltaPct: number,
-  chirpsBeta: number,
+function emptyResult(
+  input: ForecastInput, status: ForecastStatus, note: string, yearsUsed: number[] = [],
 ): ForecastResult {
-  const cfg = getParamConfig(index);
-  const isChirps = index === 'CHIRPS';
+  return {
+    status, index: input.index, zoneId: input.zoneId,
+    yearsUsed, n: yearsUsed.length,
+    slope: 0, slopeStandardError: 0, slopeP: 1, rSquared: 0, sigma: 0,
+    points: [], parity: { baseline: null, forest: null },
+    disclaimer: FORECAST_DISCLAIMER, note,
+  };
+}
 
-  const validPts: [number, number][] = [];
-  histYears.forEach((yr, i) => {
-    const v = histVals[i];
-    if (v !== null && Number.isFinite(v)) validPts.push([yr, v]);
+/**
+ * The year the fitted line first reaches `targetValue`, solved from the line
+ * rather than simulated. Returns null when the slope runs the wrong way or the
+ * crossing falls beyond the horizon.
+ */
+function crossingYear(fit: OlsFit, targetValue: number, from: number, horizon: number,
+                      wantBelow: boolean): number | null {
+  if (fit.slope === 0) return null;
+  const exact = (targetValue - fit.intercept) / fit.slope;
+  // Moving away from the target: no crossing exists in the future.
+  if (wantBelow ? fit.slope >= 0 : fit.slope <= 0) return null;
+  const year = Math.ceil(exact);
+  if (year < from) return null;
+  return year <= horizon ? year : null;
+}
+
+function parityFor(
+  fit: OlsFit, index: IndexName, reference: number, startValue: number,
+  lastObservedYear: number, lastObservedValue: number, horizonYear: number,
+): ParityResult[] {
+  const below = lowerIsBetter(index);
+
+  return PARITY_TARGETS.map((target) => {
+    // For vegetation, "90% of the reference" is the conventional reading and the
+    // one the thesis uses. A temperature ratio is meaningless -- 90% of 30 degC
+    // is not 90% recovered -- so for LST the target is 90% of the way from where
+    // the zone started to the reference, which is a statement about progress and
+    // not about the Celsius scale.
+    const basis: ParityBasis = below ? 'gap-closure' : 'ratio';
+    const targetValue = below
+      ? startValue + target * (reference - startValue)
+      : target * reference;
+
+    const alreadyReached = below ? lastObservedValue <= targetValue : lastObservedValue >= targetValue;
+    const year = alreadyReached
+      ? lastObservedYear
+      : crossingYear(fit, targetValue, lastObservedYear + 1, horizonYear, below);
+
+    const pct = Math.round(target * 100);
+    const label = alreadyReached
+      ? `Reached ${lastObservedYear}`
+      : year !== null
+        ? String(year)
+        : `Not reached by ${horizonYear}`;
+
+    return { target, targetValue, year, alreadyReached, label: `${pct}%: ${label}`, basis };
   });
+}
 
-  if (validPts.length === 0) {
-    return { points: [], annualRate: 0, parity90: '—', parity100: '—' };
+/**
+ * Fit and project one zone-index series.
+ *
+ * The fit uses only good-quality years from the rehabilitation year onwards.
+ * Earlier years describe a zone being stripped, and including them would fit a
+ * line through the mining itself and call the result a recovery rate.
+ */
+export function forecastZone(input: ForecastInput): ForecastResult {
+  const { rehabYear, horizonYear, index } = input;
+
+  if (rehabYear === null) {
+    return emptyResult(input, 'no-rehab-year',
+      'No rehabilitation year is recorded or inferred for this zone, so there is no '
+      + 'point from which a recovery trend could be measured.');
   }
 
-  const [lastYr, lastVal] = validPts[validPts.length - 1];
-  const recentFit = fitLinearSlope(validPts.slice(-5));
-  const fullFit = fitLinearSlope(validPts);
+  const used = input.observations
+    .filter(([year, value]) => year >= rehabYear && Number.isFinite(value))
+    .sort((a, b) => a[0] - b[0]);
+  const yearsUsed = used.map(([y]) => y);
 
-  let baseSlope = 0.65 * recentFit.slope + 0.35 * fullFit.slope;
-  baseSlope = Math.max(cfg.minSlope, Math.min(cfg.maxSlope, baseSlope));
+  if (used.length < MIN_YEARS_FOR_FORECAST) {
+    return emptyResult(input, 'insufficient-data',
+      `Insufficient data: ${used.length} good-quality year`
+      + `${used.length === 1 ? '' : 's'} since rehabilitation began in ${rehabYear}, and at `
+      + `least ${MIN_YEARS_FOR_FORECAST} are needed before a trend is worth extrapolating.`,
+      yearsUsed);
+  }
 
-  const climateShift = isChirps ? chirpsDeltaPct * 0.25 : chirpsDeltaPct * chirpsBeta;
-  const sigma = Math.max(
-    cfg.minSigma,
-    Math.min(cfg.maxSigma, recentFit.rmse || cfg.defaultSigma),
-  );
+  const fit = fitOls(used);
+  if (!fit) {
+    return emptyResult(input, 'insufficient-data',
+      'The observations do not determine a trend line.', yearsUsed);
+  }
 
-  const ceiling = cfg.lowerIsBetter
-    ? Math.max(cfg.minVal, benchmark - 0.5)
-    : isChirps
-      ? Math.max(cfg.minVal, Math.min(cfg.maxVal, chirpsDeltaPct))
-      : Math.min(cfg.maxVal, benchmark * 1.03);
+  const [lastObservedYear, lastObservedValue] = used[used.length - 1];
+  const startValue = used[0][1];
 
   const points: ForecastPoint[] = [];
-  let curr = lastVal;
-
-  for (let yr = lastYr + 1; yr <= horizonYear; yr++) {
-    const step = yr - lastYr;
-    const gap = cfg.lowerIsBetter ? curr - ceiling : ceiling - curr;
-    const damping = gap > 0 ? Math.min(1, gap / cfg.dampingScale) : 0.15;
-
-    const stepDelta = isChirps
-      ? (ceiling - curr) * 0.35
-      : baseSlope * (0.45 + 0.55 * damping) +
-        (step === 1 ? climateShift * 0.6 : climateShift * 0.08);
-
-    curr = Math.max(cfg.minVal, Math.min(cfg.maxVal, curr + stepDelta));
-
-    const ciHalf = 1.96 * sigma * Math.sqrt(step * 0.45);
+  for (let year = yearsUsed[0]; year <= horizonYear; year++) {
+    const pi = predictionInterval(fit, year);
     points.push({
-      year: yr,
-      value: Number(curr.toFixed(cfg.decimals)),
-      lowerCI: Number(Math.max(cfg.minVal - 2, curr - ciHalf).toFixed(cfg.decimals)),
-      upperCI: Number(Math.min(cfg.maxVal + 2, curr + ciHalf).toFixed(cfg.decimals)),
+      year,
+      value: pi.value,
+      lower: pi.lower,
+      upper: pi.upper,
+      extrapolated: year > lastObservedYear,
     });
   }
 
-  if (isChirps) {
-    return {
-      points,
-      annualRate: baseSlope,
-      parity90: 'N/A (Climate)',
-      parity100: 'N/A (Climate)',
-    };
-  }
-
-  const target90 = cfg.lowerIsBetter ? benchmark + 1.5 : benchmark * 0.9;
-  const target100 = cfg.lowerIsBetter ? benchmark + 0.3 : benchmark * 0.98;
-
-  const checkParity = (target: number): string => {
-    if (cfg.lowerIsBetter ? lastVal <= target : lastVal >= target) {
-      return `Achieved (${lastYr})`;
-    }
-    let simVal = lastVal;
-    for (let yr = lastYr + 1; yr <= 2050; yr++) {
-      const step = yr - lastYr;
-      const gap = cfg.lowerIsBetter ? simVal - ceiling : ceiling - simVal;
-      const damping = gap > 0 ? Math.min(1, gap / cfg.dampingScale) : 0.15;
-      const stepDelta =
-        baseSlope * (0.45 + 0.55 * damping) +
-        (step === 1 ? climateShift * 0.6 : climateShift * 0.08);
-      simVal += stepDelta;
-      if (cfg.lowerIsBetter ? simVal <= target : simVal >= target) return String(yr);
-    }
-    return '> 2050';
+  const parity: ForecastReference = {
+    baseline: Number.isFinite(input.baseline ?? NaN)
+      ? parityFor(fit, index, input.baseline as number, startValue,
+                  lastObservedYear, lastObservedValue, horizonYear)
+      : null,
+    forest: Number.isFinite(input.forestBenchmark ?? NaN)
+      ? parityFor(fit, index, input.forestBenchmark as number, startValue,
+                  lastObservedYear, lastObservedValue, horizonYear)
+      : null,
   };
 
   return {
-    points,
-    annualRate: baseSlope,
-    parity90: checkParity(target90),
-    parity100: checkParity(target100),
+    status: 'ok', index, zoneId: input.zoneId,
+    yearsUsed, n: used.length,
+    slope: fit.slope,
+    slopeStandardError: slopeStandardError(fit),
+    slopeP: slopePValue(fit),
+    rSquared: fit.rSquared,
+    sigma: fit.sigma,
+    points, parity,
+    disclaimer: FORECAST_DISCLAIMER,
+    note: `Ordinary least squares on ${used.length} good-quality years `
+      + `(${yearsUsed[0]}-${lastObservedYear}) since rehabilitation began in ${rehabYear}. `
+      + 'Bands are 95% prediction intervals from the regression. '
+      + `${FORECAST_DISCLAIMER}.`,
   };
+}
+
+/**
+ * The mined cohort: the mean across mined zones per year, then one fit.
+ *
+ * Averaged before fitting rather than after, so the cohort line is the trend of
+ * the cohort's mean and not the mean of lines fitted to different year spans.
+ * The cohort's rehabilitation year is the earliest of its members', since that
+ * is when the cohort as a group began recovering.
+ */
+export function forecastCohort(
+  members: Array<{ zoneId: string; observations: Array<[number, number]>; rehabYear: number | null }>,
+  index: IndexName,
+  horizonYear: number,
+  baseline?: number | null,
+  forestBenchmark?: number | null,
+): ForecastResult {
+  const rehabYears = members.map((m) => m.rehabYear).filter((y): y is number => y !== null);
+  const rehabYear = rehabYears.length ? Math.min(...rehabYears) : null;
+
+  const byYear = new Map<number, number[]>();
+  for (const m of members) {
+    for (const [year, value] of m.observations) {
+      if (!Number.isFinite(value)) continue;
+      const slot = byYear.get(year) ?? [];
+      slot.push(value);
+      byYear.set(year, slot);
+    }
+  }
+  const observations: Array<[number, number]> = [...byYear.entries()]
+    .map(([year, values]) => [year, values.reduce((s, v) => s + v, 0) / values.length] as [number, number])
+    .sort((a, b) => a[0] - b[0]);
+
+  return forecastZone({
+    zoneId: 'mined_cohort', index, observations, rehabYear, horizonYear,
+    baseline: baseline ?? null, forestBenchmark: forestBenchmark ?? null,
+  });
 }

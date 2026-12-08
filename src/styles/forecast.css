@@ -39,9 +39,6 @@
   font-weight: 500;
 }
 
-.fc-control--wide {
-  grid-column: span 2;
-}
 
 .fc-control select {
   padding: 7px 10px;
@@ -51,27 +48,8 @@
   font: inherit;
 }
 
-.fc-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-}
 
-.fc-presets button {
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: #f8faf9;
-  cursor: pointer;
-}
 
-.fc-presets button.active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
 
 .fc-kpis {
   display: grid;
@@ -179,7 +157,39 @@
 }
 
 @media (max-width: 720px) {
-  .fc-control--wide {
-    grid-column: span 1;
-  }
+}
+
+/* Trend-extrapolation panel ------------------------------------------------ */
+
+.forecast-disclaimer {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-warn, #B45309);
+  background: var(--color-surface-sunken, #F5F5F0);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text-muted, #44443F);
+}
+
+.forecast-disclaimer strong {
+  color: var(--color-text, #1A1A1A);
+}
+
+/* One line per parity target, so 90% and 100% stay legible in a cell. */
+.parity-line {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.parity-line + .parity-line {
+  margin-top: 2px;
+}
+
+.parity-na {
+  color: var(--color-text-muted, #6E6E6E);
+}
+
+.parity-badge.ok {
+  background: #E6F4EA;
+  color: #14532D;
 }

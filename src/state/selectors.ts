@@ -3,9 +3,11 @@
  * every panel reads the same numbers.
  */
 import {
-  fitLinearSlope,
-  getParamConfig,
-  projectZoneSeries,
+  FORECAST_DISCLAIMER,
+  MIN_YEARS_FOR_FORECAST,
+  forecastCohort,
+  forecastZone,
+  lowerIsBetter,
   type ForecastResult,
 } from '../services/forecast';
 import { LOW_QUALITY_THRESHOLD, MINING_START_YEAR } from '../config/app';
@@ -420,22 +422,13 @@ export function firstError(state: AppState): string | null {
 }
 
 // ---------------------------------------------------------------------------
-// Forecast tab (2027–2035)
+// Forecast: trend extrapolation for mined zones and the mined cohort
 // ---------------------------------------------------------------------------
-
-/** Fallback Kwale CHIRPS v2.0 rainfall anomalies (%) used if chirps.json is unavailable. */
-const FALLBACK_CHIRPS_ANOMALY_PCT: Record<number, number> = {
-  2013: -1.84, 2014: 5.99, 2015: 18.89, 2016: -19.82, 2017: -12.90,
-  2018: 34.56, 2019: 29.95, 2020: 14.29, 2021: -23.50, 2022: -29.49,
-  2023: 25.81, 2024: 12.90, 2025: -9.22, 2026: 2.30,
-};
 
 export interface ForecastOptions {
   horizonYear: number;
   /** '__REHAB_MEAN__' for the mined-zones cohort, or a specific ZoneView.id */
   focusZoneId: string;
-  /** CHIRPS rainfall anomaly scenario in % (-30 to +35) */
-  chirpsScenario: number;
 }
 
 export interface ForecastParityRow {
@@ -445,20 +438,22 @@ export interface ForecastParityRow {
   isCohort: boolean;
   lastObserved: number | null;
   projectedHorizon: number | null;
+  /** Index units per year, from the fit. */
   annualRate: number;
-  parity90: string;
-  parity100: string;
-  status: 'on-track' | 'moderate' | 'needs-action';
-  statusLabel: string;
+  /** Good-quality years the fit used. */
+  n: number;
+  status: ForecastResult['status'];
+  /** Parity against the zone's own pre-mining baseline, and against the forests. */
+  forecast: ForecastResult;
 }
 
 export interface ForecastViewModel {
   index: AppState['index'];
   isLst: boolean;
   horizonYear: number;
-  chirpsScenario: number;
   lastHistYear: number;
-  benchmark: number;
+  /** Mean of the reference forests for this index. */
+  forestBenchmark: number | null;
   focusZoneId: string;
   focusZoneName: string;
   observed: { year: number; value: number | null }[];
@@ -467,6 +462,8 @@ export interface ForecastViewModel {
   projectedHorizon: number | null;
   availableZones: { id: string; name: string }[];
   parityRows: ForecastParityRow[];
+  disclaimer: string;
+  minYears: number;
 }
 
 function lastNonNull(values: Array<number | null>): number | null {
@@ -477,204 +474,146 @@ function lastNonNull(values: Array<number | null>): number | null {
   return null;
 }
 
-function classifyParityStatus(
-  p90: string,
-): Pick<ForecastParityRow, 'status' | 'statusLabel'> {
-  if (p90.startsWith('N/A')) {
-    return { status: 'moderate', statusLabel: 'Climate Driver' };
+/**
+ * Good-quality observations for one zone and the active index.
+ *
+ * Quality matters more here than anywhere else in the app: a cloud-degraded
+ * year pulls the fitted slope, and the slope is the entire projection.
+ */
+function goodObservations(rows: StatRow[], zoneId: string): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  for (const row of rows) {
+    if (row.zoneId !== zoneId || row.mean === null || !Number.isFinite(row.mean)) continue;
+    if (isLowQuality(row)) continue;
+    out.push([row.year, row.mean]);
   }
-  if (p90.startsWith('Achieved') || (Number(p90) && Number(p90) <= 2030)) {
-    return { status: 'on-track', statusLabel: 'On Track' };
-  }
-  if (p90 === '> 2050' || (Number(p90) && Number(p90) > 2038)) {
-    return { status: 'needs-action', statusLabel: 'Infill / Intervention Needed' };
-  }
-  return { status: 'moderate', statusLabel: 'Monitoring' };
+  return out.sort((a, b) => a[0] - b[0]);
 }
 
-function chirpsAnomalyLookup(state: AppState): Map<number, number> {
-  const map = new Map<number, number>();
-  if (state.chirpsRows.length > 0) {
-    for (const row of state.chirpsRows) {
-      if (Number.isFinite(row.anomalyPct)) map.set(row.year, row.anomalyPct);
-    }
-    return map;
-  }
-  for (const [yr, pct] of Object.entries(FALLBACK_CHIRPS_ANOMALY_PCT)) {
-    map.set(Number(yr), pct);
-  }
-  return map;
-}
-
+/**
+ * Projections for the mined zones and the mined cohort.
+ *
+ * Rainfall is deliberately absent. The previous model multiplied the projection
+ * by a rainfall scenario calibrated from a regression of index on anomaly; that
+ * treated a correlation across years as a causal lever the user could pull, and
+ * it let the chart respond to a slider rather than to the data. Rainfall is
+ * shown as its own regional series instead.
+ *
+ * CHIRPS is likewise not projected. It is a context measurement for the study
+ * area, not a zone recovery trajectory, and extrapolating a rainfall anomaly
+ * would be a weather forecast this project has no business making.
+ */
 export function forecastViewModel(
   state: AppState,
   opts: ForecastOptions,
 ): ForecastViewModel | null {
+  const index = state.index;
+  // Only the zone indices have recovery trajectories.
+  if (index === 'CHIRPS') return null;
+
   const rows = chartableRows(state);
   const mined = minedZones(state);
   const histYears = [...state.years].sort((a, b) => a - b);
-  if (histYears.length === 0) return null;
-
-  const index = state.index;
-  const isLst = index === 'LST';
-  const isChirps = index === 'CHIRPS';
-  const cfg = getParamConfig(index);
-  const chirpsLookup = chirpsAnomalyLookup(state);
-
-  if (isChirps) {
-    const chirpsYears =
-      state.chirpsRows.length > 0
-        ? [...state.chirpsRows].map((r) => r.year).sort((a, b) => a - b)
-        : histYears;
-    const chirpsVals = chirpsYears.map((yr) => chirpsLookup.get(yr) ?? null);
-    const forecast = projectZoneSeries(
-      chirpsYears,
-      chirpsVals,
-      cfg.defaultBenchmark,
-      'CHIRPS',
-      opts.horizonYear,
-      opts.chirpsScenario,
-      0.25,
-    );
-    const lastObserved = lastNonNull(chirpsVals);
-    const projectedHorizon = forecast.points[forecast.points.length - 1]?.value ?? null;
-    const lastHistYear = chirpsYears[chirpsYears.length - 1];
-
-    return {
-      index,
-      isLst: false,
-      horizonYear: opts.horizonYear,
-      chirpsScenario: opts.chirpsScenario,
-      lastHistYear,
-      benchmark: cfg.defaultBenchmark,
-      focusZoneId: '__REHAB_MEAN__',
-      focusZoneName: 'Kwale Study Area Rainfall Anomaly',
-      observed: chirpsYears.map((year, i) => ({ year, value: chirpsVals[i] })),
-      forecast,
-      lastObserved,
-      projectedHorizon,
-      availableZones: [],
-      parityRows: [
-        {
-          zoneId: '__REHAB_MEAN__',
-          zoneName: 'Kwale Study Area (CHIRPS v2.0)',
-          color: '#01665E',
-          isCohort: true,
-          lastObserved,
-          projectedHorizon,
-          annualRate: forecast.annualRate,
-          parity90: forecast.parity90,
-          parity100: forecast.parity100,
-          ...classifyParityStatus(forecast.parity90),
-        },
-      ],
-    };
-  }
-
-  if (mined.length === 0) return null;
+  if (histYears.length === 0 || mined.length === 0) return null;
 
   const lastHistYear = histYears[histYears.length - 1];
+  const isLst = lowerIsBetter(index);
 
-  // 1. Reference forest benchmark across all available epochs
+  // Reference forest benchmark: the mean across the reference forests and years.
   const refBand = referenceBand(state);
-  const benchmark =
+  const forestBenchmark =
     refBand.length > 0
       ? refBand.reduce((sum, p) => sum + p.mean, 0) / refBand.length
-      : cfg.defaultBenchmark;
+      : null;
 
-  // 2. Calibrate CHIRPS rainfall sensitivity (beta) against current index series
-  const chirpsPts: [number, number][] = [];
-  for (const row of rows) {
-    const anom = chirpsLookup.get(row.year);
-    if (anom !== undefined && row.mean !== null) {
-      chirpsPts.push([anom, row.mean]);
-    }
-  }
-  const rawBeta = fitLinearSlope(chirpsPts).slope;
-  const chirpsBeta = isLst
-    ? Math.max(-0.04, Math.min(-0.005, rawBeta || -0.02))
-    : Math.max(0.0005, Math.min(0.003, rawBeta || 0.0015));
+  const baselineMeans = state.meta?.baseline?.means ?? {};
+  const baselineFor = (zoneId: string): number | null => {
+    const v = baselineMeans[zoneId]?.[index];
+    return Number.isFinite(v) ? (v as number) : null;
+  };
 
-  // 3. Mined-zones cohort mean per year
-  const minedIds = new Set(mined.map((z) => z.id));
-  const cohortHistVals = histYears.map((yr) => {
-    const vals = rows
-      .filter((r) => r.year === yr && minedIds.has(r.zoneId) && r.mean !== null)
-      .map((r) => r.mean as number);
-    return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
-  });
+  const members = mined.map((zone) => ({
+    zone,
+    observations: goodObservations(rows, zone.id),
+    rehabYear: zone.rehabYearUsed,
+  }));
 
-  const cohortForecast = projectZoneSeries(
-    histYears,
-    cohortHistVals,
-    benchmark,
-    index,
-    opts.horizonYear,
-    opts.chirpsScenario,
-    chirpsBeta,
+  // The cohort baseline is the mean of its members' baselines, so the cohort is
+  // measured against the same pre-mining reference its members are.
+  const memberBaselines = mined
+    .map((z) => baselineFor(z.id))
+    .filter((v): v is number => v !== null);
+  const cohortBaseline = memberBaselines.length
+    ? memberBaselines.reduce((s, v) => s + v, 0) / memberBaselines.length
+    : null;
+
+  const cohortForecast = forecastCohort(
+    members.map((m) => ({ zoneId: m.zone.id, observations: m.observations, rehabYear: m.rehabYear })),
+    index, opts.horizonYear, cohortBaseline, forestBenchmark,
   );
 
-  // 4. Individual mined-zone projections
-  const zoneProjections = mined.map((zone) => {
-    const histVals = histYears.map(
-      (yr) => rows.find((r) => r.zoneId === zone.id && r.year === yr)?.mean ?? null,
-    );
-    const proj = projectZoneSeries(
-      histYears,
-      histVals,
-      benchmark,
-      index,
-      opts.horizonYear,
-      opts.chirpsScenario,
-      chirpsBeta,
-    );
-    return {
-      zone,
-      histVals,
-      lastObserved: lastNonNull(histVals),
-      projectedHorizon: proj.points[proj.points.length - 1]?.value ?? null,
-      proj,
-    };
-  });
+  const zoneProjections = members.map((m) => ({
+    zone: m.zone,
+    observations: m.observations,
+    forecast: forecastZone({
+      zoneId: m.zone.id, index, observations: m.observations,
+      rehabYear: m.rehabYear, horizonYear: opts.horizonYear,
+      baseline: baselineFor(m.zone.id), forestBenchmark,
+    }),
+  }));
 
-  // 5. Resolve selected focus series
   const focusMatch =
     opts.focusZoneId === '__REHAB_MEAN__'
       ? null
       : zoneProjections.find((z) => z.zone.id === opts.focusZoneId) ?? null;
 
   const focusZoneId = focusMatch ? focusMatch.zone.id : '__REHAB_MEAN__';
-  const focusZoneName = focusMatch ? focusMatch.zone.name : 'Rehabilitated Dunes Mean';
-  const focusHistVals = focusMatch ? focusMatch.histVals : cohortHistVals;
-  const focusForecast = focusMatch ? focusMatch.proj : cohortForecast;
+  const focusZoneName = focusMatch ? focusMatch.zone.name : 'Rehabilitated dunes mean';
+  const focusForecast = focusMatch ? focusMatch.forecast : cohortForecast;
 
-  const cohortLastObs = lastNonNull(cohortHistVals);
-  const cohortProjected = cohortForecast.points[cohortForecast.points.length - 1]?.value ?? null;
+  // Observed series for the focus selection: every year on record, so the
+  // reader sees the whole history and not only the span the line was fitted to.
+  const focusObserved = focusMatch
+    ? histYears.map((year) => ({
+        year,
+        value: rows.find((r) => r.zoneId === focusMatch.zone.id && r.year === year)?.mean ?? null,
+      }))
+    : histYears.map((year) => {
+        const vals = rows
+          .filter((r) => mined.some((z) => z.id === r.zoneId) && r.year === year && r.mean !== null)
+          .map((r) => r.mean as number);
+        return { year, value: vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null };
+      });
+
+  const horizonOf = (f: ForecastResult): number | null => {
+    const last = f.points[f.points.length - 1];
+    return last ? last.value : null;
+  };
 
   const parityRows: ForecastParityRow[] = [
     {
       zoneId: '__REHAB_MEAN__',
-      zoneName: 'Rehabilitated Dunes Mean (Cohort)',
+      zoneName: 'Rehabilitated dunes mean (cohort)',
       color: '#1A664D',
       isCohort: true,
-      lastObserved: cohortLastObs,
-      projectedHorizon: cohortProjected,
-      annualRate: cohortForecast.annualRate,
-      parity90: cohortForecast.parity90,
-      parity100: cohortForecast.parity100,
-      ...classifyParityStatus(cohortForecast.parity90),
+      lastObserved: lastNonNull(focusObserved.map((p) => p.value)),
+      projectedHorizon: horizonOf(cohortForecast),
+      annualRate: cohortForecast.slope,
+      n: cohortForecast.n,
+      status: cohortForecast.status,
+      forecast: cohortForecast,
     },
     ...zoneProjections.map((z) => ({
       zoneId: z.zone.id,
       zoneName: z.zone.name,
       color: z.zone.color,
       isCohort: false,
-      lastObserved: z.lastObserved,
-      projectedHorizon: z.projectedHorizon,
-      annualRate: z.proj.annualRate,
-      parity90: z.proj.parity90,
-      parity100: z.proj.parity100,
-      ...classifyParityStatus(z.proj.parity90),
+      lastObserved: z.observations.length ? z.observations[z.observations.length - 1][1] : null,
+      projectedHorizon: horizonOf(z.forecast),
+      annualRate: z.forecast.slope,
+      n: z.forecast.n,
+      status: z.forecast.status,
+      forecast: z.forecast,
     })),
   ];
 
@@ -682,16 +621,17 @@ export function forecastViewModel(
     index,
     isLst,
     horizonYear: opts.horizonYear,
-    chirpsScenario: opts.chirpsScenario,
     lastHistYear,
-    benchmark,
+    forestBenchmark,
     focusZoneId,
     focusZoneName,
-    observed: histYears.map((year, i) => ({ year, value: focusHistVals[i] })),
+    observed: focusObserved,
     forecast: focusForecast,
-    lastObserved: lastNonNull(focusHistVals),
-    projectedHorizon: focusForecast.points[focusForecast.points.length - 1]?.value ?? null,
+    lastObserved: lastNonNull(focusObserved.map((p) => p.value)),
+    projectedHorizon: horizonOf(focusForecast),
     availableZones: mined.map((z) => ({ id: z.id, name: z.name })),
     parityRows,
+    disclaimer: FORECAST_DISCLAIMER,
+    minYears: MIN_YEARS_FOR_FORECAST,
   };
 }

@@ -1,8 +1,19 @@
+/**
+ * Trend extrapolation panel.
+ *
+ * The rainfall scenario slider is gone, with the model that used it. It let the
+ * reader move a projection by dragging a control, which implied the chart knew
+ * how rainfall drives recovery; it did not. Rainfall is shown as its own
+ * regional series instead. CHIRPS is also no longer an option here: it is a
+ * study-area context measurement, not a zone recovery trajectory, and
+ * projecting it would be a weather forecast.
+ */
 import { forecastChart } from '../charts/forecast';
-import { describeChirpsScenario, getParamConfig } from '../services/forecast';
+import { FORECAST_DISCLAIMER, type ForecastResult } from '../services/forecast';
 import type { IndexName } from '../services/IndexService';
 import type { AppController } from '../state/controller';
-import { forecastViewModel } from '../state/selectors';
+import { forecastViewModel, type ForecastParityRow } from '../state/selectors';
+import { formatIndex } from '../utils/format';
 
 export interface ForecastPanelHandle {
   el: HTMLElement;
@@ -20,26 +31,56 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** The parity cell for one reference, or the reason there isn't one. */
+function parityCell(forecast: ForecastResult, which: 'baseline' | 'forest'): string {
+  if (forecast.status !== 'ok') return '<span class="parity-na">—</span>';
+  const results = forecast.parity[which];
+  if (!results) return '<span class="parity-na">no reference</span>';
+  return results
+    .map((p) => `<div class="parity-line">${escapeHtml(p.label)}</div>`)
+    .join('');
+}
+
+function statusCell(row: ForecastParityRow): string {
+  if (row.status === 'ok') {
+    return `<span class="parity-badge ok">${row.n} yrs fitted</span>`;
+  }
+  const label = row.status === 'insufficient-data'
+    ? 'Insufficient data'
+    : row.status === 'no-rehab-year'
+      ? 'No rehab year'
+      : 'Not applicable';
+  return `<span class="parity-badge needs-action">${label}</span>`;
+}
+
 export function createForecastPanel(controller: AppController): ForecastPanelHandle {
   const el = document.createElement('section');
   el.id = 'forecastView';
   el.className = 'forecast-panel view-hidden';
-  el.setAttribute('aria-label', 'Ecological Recovery Forecast');
+  el.setAttribute('aria-label', 'Recovery trend extrapolation');
 
   el.innerHTML = `
+    <p class="forecast-disclaimer" data-fc="disclaimer">
+      <strong>${FORECAST_DISCLAIMER}.</strong>
+      A single straight line is fitted by least squares to each zone's good-quality
+      years since rehabilitation began, and extended. It contains no growth model,
+      no saturation ceiling and no rainfall response, so it will eventually predict
+      values vegetation cannot reach. Bands are 95% prediction intervals from the
+      regression itself.
+    </p>
+
     <div class="forecast-controls">
       <label class="fc-control">
-        <span>Parameter</span>
+        <span>Index</span>
         <select data-fc="index">
-          <option value="NDVI">NDVI (Canopy Vigor)</option>
-          <option value="SAVI">SAVI (Soil-Adjusted Cover)</option>
-          <option value="LST">LST (°C Surface Temp)</option>
-          <option value="CHIRPS">CHIRPS Rainfall Anomaly (%)</option>
+          <option value="NDVI">NDVI (canopy vigour)</option>
+          <option value="SAVI">SAVI (soil-adjusted cover)</option>
+          <option value="LST">LST (surface temperature, °C)</option>
         </select>
       </label>
 
       <label class="fc-control">
-        <span>Forecast Horizon</span>
+        <span>Horizon</span>
         <select data-fc="horizon">
           <option value="2030">2030</option>
           <option value="2032">2032</option>
@@ -48,40 +89,28 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
       </label>
 
       <label class="fc-control">
-        <span>Focus Series (95% PI)</span>
+        <span>Focus series</span>
         <select data-fc="zone">
-          <option value="__REHAB_MEAN__" selected>Rehabilitated Dunes Mean</option>
+          <option value="__REHAB_MEAN__" selected>Rehabilitated dunes mean</option>
         </select>
       </label>
-
-      <div class="fc-control fc-control--wide">
-        <label>
-          CHIRPS Rainfall Scenario: <strong data-fc="chirps-label">0% (Near Normal)</strong>
-        </label>
-        <input type="range" data-fc="chirps" min="-30" max="35" step="5" value="0" />
-        <div class="fc-presets">
-          <button type="button" data-chirps="-25">Drought (−25%)</button>
-          <button type="button" data-chirps="-15">Dry (−15%)</button>
-          <button type="button" data-chirps="0" class="active">Normal (0%)</button>
-          <button type="button" data-chirps="20">El Niño (+20%)</button>
-        </div>
-      </div>
     </div>
 
     <div class="fc-kpis" data-fc="kpis"></div>
     <div class="fc-chart-host" data-fc="chart"></div>
+    <p class="hint" data-fc="note"></p>
 
     <div class="fc-table-wrap">
       <table class="stats-table">
         <thead>
           <tr>
-            <th>Management Zone</th>
-            <th>Latest Observed</th>
+            <th>Zone</th>
+            <th>Latest observed</th>
             <th data-fc="horizon-col">Projected 2035</th>
-            <th>Annual Rate</th>
-            <th>Est. 90% Parity</th>
-            <th>Est. 100% Parity</th>
-            <th>Stewardship Outlook</th>
+            <th>Trend</th>
+            <th>vs. own pre-mining baseline</th>
+            <th>vs. forest benchmark</th>
+            <th>Fit</th>
           </tr>
         </thead>
         <tbody data-fc="tbody"></tbody>
@@ -92,36 +121,30 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
   const indexEl = el.querySelector<HTMLSelectElement>('[data-fc="index"]')!;
   const horizonEl = el.querySelector<HTMLSelectElement>('[data-fc="horizon"]')!;
   const zoneEl = el.querySelector<HTMLSelectElement>('[data-fc="zone"]')!;
-  const chirpsEl = el.querySelector<HTMLInputElement>('[data-fc="chirps"]')!;
-  const chirpsLabelEl = el.querySelector<HTMLElement>('[data-fc="chirps-label"]')!;
-  const presetBtns = el.querySelectorAll<HTMLButtonElement>('[data-chirps]');
   const kpisEl = el.querySelector<HTMLElement>('[data-fc="kpis"]')!;
   const chartHost = el.querySelector<HTMLElement>('[data-fc="chart"]')!;
+  const noteEl = el.querySelector<HTMLElement>('[data-fc="note"]')!;
   const horizonCol = el.querySelector<HTMLElement>('[data-fc="horizon-col"]')!;
   const tbody = el.querySelector<HTMLTableSectionElement>('[data-fc="tbody"]')!;
 
   function render(): void {
     const state = controller.state;
-    indexEl.value = state.index;
+    if (state.index !== 'CHIRPS') indexEl.value = state.index;
 
     const horizonYear = Number(horizonEl.value);
-    const chirpsScenario = Number(chirpsEl.value);
-    chirpsLabelEl.textContent = describeChirpsScenario(chirpsScenario);
-
-    const vm = forecastViewModel(state, {
-      horizonYear,
-      focusZoneId: zoneEl.value,
-      chirpsScenario,
-    });
+    const vm = forecastViewModel(state, { horizonYear, focusZoneId: zoneEl.value });
 
     if (!vm) {
       kpisEl.innerHTML = '';
-      chartHost.innerHTML = '<p class="empty-note">Loading multi-epoch series data…</p>';
+      chartHost.innerHTML = state.index === 'CHIRPS'
+        ? '<p class="empty-note">Rainfall is shown as a regional context series and is not '
+          + 'projected: extrapolating a rainfall anomaly would be a weather forecast.</p>'
+        : '<p class="empty-note">Loading series data…</p>';
+      noteEl.textContent = '';
       tbody.innerHTML = '';
       return;
     }
 
-    // Keep horizon span labels accurate as new seasons are added.
     HORIZON_YEARS.forEach((yr, i) => {
       const opt = horizonEl.options[i];
       if (!opt) return;
@@ -129,7 +152,6 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
       opt.textContent = `${yr} (${span} yr${span === 1 ? '' : 's'})`;
     });
 
-    // Populate zone dropdown once mined zones are loaded; disable for study-area CHIRPS.
     if (zoneEl.options.length <= 1 && vm.availableZones.length > 0) {
       for (const z of vm.availableZones) {
         const opt = document.createElement('option');
@@ -138,71 +160,85 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
         zoneEl.appendChild(opt);
       }
     }
-    zoneEl.disabled = vm.index === 'CHIRPS';
-    if (zoneEl.value !== vm.focusZoneId) {
-      zoneEl.value = vm.focusZoneId;
-    }
+    if (zoneEl.value !== vm.focusZoneId) zoneEl.value = vm.focusZoneId;
 
-    const cfg = getParamConfig(vm.index);
-    const fmt = (val: number | null) =>
-      val === null ? '—' : `${val.toFixed(cfg.decimals)}${cfg.unit}`;
+    const fmt = (v: number | null) => (v === null ? '—' : formatIndex(v, vm.index));
 
+    const focus = vm.forecast;
     const delta =
       vm.lastObserved !== null && vm.projectedHorizon !== null
         ? vm.projectedHorizon - vm.lastObserved
         : null;
-    const deltaStr =
-      delta !== null
-        ? `${delta >= 0 ? '+' : ''}${delta.toFixed(cfg.decimals)}${cfg.unit} vs. ${vm.lastHistYear}`
-        : '—';
+
+    const baselineOfFocus = focus.parity.baseline?.[0]?.targetValue ?? null;
 
     kpisEl.innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">${vm.lastHistYear} Observed (${escapeHtml(vm.focusZoneName)})</div>
+        <div class="kpi-label">${vm.lastHistYear} observed (${escapeHtml(vm.focusZoneName)})</div>
         <div class="kpi-value">${fmt(vm.lastObserved)}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Projected ${horizonYear} (${vm.index})</div>
-        <div class="kpi-value">${fmt(vm.projectedHorizon)}</div>
-        <div class="kpi-sub">${deltaStr}</div>
+        <div class="kpi-label">Extrapolated ${horizonYear}</div>
+        <div class="kpi-value">${focus.status === 'ok' ? fmt(vm.projectedHorizon) : '—'}</div>
+        <div class="kpi-sub">${
+          focus.status === 'ok' && delta !== null
+            ? `${delta >= 0 ? '+' : ''}${formatIndex(delta, vm.index)} vs. ${vm.lastHistYear}`
+            : escapeHtml(focus.note)
+        }</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${vm.index === 'CHIRPS' ? 'Climatology Normal' : `Forest Benchmark (${vm.index})`}</div>
-        <div class="kpi-value">${fmt(vm.benchmark)}</div>
-        <div class="kpi-sub">${vm.index === 'CHIRPS' ? '1991–2020 baseline' : 'Reference forests mean'}</div>
+        <div class="kpi-label">Forest benchmark</div>
+        <div class="kpi-value">${fmt(vm.forestBenchmark)}</div>
+        <div class="kpi-sub">Reference forests mean</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Est. 90% Forest Parity</div>
-        <div class="kpi-value">${escapeHtml(vm.forecast.parity90)}</div>
-        <div class="kpi-sub">100% Parity: ${escapeHtml(vm.forecast.parity100)}</div>
+        <div class="kpi-label">Trend</div>
+        <div class="kpi-value">${
+          focus.status === 'ok'
+            ? `${focus.slope >= 0 ? '+' : ''}${formatIndex(focus.slope, vm.index)}/yr`
+            : '—'
+        }</div>
+        <div class="kpi-sub">${
+          focus.status === 'ok'
+            ? `R² ${focus.rSquared.toFixed(2)} · p ${focus.slopeP < 0.001 ? '< 0.001' : focus.slopeP.toFixed(3)} · n ${focus.n}`
+            : `Needs ${vm.minYears} good-quality years`
+        }</div>
       </div>
     `;
 
     const width = Math.max(320, chartHost.clientWidth || 680);
-    chartHost.replaceChildren(
-      forecastChart({
-        index: vm.index,
-        zoneName: vm.focusZoneName,
-        observed: vm.observed,
-        forecast: vm.forecast.points,
-        benchmark: vm.benchmark,
-        width,
-      }),
-    );
+    if (focus.status === 'ok') {
+      chartHost.replaceChildren(
+        forecastChart({
+          index: vm.index,
+          zoneName: vm.focusZoneName,
+          observed: vm.observed,
+          points: focus.points,
+          forestBenchmark: vm.forestBenchmark,
+          baseline: baselineOfFocus,
+          width,
+        }),
+      );
+    } else {
+      chartHost.innerHTML = `<p class="empty-note">${escapeHtml(focus.note)}</p>`;
+    }
+    noteEl.textContent = focus.status === 'ok' ? focus.note : '';
 
     horizonCol.textContent = `Projected ${horizonYear}`;
     tbody.innerHTML = vm.parityRows
       .map((row) => {
-        const rateStr = `${row.annualRate >= 0 ? '+' : ''}${row.annualRate.toFixed(cfg.decimals)}${cfg.unit}/yr`;
+        const rate = row.status === 'ok'
+          ? `${row.annualRate >= 0 ? '+' : ''}${formatIndex(row.annualRate, vm.index)}/yr`
+          : '—';
         return `
           <tr class="${row.isCohort ? 'is-cohort-row' : ''}">
             <td><strong>${escapeHtml(row.zoneName)}</strong></td>
             <td>${fmt(row.lastObserved)}</td>
-            <td><strong>${fmt(row.projectedHorizon)}</strong></td>
-            <td>${rateStr}</td>
-            <td><strong>${escapeHtml(row.parity90)}</strong></td>
-            <td>${escapeHtml(row.parity100)}</td>
-            <td><span class="parity-badge ${row.status}">${escapeHtml(row.statusLabel)}</span></td>
+            <td><strong>${row.status === 'ok' ? fmt(row.projectedHorizon) : '—'}</strong></td>
+            <td>${rate}</td>
+            <td>${parityCell(row.forecast, 'baseline')}</td>
+            <td>${parityCell(row.forecast, 'forest')}</td>
+            <td>${statusCell(row)}</td>
           </tr>
         `;
       })
@@ -218,33 +254,16 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
   });
   horizonEl.addEventListener('change', render);
   zoneEl.addEventListener('change', render);
-  chirpsEl.addEventListener('input', () => {
-    const val = Number(chirpsEl.value);
-    presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.chirps) === val));
-    render();
-  });
-  presetBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      chirpsEl.value = btn.dataset.chirps ?? '0';
-      presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      render();
-    });
-  });
 
   const unsubs = [
     controller.store.watch((s) => s.index, renderIfVisible),
     controller.store.watch((s) => s.seriesRows, renderIfVisible),
-    controller.store.watch((s) => s.chirpsRows, renderIfVisible),
-    controller.store.watch((s) => s.chirpsStatus, renderIfVisible),
     controller.store.watch((s) => s.years, renderIfVisible),
     controller.store.watch((s) => s.zoneFeatures, renderIfVisible),
     controller.store.watch((s) => s.meta, renderIfVisible),
   ];
 
-  const ro =
-    typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(renderIfVisible)
-      : null;
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(renderIfVisible) : null;
   ro?.observe(chartHost);
 
   return {

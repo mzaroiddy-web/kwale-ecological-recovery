@@ -39,11 +39,14 @@ export const WELCOME_PAGES: WelcomePage[] = [
       'NDVI and SAVI: satellite measures of vegetation greenness, from about 0 (bare sand) ' +
         'to about 0.9 (dense forest). SAVI corrects for bright sandy soil, which suits the dunes.',
       'LST (°C) and CHIRPS: Landsat Land Surface Temperature tracks surface cooling as canopy ' +
-        'returns, while CHIRPS annual rainfall anomalies provide drought and El Niño context.',
+        'returns, while CHIRPS gives the October–March season rainfall against its 1991–2020 ' +
+        'normal, as wet or dry context for the region as a whole.',
       'Each year shows the dry season (January–March), when rain has the least effect, as a ' +
         'median of all clear Landsat images (30 m pixels).',
-      'Zones: 5 mined areas (Central Dune, South Dune, South Dune western block, Bumamani, ' +
-        'North Dune) and 2 reference forests (Gongoni Forest Reserve and Buda (Mafisini) Forest).',
+      'Zones: 4 rehabilitated mined blocks (Central Dune, South Dune, Bumamani, North Dune), ' +
+        '2 reference forests (Gongoni Forest Reserve and Buda (Mafisini) Forest), and 2 ' +
+        'contrasts that are charted but never counted as recovering: the active mine pit and ' +
+        'the tailings storage facility.',
     ],
   },
   {
@@ -144,7 +147,8 @@ export const TOUR_STEPS: TourStep[] = [
     anchor: '[data-tour="forecast"]',
     title: 'Forecast',
     body:
-      'Explore 2027–2035 recovery projections and test drought or El Niño rainfall scenarios.',
+      'A straight least-squares trend through the years since rehabilitation began, extended ' +
+        'to 2035 with 95% prediction intervals. Trend extrapolation, not a process model.',
     optional: true,
   },
   {

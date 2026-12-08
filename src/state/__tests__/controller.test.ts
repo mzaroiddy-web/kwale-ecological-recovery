@@ -247,6 +247,8 @@ describe('AppController', () => {
       getSurface: async () => null,
       getChangeSurface: async () => null,
       getChangeStats: async () => ({ classes: [], thresholds: {}, rows: [] }),
+      getTests: async () => null,
+      getValidation: async () => null,
       getStats: async (index: IndexName, year: number) => {
         if (fail) throw new Error('engine down');
         return fastService().getStats(index, year);

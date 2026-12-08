@@ -13,6 +13,8 @@ import {
   IndexServiceError,
   type ChangeStatsResponse,
   type ChangeSurface,
+  type TestsPayload,
+  type ValidationPayload,
   type IndexName,
   type IndexService,
   type IndexSurface,
@@ -318,6 +320,20 @@ export class MockIndexService implements IndexService {
    */
   async getChangeStats(): Promise<ChangeStatsResponse> {
     return { classes: [], thresholds: {}, rows: [] };
+  }
+
+  /**
+   * No synthetic test results or sensor cross-check. A p-value invented from
+   * synthetic data is the most misleading number this app could produce, and
+   * a Sentinel-2 agreement statistic computed against fabricated Landsat
+   * values would be a validation of nothing.
+   */
+  async getTests(): Promise<TestsPayload | null> {
+    return null;
+  }
+
+  async getValidation(): Promise<ValidationPayload | null> {
+    return null;
   }
 
   async getStats(index: IndexName, year: number): Promise<StatsResponse> {

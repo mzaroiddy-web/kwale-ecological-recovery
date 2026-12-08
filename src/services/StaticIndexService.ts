@@ -14,6 +14,8 @@ import {
   type ChangeStatsResponse,
   type ChangeSurface,
   type IndexName,
+  type TestsPayload,
+  type ValidationPayload,
   type IndexService,
   type IndexSurface,
   type MetaResponse,
@@ -80,6 +82,8 @@ export class StaticIndexService implements IndexService {
   private scenesCache: Promise<ScenesFile> | null = null;
   private readonly surfaceCache = new Map<string, Promise<IndexSurface | null>>();
   private changeStatsCache: Promise<ChangeStatsResponse> | null = null;
+  private testsCache: Promise<TestsPayload | null> | null = null;
+  private validationCache: Promise<ValidationPayload | null> | null = null;
   private readonly changeSurfaceCache = new Map<string, Promise<ChangeSurface | null>>();
 
   clearCache(): void {
@@ -89,6 +93,8 @@ export class StaticIndexService implements IndexService {
     this.surfaceCache.clear();
     this.changeStatsCache = null;
     this.changeSurfaceCache.clear();
+    this.testsCache = null;
+    this.validationCache = null;
   }
 
   getMeta(): Promise<MetaResponse> {
@@ -236,6 +242,41 @@ export class StaticIndexService implements IndexService {
       featureCount: features.length,
       epochWindows: payload.epochWindows ?? {},
     };
+  }
+
+  /**
+   * An absent file is null, not an error. Both of these appear only once the
+   * engine has run a mode that computes them, and the report says so in the
+   * section rather than refusing to render.
+   */
+  getTests(): Promise<TestsPayload | null> {
+    this.testsCache ??= this.optional<TestsPayload>(STATIC_FILES.tests, 'tests.json', () => {
+      this.testsCache = null;
+    });
+    return this.testsCache;
+  }
+
+  getValidation(): Promise<ValidationPayload | null> {
+    this.validationCache ??= this.optional<ValidationPayload>(
+      STATIC_FILES.validation,
+      'validation.json',
+      () => {
+        this.validationCache = null;
+      },
+    );
+    return this.validationCache;
+  }
+
+  private optional<T>(
+    path: string,
+    what: string,
+    invalidate: () => void,
+  ): Promise<T | null> {
+    return fetchJson<T>(path, what).catch((err) => {
+      invalidate();
+      if (err instanceof IndexServiceError && err.code === 'STATIC_NOT_FOUND') return null;
+      throw err;
+    });
   }
 
   /** There is no tile server; the index is served as vector polygons instead. */

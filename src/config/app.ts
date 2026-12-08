@@ -125,6 +125,8 @@ export const STATIC_FILES = {
   scenes: 'data/scenes.json',
   chirps: 'data/chirps.json',
   changeStats: 'data/change_stats.json',
+  tests: 'data/tests.json',
+  validation: 'data/validation.json',
 } as const;
 
 /** Provenance of each boundary layer, shown in the methods drawer. */

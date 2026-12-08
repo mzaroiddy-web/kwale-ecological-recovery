@@ -55,6 +55,8 @@ export class AppController {
   private compareSurfaceToken = 0;
   private changeSurfaceToken = 0;
   private changeStatsToken = 0;
+  private testsToken = 0;
+  private validationToken = 0;
   /** Set once the user picks an interval, so meta cannot move it under them. */
   private intervalTouched = false;
   /** Set once the user narrows the period, for the same reason. */
@@ -92,6 +94,8 @@ export class AppController {
       this.loadScenes(this.state.year),
       this.loadChangeStats(),
       this.loadChangeSurface(),
+      this.loadTests(),
+      this.loadValidation(),
       // No-ops while compare is off, but correct if it starts on.
       this.loadCompareStats(),
       this.loadCompareTiles(),
@@ -391,6 +395,51 @@ export class AppController {
     }
   }
 
+  /**
+   * The engine's statistical tests and its Sentinel-2 cross-check.
+   *
+   * Both are optional outputs and both are read only by the report, so a
+   * failure here never blocks the dashboard: the status goes to error and the
+   * report section says what is missing.
+   */
+  async loadTests(): Promise<void> {
+    const token = ++this.testsToken;
+    this.patch({ testsStatus: 'loading' });
+    try {
+      const tests = await this.service.getTests();
+      if (token !== this.testsToken) return;
+      this.patch({ tests, testsStatus: 'ready' });
+    } catch {
+      if (token !== this.testsToken) return;
+      this.patch({ tests: null, testsStatus: 'error' });
+    }
+  }
+
+  async loadValidation(): Promise<void> {
+    const token = ++this.validationToken;
+    this.patch({ validationStatus: 'loading' });
+    try {
+      const validation = await this.service.getValidation();
+      if (token !== this.validationToken) return;
+      this.patch({ validation, validationStatus: 'ready' });
+    } catch {
+      if (token !== this.validationToken) return;
+      this.patch({ validation: null, validationStatus: 'error' });
+    }
+  }
+
+  /**
+   * Fetch any change layer without disturbing the app's own state. The report
+   * draws one map per interval, which is not the interval the map is showing.
+   */
+  async fetchChangeSurface(index: IndexName, from: number, to: number) {
+    try {
+      return await this.service.getChangeSurface(index, from, to);
+    } catch {
+      return null;
+    }
+  }
+
   async loadTiles(): Promise<void> {
     const token = ++this.tileToken;
     const { index, year } = this.state;
@@ -557,6 +606,8 @@ export class AppController {
       this.loadScenes(this.state.year),
       this.loadChangeStats(),
       this.loadChangeSurface(),
+      this.loadTests(),
+      this.loadValidation(),
       this.loadCompareStats(),
       this.loadCompareTiles(),
       this.loadCompareSurface(),

@@ -15,7 +15,9 @@ import type {
   MetaResponse,
   Scene,
   StatRow,
+  TestsPayload,
   TileResponse,
+  ValidationPayload,
 } from '../services/IndexService';
 
 export type AsyncStatus = 'idle' | 'loading' | 'ready' | 'error';
@@ -138,6 +140,13 @@ export interface AppState {
   changeStatsStatus: AsyncStatus;
   changeStatsError: string | null;
 
+  // ---- statistical tests and the Sentinel-2 cross-check -----------------
+  /** null means the engine has not computed them, which is not an error. */
+  tests: TestsPayload | null;
+  testsStatus: AsyncStatus;
+  validation: ValidationPayload | null;
+  validationStatus: AsyncStatus;
+
   // ---- vector index surface (Earth Engine static output) ---------------
   surfacePrimary: SurfaceState;
   surfaceCompare: SurfaceState;
@@ -210,6 +219,11 @@ export function initialAppState(isSample: boolean, sourceLabel: string): AppStat
     changeClasses: [],
     changeStatsStatus: 'idle',
     changeStatsError: null,
+
+    tests: null,
+    testsStatus: 'idle',
+    validation: null,
+    validationStatus: 'idle',
 
     tilePrimary: idleTile,
     tileCompare: idleTile,

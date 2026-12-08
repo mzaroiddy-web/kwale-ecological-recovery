@@ -17,6 +17,8 @@ import {
   type ApiErrorBody,
   type ChangeStatsResponse,
   type ChangeSurface,
+  type TestsPayload,
+  type ValidationPayload,
   type IndexName,
   type IndexService,
   type IndexSurface,
@@ -195,6 +197,15 @@ export class ApiIndexService implements IndexService {
 
   async getChangeStats(): Promise<ChangeStatsResponse> {
     return { classes: [], thresholds: {}, rows: [] };
+  }
+
+  /** Not in the API contract either: both are static engine outputs. */
+  async getTests(): Promise<TestsPayload | null> {
+    return null;
+  }
+
+  async getValidation(): Promise<ValidationPayload | null> {
+    return null;
   }
 
   getStats(index: IndexName, year: number): Promise<StatsResponse> {

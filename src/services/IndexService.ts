@@ -27,6 +27,124 @@ export interface ChirpsMeta {
   season?: { startMonth: number; endMonth: number; label: string; note?: string };
 }
 
+// ---------------------------------------------------------------------------
+// Statistical tests (engine/stats_tests.py -> data/tests.json)
+// ---------------------------------------------------------------------------
+
+export interface OmnibusTest {
+  test: string;
+  k: number;
+  n: number;
+  statistic: number | null;
+  p: number | null;
+  effectSize: number | null;
+  effectSizeName: string;
+  significant?: boolean;
+  note?: string;
+}
+
+export interface PairwiseP {
+  a: string;
+  b: string;
+  p: number | null;
+}
+
+export interface PostHoc {
+  adjustment?: string;
+  pairs: PairwiseP[];
+  /**
+   * Compact letter display. Zones sharing a letter were not distinguishable,
+   * which is a failure to detect a difference rather than evidence of
+   * equivalence -- the engine's own note says so and the report prints it.
+   */
+  letters?: Record<string, string>;
+  note?: string;
+}
+
+export interface IndexTests {
+  zones: string[];
+  yearsPerZone: Record<string, number>;
+  kruskalWallis: OmnibusTest;
+  dunn: PostHoc;
+  anova: OmnibusTest;
+  tukeyHsd: PostHoc;
+}
+
+export interface CorrelationResult {
+  method?: string;
+  n?: number;
+  rho?: number | null;
+  r?: number | null;
+  p?: number | null;
+  note?: string;
+}
+
+export interface CorrelationRow {
+  x: string;
+  y: string;
+  years: number[];
+  spearman: CorrelationResult | null;
+  pearson: CorrelationResult | null;
+}
+
+export interface TestsPayload {
+  /** Printed under every table: years are treated as replicates. */
+  caveat: string;
+  alpha: number;
+  zonesTested: string[];
+  scope?: string;
+  excluded?: { pairs: string[][]; reason: string };
+  perIndex: Partial<Record<IndexName, IndexTests>>;
+  correlations: CorrelationRow[];
+}
+
+// ---------------------------------------------------------------------------
+// Sentinel-2 cross-check and data quality (engine/validation.py)
+// ---------------------------------------------------------------------------
+
+export interface Agreement {
+  n: number;
+  r: number | null;
+  rSquared?: number | null;
+  rmse: number | null;
+  /** Sentinel-2 minus Landsat: positive means Sentinel-2 reads higher. */
+  meanBias: number | null;
+  sdDiff?: number | null;
+  years?: number[];
+  note?: string;
+}
+
+export interface DataQualityRow {
+  year: number;
+  scenes: number;
+  validPixelPct: number | null;
+  lowQuality: boolean;
+  lowQualityZones: string[];
+}
+
+/** Best-ever valid share per index, plus the indices flagged as a gap. */
+export type CoverageCeiling = Record<
+  string,
+  Partial<Record<IndexName, number>> & { structuralGap?: string[] }
+>;
+
+export interface ValidationPayload {
+  sensor: string;
+  startYear: number;
+  biasDirection?: string;
+  note: string;
+  indices: IndexName[];
+  perIndex: Partial<
+    Record<IndexName, { perZone: Record<string, Agreement>; overall: Agreement }>
+  >;
+  dataQuality: {
+    lowQualityThreshold: number;
+    note?: string;
+    rows: DataQualityRow[];
+    coverageCeiling?: CoverageCeiling;
+  };
+}
+
 /** One of the five change classes the engine writes; `c` is the stored integer. */
 export interface ChangeClass {
   c: number;
@@ -263,6 +381,14 @@ export interface IndexService {
   ): Promise<ChangeSurface | null>;
   /** Per-zone change statistics for every interval the engine has written. */
   getChangeStats(): Promise<ChangeStatsResponse>;
+  /**
+   * The engine's statistical tests, or null where it has written none. Null
+   * rather than an empty payload: "not computed" and "computed and found
+   * nothing" are different things to print in a report.
+   */
+  getTests(): Promise<TestsPayload | null>;
+  /** The Sentinel-2 cross-check and the per-year data-quality table. */
+  getValidation(): Promise<ValidationPayload | null>;
   getSeries(index: IndexName): Promise<StatsResponse>;
   getScenes(year: number): Promise<ScenesResponse>;
 }

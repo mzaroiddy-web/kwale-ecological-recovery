@@ -294,6 +294,11 @@ export function createReportBuilder(controller: AppController): ReportBuilder {
       changeIntervalsToDraw: sections.has('change') ? intervalsToDraw : [],
       tests: state.tests,
       validation: state.validation,
+      loading: {
+        changeStats: state.changeStatsStatus === 'loading',
+        tests: state.testsStatus === 'loading',
+        validation: state.validationStatus === 'loading',
+      },
       chirps: state.chirpsRows,
       rainfallFigure: sections.has('rainfall')
         ? rainfallContextChart({ rows: state.chirpsRows, period, width: FIGURE_WIDTH })

@@ -112,6 +112,13 @@ export interface ReportInput {
 
   tests: TestsPayload | null;
   validation: ValidationPayload | null;
+  /**
+   * Which of the optional data files are still being fetched. A section that
+   * has no data has to say which kind of nothing it is: a file still loading
+   * reads the same as a file the engine never wrote, and only one of the two
+   * is worth re-running the engine over.
+   */
+  loading?: { changeStats?: boolean; tests?: boolean; validation?: boolean };
   chirps: ChirpsRow[];
   /** Section 8's figure, built by the caller so this module stays chart-agnostic. */
   rainfallFigure?: Node | null;
@@ -588,7 +595,15 @@ function changePages(input: ReportInput): Page[] {
       );
       if (!available) continue;
 
-      const surface = input.changeSurfaces.get(`${index}:${interval.from}_${interval.to}`);
+      const surfaceKey = `${index}:${interval.from}_${interval.to}`;
+      /**
+       * Absent from the map means the fetch is still in flight; present and
+       * null means it came back empty. The two need different words: telling a
+       * reader a layer "has not been generated" while it is still loading
+       * would send them to re-run the engine for nothing.
+       */
+      const fetched = input.changeSurfaces.has(surfaceKey);
+      const surface = input.changeSurfaces.get(surfaceKey) ?? null;
       const windows = surface?.epochWindows ?? changeMeta.epochWindows ?? {};
       const windowText = (epoch: number): string => {
         const years = windows[String(epoch)];
@@ -630,8 +645,11 @@ function changePages(input: ReportInput): Page[] {
                 : 'Loss is a fall in vegetation and is brown; gain is green.',
               surface
                 ? ''
-                : 'The classified surface for this interval has not been generated, so only the '
-                  + 'zone outlines are drawn.',
+                : fetched
+                  ? 'The classified surface for this interval has not been generated, so only '
+                    + 'the zone outlines are drawn.'
+                  : 'Loading the classified surface for this interval; only the zone outlines '
+                    + 'are drawn so far.',
             ].filter((line) => line !== ''),
             titleOverride: input.mapTitleOverride,
           }),
@@ -674,7 +692,9 @@ function changeTable(input: ReportInput, interval: ChangeInterval): HTMLElement 
   );
   if (rows.length === 0) {
     return note(
-      `No change statistics for ${interval.from}–${interval.to} have been published yet.`,
+      input.loading?.changeStats
+        ? `Loading the change statistics for ${interval.from}–${interval.to}.`
+        : `No change statistics for ${interval.from}–${interval.to} have been published yet.`,
     );
   }
 
@@ -877,8 +897,10 @@ function qualityPages(input: ReportInput): Page[] {
   } else {
     first.push(
       note(
-        'validation.json has not been generated, so the per-year table is unavailable. The '
-        + 'scene list for the reported year is further on in this section.',
+        validation === null && input.loading?.validation
+          ? 'Loading validation.json.'
+          : 'validation.json has not been generated, so the per-year table is unavailable. The '
+            + 'scene list for the reported year is further on in this section.',
       ),
     );
   }
@@ -931,8 +953,10 @@ function qualityPages(input: ReportInput): Page[] {
   if (!validation || Object.keys(validation.perIndex ?? {}).length === 0) {
     second.push(
       note(
-        'The Sentinel-2 cross-check has not been generated. Run the Earth Engine workflow in '
-        + 'full mode to produce validation.json.',
+        validation === null && input.loading?.validation
+          ? 'Loading the Sentinel-2 cross-check.'
+          : 'The Sentinel-2 cross-check has not been generated. Run the Earth Engine workflow '
+            + 'in full mode to produce validation.json.',
       ),
     );
   } else {
@@ -1126,10 +1150,12 @@ function testPages(input: ReportInput): Page[] {
       page([
         h(2, sectionHeading('tests')),
         note(
-          'tests.json has not been generated. Run the Earth Engine workflow in full mode to '
-          + 'produce it; this section will then report Kruskal–Wallis with Dunn’s '
-          + 'post-hoc comparisons, one-way ANOVA with Tukey HSD for comparison, and the rainfall '
-          + 'correlations.',
+          input.loading?.tests
+            ? 'Loading tests.json.'
+            : 'tests.json has not been generated. Run the Earth Engine workflow in full mode to '
+              + 'produce it; this section will then report Kruskal–Wallis with Dunn’s '
+              + 'post-hoc comparisons, one-way ANOVA with Tukey HSD for comparison, and the '
+              + 'rainfall correlations.',
         ),
       ]),
     ];

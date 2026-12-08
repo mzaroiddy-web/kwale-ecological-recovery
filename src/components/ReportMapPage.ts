@@ -35,6 +35,10 @@ export interface MapPageRequest {
   figureNumber: string;
   /** Replaces the generated title when the author typed one. */
   titleOverride?: string;
+  /** Extra subtitle lines, e.g. which years each epoch averaged. */
+  extraSubtitles?: string[];
+  /** "Page 7 of 14", printed in the map's own credit panel. */
+  pageLabel?: string;
 }
 
 /**
@@ -90,7 +94,7 @@ export function buildMapPage(request: MapPageRequest): HTMLElement {
       seasonLabel: seasonWindowLabel(),
     });
 
-  const subtitles = buildMapSubtitle({
+  const subtitles = [...(request.extraSubtitles ?? []), ...buildMapSubtitle({
     zones: request.zones,
     allZones: request.allZones,
     indices: [request.index],
@@ -99,7 +103,7 @@ export function buildMapPage(request: MapPageRequest): HTMLElement {
     yearA: request.yearA,
     yearB: request.yearB,
     lowQualityValidPercent: request.lowQualityValidPercent ?? null,
-  });
+  })];
 
   const classes =
     request.classes.length > 0
@@ -125,9 +129,10 @@ export function buildMapPage(request: MapPageRequest): HTMLElement {
     generatedAt: new Date().toISOString().slice(0, 10),
     dataVersion: meta?.generatedAt ?? 'unknown',
     compositePeriod: `${seasonWindowLabel()} median, Landsat 30 m`,
+    pageLabel: request.pageLabel,
   });
 
-  // Its own page, landscape, via the named page in report.css.
+  // Its own full sheet, A4 portrait, via the named page in report.css.
   const page = el('section', { class: 'report-map-page', 'aria-label': title });
   page.appendChild(svg);
   return page;

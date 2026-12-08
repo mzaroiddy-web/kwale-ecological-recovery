@@ -7,7 +7,7 @@
 
 import type { ZoneType } from '../config/zones';
 
-export type MapTimeMode = 'single' | 'two-year' | 'status';
+export type MapTimeMode = 'single' | 'two-year' | 'status' | 'change';
 
 export interface TitleZone {
   id: string;
@@ -34,6 +34,8 @@ export const TITLE_TEMPLATES = {
   standard: '{index}, {location}: {time}',
   /** Status report maps. */
   status: 'Recovery status, {location}: {index}, {year}',
+  /** Epoch-to-epoch change maps. */
+  change: 'Change in {index}, {location}: {time}',
   region: 'Kwale County, Kenya',
   wholeArea: 'Kwale mineral sands mining area',
   minedAndReference: 'Mined dunes and reference forests',
@@ -71,6 +73,9 @@ export function indexPart(indices: string[]): string {
 
 export function timePart(input: MapTitleInput): string {
   const season = input.seasonLabel ?? 'Jan–Mar';
+  // An arrow rather than "and": a change map is directional, and "2013 and
+  // 2026" reads as two maps side by side, which is the other mode.
+  if (input.mode === 'change') return `${input.yearA} → ${input.yearB}`;
   if (input.mode === 'two-year') return `${input.yearA} and ${input.yearB}`;
   if (input.mode === 'status') return `Recovery status, ${input.year}`;
   return `dry season (${season}) ${input.year}`;
@@ -85,6 +90,13 @@ export function buildMapTitle(input: MapTitleInput): string {
       .replace('{location}', location)
       .replace('{index}', index)
       .replace('{year}', String(input.year ?? ''));
+  }
+
+  if (input.mode === 'change') {
+    return TITLE_TEMPLATES.change
+      .replace('{index}', index)
+      .replace('{location}', location)
+      .replace('{time}', timePart(input));
   }
 
   return TITLE_TEMPLATES.standard

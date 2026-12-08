@@ -7,10 +7,9 @@
 
 import { STUDY } from '../config/app';
 import { RECOVERY_CLASS_NOTE, recoveryClassLegend } from '../config/report';
-import type { MetaResponse } from '../services/IndexService';
+import type { ChangeStatRow, MetaResponse } from '../services/IndexService';
 import { toCSV, type CsvRow } from '../utils/csv';
 import type { ZipEntry } from '../utils/zip';
-import type { ChangeReport } from './change';
 import type { StatusSnapshot } from './snapshot';
 
 const STATUS_COLUMNS = [
@@ -103,28 +102,35 @@ export function statusCsv(snapshot: StatusSnapshot, meta: MetaResponse | null): 
   });
 }
 
-export function changeCsv(report: ChangeReport, meta: MetaResponse | null): string {
-  const rows: CsvRow[] = report.rows.map((r) => ({
-    zone_id: r.zoneId,
-    zone_name: r.zoneName,
-    zone_type: r.zoneType,
-    index: report.index,
-    from_year: report.fromYear,
-    to_year: report.toYear,
-    from_mean: round(r.fromMean, 6),
-    to_mean: round(r.toMean, 6),
-    change: round(r.change, 6),
-    relative_change: round(r.relativeChange, 4),
-    from_recovery_vs_forest: round(r.fromForestRatio, 4),
-    to_recovery_vs_forest: round(r.toForestRatio, 4),
-    change_in_recovery_vs_forest: round(r.forestRatioChange, 4),
-    from_low_data_quality: r.fromLowQuality ? 'yes' : 'no',
-    to_low_data_quality: r.toLowQuality ? 'yes' : 'no',
-  }));
+/**
+ * The engine's own change statistics, exactly as section 4 prints them.
+ *
+ * All five published classes are written out, not the three the report
+ * collapses them to: the collapse is a reading aid for a printed page, and a
+ * data file should not throw away a distinction the engine made.
+ */
+export function changeStatsCsv(rows: ChangeStatRow[], meta: MetaResponse | null): string {
+  const classKeys = (meta?.change?.classes ?? []).map((c) => c.key);
+  const out: CsvRow[] = rows.map((r) => {
+    const row: CsvRow = {
+      zone_id: r.zoneId,
+      zone_type: r.zoneType,
+      index: r.index,
+      from_year: r.from,
+      to_year: r.to,
+      mean_delta: round(r.meanDelta, 6),
+      valid_pixels: r.validPixels,
+    };
+    for (const key of classKeys) {
+      row[`pct_${key}`] = round(r.classPct?.[key] ?? null, 2);
+    }
+    return row;
+  });
 
-  return toCSV(rows, {
+  return toCSV(out, {
     headerLines: headerLines(meta, [
-      `report: change, ${report.index}, ${report.fromYear} to ${report.toYear}`,
+      'report: change detection, per zone and interval',
+      'percentages are shares of each zone’s valid pixels, not of its area',
     ]),
   });
 }
@@ -173,7 +179,8 @@ export function scenesCsv(
 
 export interface PackageInput {
   snapshot?: StatusSnapshot;
-  change?: ChangeReport;
+  /** The engine's change statistics for the intervals the report drew. */
+  changeRows?: ChangeStatRow[];
   scenes?: Array<{ id: string; date: string; cloudPct: number; sensor: string }>;
   meta: MetaResponse | null;
   /** The full series, so the package is self-contained. */
@@ -183,7 +190,7 @@ export interface PackageInput {
 /** Files that go into the downloadable .zip. */
 export function packageEntries(input: PackageInput): ZipEntry[] {
   const entries: ZipEntry[] = [];
-  const { snapshot, change, meta } = input;
+  const { snapshot, changeRows, meta } = input;
 
   if (snapshot) {
     entries.push({
@@ -202,11 +209,8 @@ export function packageEntries(input: PackageInput): ZipEntry[] {
     }
   }
 
-  if (change) {
-    entries.push({
-      name: `change_${change.fromYear}_${change.toYear}.csv`,
-      content: changeCsv(change, meta),
-    });
+  if (changeRows && changeRows.length > 0) {
+    entries.push({ name: 'change_classes.csv', content: changeStatsCsv(changeRows, meta) });
   }
 
   if (input.seriesCsv) {
@@ -222,7 +226,7 @@ export function packageEntries(input: PackageInput): ZipEntry[] {
 }
 
 function readmeText(input: PackageInput): string {
-  const { snapshot, change, meta } = input;
+  const { snapshot, changeRows, meta } = input;
   const suffix = STUDY.confirmed ? '' : '  [TO CONFIRM]';
   const lines = [
     'Kwale Ecological Recovery — data package',
@@ -243,9 +247,9 @@ function readmeText(input: PackageInput): string {
       '',
     );
   }
-  if (change) {
+  if (changeRows && changeRows.length > 0) {
     lines.push(
-      `change_${change.fromYear}_${change.toYear}.csv — per-zone change between the two years.`,
+      'change_classes.csv — per-zone mean delta and class shares for every published interval.',
       '',
     );
   }

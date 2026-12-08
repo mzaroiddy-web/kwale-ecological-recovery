@@ -53,6 +53,12 @@ export interface MapPageInput {
   generatedAt: string;
   dataVersion: string;
   compositePeriod: string;
+  /**
+   * "Page 7 of 14", printed in the bottom panel. The map page is a full sheet
+   * with no room for an HTML footer beside it, so its page number goes inside
+   * the SVG next to the credits it already carries.
+   */
+  pageLabel?: string;
 }
 
 function svgEl<K extends keyof SVGElementTagNameMap>(
@@ -735,6 +741,17 @@ export function createMapPage(input: MapPageInput): SVGSVGElement {
       fill: '#5F5F5A',
     }),
   );
+
+  if (input.pageLabel) {
+    svg.appendChild(
+      text(input.pageLabel, {
+        x: 8,
+        y: panelY - 8,
+        'font-size': 9,
+        fill: '#5F5F5A',
+      }),
+    );
+  }
 
   return svg;
 }

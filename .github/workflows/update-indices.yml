@@ -47,7 +47,15 @@ jobs:
           service_account: ${{ vars.SERVICE_ACCOUNT }}
 
       - name: Install Earth Engine client
-        run: python -m pip install --upgrade earthengine-api google-auth
+        # scipy supplies the Kruskal-Wallis, ANOVA and correlation statistics
+        # written to tests.json; pytest runs the engine's own logic tests below.
+        run: python -m pip install --upgrade earthengine-api google-auth scipy pytest
+
+      - name: Test the engine's logic
+        # Runs before the engine and before any write. The epoch windows and the
+        # change thresholds decide what the published layers mean, so a
+        # regression here must stop the refresh rather than publish bad data.
+        run: python -m pytest engine/tests -q
 
       - name: Run the engine
         env:

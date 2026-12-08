@@ -3,8 +3,9 @@
 Computes yearly dry-season NDVI/SAVI/LST composites from Landsat 5/7/8/9 Collection 2
 Level-2, annual CHIRPS v2.0 rainfall anomalies (vs. 1991-2020 climatology), zone
 statistics, scene lists and inferred rehabilitation years. Writes
-public/data/{stats,scenes,chirps,meta}.json and classified vector index layers to
-public/data/index_vectors/<INDEX>/<year>.geojson.
+public/data/{stats,scenes,chirps,change_stats,meta}.json, classified vector index
+layers to public/data/index_vectors/<INDEX>/<year>.geojson and classified change
+layers to public/data/change_vectors/<INDEX>/<from>_<to>.geojson.
 
 Geometries are read from the same public/data/*.geojson the front end uses, so the
 two cannot drift apart and no Earth Engine asset or staging bucket is required.
@@ -390,6 +391,233 @@ def write_vector_layer(landsat, land, region, context_geom, zones_geom, index, y
     }
 
 
+# ---------------------------------------------------------------------------
+# change detection
+# ---------------------------------------------------------------------------
+# Saved, never computed in the browser. A change layer is a difference between
+# two multi-year composites over the whole study area; doing that client-side
+# would mean shipping both epochs' rasters and differencing them per view.
+
+CHANGE_EPOCHS = (2000, 2005, 2010, 2015, 2020, 2025)
+# Iddy's thesis covers 2013-2026, which no pair of five-yearly epochs spans, so
+# it is carried as an explicit extra interval rather than by moving the epochs.
+CHANGE_EXTRA_INTERVALS = ((2013, 2026),)
+EPOCH_HALF_WIDTH = 1                       # 3-year window centred on the epoch
+CHANGE_DIR = "change_vectors"
+
+# (moderate, strong) thresholds. A single cloudy year can move a one-year NDVI
+# mean by more than 0.05, which is why an epoch is a 3-year median rather than a
+# single year: the thresholds are only meaningful against a composite that has
+# had a bad season averaged out of it.
+CHANGE_THRESHOLDS = {
+    "NDVI": (0.05, 0.15),
+    "SAVI": (0.05, 0.15),
+    "LST": (1.0, 3.0),                     # degrees Celsius
+}
+# For vegetation a rise is improvement. For land surface temperature it is the
+# opposite: warming is the degradation signal, so the sign is flipped before
+# classing and "loss" means warmer.
+CHANGE_INVERTED = {"NDVI": False, "SAVI": False, "LST": True}
+
+# Class order is fixed: 0 is the worst, 4 is the best, 2 is stable. The engine
+# writes the integer; the palette and labels travel in meta.json so the app and
+# the report cannot disagree with the data about what a class means.
+CHANGE_CLASSES = (
+    (0, "strong_loss", "Strong loss"),
+    (1, "loss", "Loss"),
+    (2, "stable", "Stable"),
+    (3, "gain", "Gain"),
+    (4, "strong_gain", "Strong gain"),
+)
+# Brown-white-green for vegetation; blue-white-red for temperature, with
+# warming red. Both are colour-blind safe diverging ramps.
+CHANGE_PALETTE_VEG = ["8C510A", "D8B365", "F5F5F5", "7FBC41", "276419"]
+CHANGE_PALETTE_LST = ["2166AC", "67A9CF", "F5F5F5", "EF8A62", "B2182B"]
+
+
+def epoch_window(epoch, years):
+    """The years averaged into one epoch: 3 centred on it, clipped to what exists.
+
+    Clipping matters at both ends. 2000 is the first year of the record, so its
+    window is 2000-2001; the newest epoch loses its forward year until that
+    season has closed.
+    """
+    available = set(years)
+    return [y for y in range(epoch - EPOCH_HALF_WIDTH, epoch + EPOCH_HALF_WIDTH + 1)
+            if y in available]
+
+
+def change_intervals(years):
+    """Consecutive epoch pairs plus the explicit extras, keeping only usable ones."""
+    usable = [e for e in CHANGE_EPOCHS if epoch_window(e, years)]
+    intervals = list(zip(usable, usable[1:]))
+    for a, b in CHANGE_EXTRA_INTERVALS:
+        if epoch_window(a, years) and epoch_window(b, years) and (a, b) not in intervals:
+            intervals.append((a, b))
+    return intervals
+
+
+def epoch_composite(landsat, land, region, epoch, years):
+    """Median across the annual composites in this epoch's window."""
+    window = epoch_window(epoch, years)
+    if not window:
+        return None, []
+    imgs = [composite(landsat, land, region, y).select(list(INDICES)) for y in window]
+    return ee.ImageCollection(imgs).median().toFloat(), window
+
+
+def classify_change(delta, index):
+    """Bin a delta image into the five change classes, keeping the delta's mask."""
+    moderate, strong = CHANGE_THRESHOLDS[index]
+    # After this flip, positive always means "better".
+    d = delta.multiply(-1) if CHANGE_INVERTED[index] else delta
+    classed = ee.Image(2)                                  # stable
+    classed = classed.where(d.lte(-moderate), 1)           # loss
+    classed = classed.where(d.lte(-strong), 0)             # strong loss
+    classed = classed.where(d.gte(moderate), 3)            # gain
+    classed = classed.where(d.gte(strong), 4)              # strong gain
+    return classed.updateMask(delta.mask()).toByte().rename("c")
+
+
+def change_class_of(delta, index):
+    """The scalar form of classify_change, for one delta value.
+
+    classify_change does the same thing to an Earth Engine image; both read the
+    same thresholds and the same inversion flag. This one exists so the class
+    boundaries can be unit-tested without Earth Engine, and so the rule can be
+    read in plain Python. A value exactly on a threshold falls into the more
+    severe class: |d| == 0.05 is loss or gain, not stable.
+    """
+    if delta is None:
+        return None
+    moderate, strong = CHANGE_THRESHOLDS[index]
+    d = -delta if CHANGE_INVERTED[index] else delta
+    if d <= -strong:
+        return 0                                           # strong loss
+    if d <= -moderate:
+        return 1                                           # loss
+    if d >= strong:
+        return 4                                           # strong gain
+    if d >= moderate:
+        return 3                                           # gain
+    return 2                                               # stable
+
+
+def change_palette(index):
+    return CHANGE_PALETTE_LST if index == "LST" else CHANGE_PALETTE_VEG
+
+
+def change_zone_stats(delta, classed, zones, index, y_from, y_to):
+    """Per-zone mean delta and the share of each zone's area in each class."""
+    img = delta.rename("delta").addBands(classed)
+    reducer = (ee.Reducer.mean().setOutputs(["delta"])
+               .combine(ee.Reducer.frequencyHistogram().setOutputs(["hist"]), "", True))
+    fc = img.reduceRegions(collection=zones, reducer=reducer,
+                           scale=ANALYSIS_SCALE, crs=CRS)
+    out = []
+    for f in fc.getInfo()["features"]:
+        p = f["properties"]
+        hist = p.get("c_hist") or {}
+        total = sum(hist.values())
+        shares = {}
+        for code, key, _label in CHANGE_CLASSES:
+            n = hist.get(str(code), 0.0)
+            shares[key] = round(100.0 * n / total, 2) if total else None
+        mean_delta = p.get("delta_mean")
+        out.append({
+            "zoneId": p["zone_id"],
+            "zoneType": p.get("type"),
+            "index": index,
+            "from": y_from,
+            "to": y_to,
+            "meanDelta": round(mean_delta, 6) if mean_delta is not None else None,
+            "validPixels": int(total),
+            "classPct": shares,
+        })
+    return out
+
+
+def write_change_layer(landsat, land, region, context_geom, zones_geom, zones,
+                       index, y_from, y_to, years):
+    """One GeoJSON per index-interval, vectorised exactly like the index layers."""
+    early, win_from = epoch_composite(landsat, land, region, y_from, years)
+    late, win_to = epoch_composite(landsat, land, region, y_to, years)
+    if early is None or late is None:
+        print(f"   {index} {y_from}->{y_to}: no imagery in one epoch - skipped")
+        return None
+
+    # Water is already masked: `land` paints the water bodies out of every
+    # annual composite, so the difference inherits that mask.
+    delta = late.select(index).subtract(early.select(index)).rename("delta")
+    classed = classify_change(delta, index)
+
+    context, context_scale = vector_features(classed, context_geom, CONTEXT_SCALE)
+    detail, detail_scale = vector_features(classed, zones_geom, ANALYSIS_SCALE)
+
+    payload = {
+        "type": "FeatureCollection",
+        "index": index, "from": y_from, "to": y_to,
+        "epochWindows": {str(y_from): win_from, str(y_to): win_to},
+        "contextScaleM": context_scale, "detailScaleM": detail_scale,
+        "features": context + detail,
+    }
+    path = os.path.join(OUT, CHANGE_DIR, index)
+    os.makedirs(path, exist_ok=True)
+    target = os.path.join(path, f"{y_from}_{y_to}.geojson")
+    with open(target, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, separators=(",", ":"))
+    size_kb = os.path.getsize(target) / 1024
+
+    stats = change_zone_stats(delta, classed, zones, index, y_from, y_to)
+    print(f"   {index} {y_from}->{y_to}: {len(context)} context + {len(detail)} zone "
+          f"polygons, {size_kb:.0f} KB")
+    return {
+        "index": index, "from": y_from, "to": y_to,
+        "polygons": len(context) + len(detail),
+        "contextScaleM": context_scale, "detailScaleM": detail_scale,
+        "sizeKb": round(size_kb, 1),
+        "epochWindows": {str(y_from): win_from, str(y_to): win_to},
+        "stats": stats,
+    }
+
+
+def existing_change_layers():
+    """Index-intervals already on disk, so an incremental run keeps the rest."""
+    found = {}
+    base = os.path.join(OUT, CHANGE_DIR)
+    if not os.path.isdir(base):
+        return found
+    for index in sorted(os.listdir(base)):
+        if index not in INDICES:
+            continue
+        folder = os.path.join(base, index)
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".geojson"):
+                found[f"{index}:{name[:-len('.geojson')]}"] = True
+    return found
+
+
+def change_targets(mode, years, end_year):
+    """Which index-intervals this run must rebuild.
+
+    A monthly run only touches intervals whose epochs actually moved. Only the
+    newest season's data is new, so an interval needs rebuilding when that year
+    falls inside either epoch's window -- or when its file is missing, which also
+    backfills a layer that an earlier run skipped.
+    """
+    on_disk = existing_change_layers()
+    targets = []
+    for y_from, y_to in change_intervals(years):
+        windows = set(epoch_window(y_from, years)) | set(epoch_window(y_to, years))
+        for index in INDICES:
+            key = f"{index}:{y_from}_{y_to}"
+            if mode == "full" or end_year in windows or key not in on_disk:
+                targets.append((index, y_from, y_to))
+    return targets
+
+
 def good_series(rows, zone_id, index):
     """Year/value pairs for one zone and index, good-quality observations only."""
     return sorted(
@@ -542,6 +770,35 @@ def main(mode):
     for idx, y in targets:
         layers.append(write_vector_layer(landsat, land, region, context_geom, zones_geom, idx, y))
 
+    # ---- change detection ----
+    ch_targets = change_targets(mode, years, end_year)
+    print(f"change layers ({mode}): {len(ch_targets)} layers")
+    change_layers = []
+    for index, y_from, y_to in ch_targets:
+        got = write_change_layer(landsat, land, region, context_geom, zones_geom,
+                                 zones, index, y_from, y_to, years)
+        if got:
+            change_layers.append(got)
+
+    # change_stats.json is merged, not replaced: an incremental run rebuilds only
+    # the intervals whose epochs moved, and the rest must survive untouched.
+    change_stats_path = os.path.join(OUT, "change_stats.json")
+    previous_change_rows = []
+    if os.path.isfile(change_stats_path):
+        try:
+            with open(change_stats_path, encoding="utf-8") as fh:
+                previous_change_rows = json.load(fh).get("rows", [])
+        except (OSError, json.JSONDecodeError):
+            previous_change_rows = []
+    rebuilt = {(l["index"], l["from"], l["to"]) for l in change_layers}
+    change_rows = [r for r in previous_change_rows
+                   if (r.get("index"), r.get("from"), r.get("to")) not in rebuilt]
+    for layer in change_layers:
+        change_rows.extend(layer["stats"])
+    change_rows.sort(key=lambda r: (r["index"], r["from"], r["to"], r["zoneId"]))
+
+    on_disk_change = sorted(existing_change_layers())
+
     available = sorted(existing_layers())
     available_set = set(available)
     merged_layers = {k: v for k, v in existing_meta_layers.items() if k in available_set}
@@ -607,6 +864,30 @@ def main(mode):
                      f"{ANALYSIS_SCALE} m, zone detail is cut at {ANALYSIS_SCALE} m and the "
                      f"surrounding study area at {CONTEXT_SCALE} m for file size."),
         },
+        "change": {
+            "urlTemplate": f"data/{CHANGE_DIR}/{{index}}/{{from}}_{{to}}.geojson",
+            "epochs": list(CHANGE_EPOCHS),
+            "epochHalfWidth": EPOCH_HALF_WIDTH,
+            "epochWindows": {str(e): epoch_window(e, years) for e in CHANGE_EPOCHS},
+            "intervals": [{"from": a, "to": b} for a, b in change_intervals(years)],
+            "extraIntervals": [{"from": a, "to": b} for a, b in CHANGE_EXTRA_INTERVALS],
+            "available": on_disk_change,
+            "thresholds": {k: {"moderate": v[0], "strong": v[1]}
+                           for k, v in CHANGE_THRESHOLDS.items()},
+            "inverted": dict(CHANGE_INVERTED),
+            "classes": [
+                {"c": code, "key": key, "label": label}
+                for code, key, label in CHANGE_CLASSES
+            ],
+            "palettes": {
+                idx: ["#" + c for c in change_palette(idx)] for idx in INDICES
+            },
+            "statsFile": "data/change_stats.json",
+            "note": ("Each epoch is the median of the dry-season composites of the three "
+                     "years centred on it, clipped to the years on record. Classes are "
+                     "cut at the moderate and strong thresholds above; for LST the sign "
+                     "is flipped first, so warming is reported as loss."),
+        },
         "rehabYearInferred": inferred,
         "rehabRule": (f"First year after a zone's NDVI minimum whose value stays at least "
                       f"{REHAB_RISE} above that minimum for {REHAB_SUSTAIN} consecutive "
@@ -627,14 +908,22 @@ def main(mode):
         ("stats", {"rows": rows}),
         ("scenes", scenes),
         ("chirps", {"baselineYears": list(CHIRPS_CLIM_YEARS), "rows": chirps_series}),
+        ("change_stats", {
+            "classes": [{"c": c, "key": k, "label": l} for c, k, l in CHANGE_CLASSES],
+            "thresholds": {k: {"moderate": v[0], "strong": v[1]}
+                           for k, v in CHANGE_THRESHOLDS.items()},
+            "rows": change_rows,
+        }),
         ("meta", meta),
     ):
         with open(f"{OUT}/{name}.json", "w", encoding="utf-8") as fh:
             json.dump(obj, fh, indent=1)
 
-    print(f"{len(rows)} stat rows, {len(chirps_series)} CHIRPS years, "
+    print(f"{len(rows)} stat rows, {len(chirps_series)} CHIRPS seasons, "
           f"{sum(len(v) for v in scenes.values())} scenes, "
-          f"{len(layers)} vector layers written; inferred rehab years: {inferred}")
+          f"{len(layers)} index layers, {len(change_layers)} change layers "
+          f"({len(change_rows)} change stat rows) written; "
+          f"inferred rehab years: {inferred}")
 
 
 if __name__ == "__main__":

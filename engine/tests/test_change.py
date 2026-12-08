@@ -1,0 +1,134 @@
+"""Tests for the engine's pure logic: epoch windows and change classing.
+
+These need no Earth Engine call. They pin the numbers the published change
+layers are cut at, so a threshold cannot be edited without a test saying so.
+
+Run:  python -m pytest engine/tests -q
+"""
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import update_indices as u  # noqa: E402
+
+YEARS = list(range(2000, 2027))
+
+
+class TestEpochWindow:
+    def test_centres_three_years_on_the_epoch(self):
+        assert u.epoch_window(2015, YEARS) == [2014, 2015, 2016]
+        assert u.epoch_window(2010, YEARS) == [2009, 2010, 2011]
+
+    def test_clips_at_the_start_of_the_record(self):
+        # 1999 does not exist, so the first epoch averages two years, not three.
+        assert u.epoch_window(2000, YEARS) == [2000, 2001]
+
+    def test_clips_at_the_end_of_the_record(self):
+        # The forward year is missing until that season has closed.
+        assert u.epoch_window(2026, YEARS) == [2025, 2026]
+        assert u.epoch_window(2026, list(range(2000, 2026))) == [2025]
+
+    def test_is_empty_when_no_year_is_in_range(self):
+        assert u.epoch_window(1995, YEARS) == []
+        assert u.epoch_window(2040, YEARS) == []
+
+    def test_ignores_gaps_rather_than_inventing_years(self):
+        sparse = [2014, 2016]
+        assert u.epoch_window(2015, sparse) == [2014, 2016]
+
+
+class TestChangeIntervals:
+    def test_pairs_consecutive_epochs_and_adds_the_thesis_period(self):
+        assert u.change_intervals(YEARS) == [
+            (2000, 2005), (2005, 2010), (2010, 2015),
+            (2015, 2020), (2020, 2025), (2013, 2026),
+        ]
+
+    def test_drops_epochs_with_no_imagery(self):
+        # Only 2000-2011 on record: 2015 onwards cannot be built, and neither
+        # can the 2013-2026 extra.
+        got = u.change_intervals(list(range(2000, 2012)))
+        assert got == [(2000, 2005), (2005, 2010)]
+
+    def test_never_duplicates_an_interval_already_present(self):
+        epochs = u.CHANGE_EPOCHS
+        intervals = u.change_intervals(YEARS)
+        assert len(intervals) == len(set(intervals))
+        assert len(intervals) == len(epochs) - 1 + len(u.CHANGE_EXTRA_INTERVALS)
+
+
+class TestChangeClassing:
+    @pytest.mark.parametrize("index", ["NDVI", "SAVI"])
+    @pytest.mark.parametrize("delta,expected", [
+        (-0.40, 0), (-0.15, 0),            # strong loss, boundary included
+        (-0.149, 1), (-0.05, 1),           # loss, boundary included
+        (-0.049, 2), (0.0, 2), (0.049, 2), # stable
+        (0.05, 3), (0.149, 3),             # gain
+        (0.15, 4), (0.40, 4),              # strong gain
+    ])
+    def test_vegetation_thresholds(self, index, delta, expected):
+        assert u.change_class_of(delta, index) == expected
+
+    @pytest.mark.parametrize("delta,expected", [
+        (-6.0, 4), (-3.0, 4),              # strong cooling is a strong gain
+        (-2.9, 3), (-1.0, 3),              # cooling is a gain
+        (-0.9, 2), (0.0, 2), (0.9, 2),     # stable
+        (1.0, 1), (2.9, 1),                # warming is a loss
+        (3.0, 0), (6.0, 0),                # strong warming is a strong loss
+    ])
+    def test_warming_counts_as_loss_for_lst(self, delta, expected):
+        assert u.change_class_of(delta, "LST") == expected
+
+    def test_lst_is_the_only_inverted_index(self):
+        assert u.CHANGE_INVERTED == {"NDVI": False, "SAVI": False, "LST": True}
+
+    def test_thresholds_are_the_documented_ones(self):
+        assert u.CHANGE_THRESHOLDS["NDVI"] == (0.05, 0.15)
+        assert u.CHANGE_THRESHOLDS["SAVI"] == (0.05, 0.15)
+        assert u.CHANGE_THRESHOLDS["LST"] == (1.0, 3.0)
+
+    def test_passes_through_a_missing_delta(self):
+        assert u.change_class_of(None, "NDVI") is None
+
+    def test_declares_five_classes_worst_to_best(self):
+        codes = [c for c, _k, _l in u.CHANGE_CLASSES]
+        keys = [k for _c, k, _l in u.CHANGE_CLASSES]
+        assert codes == [0, 1, 2, 3, 4]
+        assert keys == ["strong_loss", "loss", "stable", "gain", "strong_gain"]
+
+    def test_every_index_has_a_five_colour_diverging_palette(self):
+        for index in u.INDICES:
+            assert len(u.change_palette(index)) == 5
+        # Temperature gets the blue-red ramp, vegetation the brown-green one.
+        assert u.change_palette("LST") != u.change_palette("NDVI")
+
+
+class TestChangeTargets:
+    def test_full_mode_rebuilds_every_index_and_interval(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(u, "OUT", str(tmp_path))
+        targets = u.change_targets("full", YEARS, 2026)
+        assert len(targets) == len(u.change_intervals(YEARS)) * len(u.INDICES)
+
+    def test_incremental_rebuilds_only_intervals_touching_the_new_year(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(u, "OUT", str(tmp_path))
+        # Pre-create every layer, so nothing is rebuilt merely for being missing.
+        for index in u.INDICES:
+            folder = tmp_path / u.CHANGE_DIR / index
+            folder.mkdir(parents=True, exist_ok=True)
+            for a, b in u.change_intervals(YEARS):
+                (folder / f"{a}_{b}.geojson").write_text("{}", encoding="utf-8")
+
+        targets = u.change_targets("incremental", YEARS, 2026)
+        pairs = sorted({(a, b) for _i, a, b in targets})
+        # 2026 sits in the windows of epoch 2025 and epoch 2026 only.
+        assert pairs == [(2013, 2026), (2020, 2025)]
+
+    def test_incremental_backfills_a_missing_layer(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(u, "OUT", str(tmp_path))
+        targets = u.change_targets("incremental", YEARS, 2026)
+        # Nothing on disk, so every interval is a target even though only the
+        # newest epochs moved.
+        assert len(targets) == len(u.change_intervals(YEARS)) * len(u.INDICES)

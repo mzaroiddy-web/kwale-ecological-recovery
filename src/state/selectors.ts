@@ -13,6 +13,15 @@ import {
 import { LOW_QUALITY_THRESHOLD, MINING_START_YEAR } from '../config/app';
 import { ZONES, type ZoneConfig, type ZoneType } from '../config/zones';
 import { collapseClassPct } from '../services/change';
+import {
+  cohortSeriesFrom,
+  matrixCellsFrom,
+  netChangeRowsFrom,
+  type CohortPoint,
+  type MatrixCell,
+  type NetChangeRow,
+  type PatternInput,
+} from '../report/patterns';
 import type { StatRow } from '../services/IndexService';
 import { recoveryRatio } from '../utils/recovery';
 import { sensSlope } from '../utils/sens';
@@ -710,19 +719,22 @@ export function changeIsInverted(state: AppState): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Zone x year matrix, and net change across the period
+// Zone x year matrix, net change, and the cohort comparison
+//
+// The arithmetic lives in src/report/patterns.ts, because the report needs the
+// same numbers from a different source: the panel reads one index out of the
+// store, the report builds several at once from series it fetched itself.
+// These wrappers only supply the arguments.
 // ---------------------------------------------------------------------------
 
-export interface MatrixCell {
-  zoneId: string;
-  zoneName: string;
-  type: ZoneType;
-  year: number;
-  mean: number | null;
-  lowQuality: boolean;
-  /** True where the engine withheld the mean as computed from too few pixels. */
-  withheld: boolean;
-}
+export type {
+  CohortId,
+  CohortPoint,
+  MatrixCell,
+  NetChangeRow,
+  PatternZone,
+} from '../report/patterns';
+export { COHORT_COLOR, COHORT_LABEL, COHORT_ORDER } from '../report/patterns';
 
 /** Years inside the period filter, ascending. */
 export function periodYears(state: AppState): number[] {
@@ -730,189 +742,28 @@ export function periodYears(state: AppState): number[] {
   return state.years.filter((year) => year >= lo && year <= hi);
 }
 
-/**
- * Every zone-year in the period as one cell, including the missing ones.
- *
- * The gaps are the point: a matrix drawn only from the rows that exist would
- * show a zone with half its years absent as though it had been measured
- * throughout, and the blank cells are where the Central Dune thermal coverage
- * gap becomes visible at a glance.
- */
-export function matrixCells(state: AppState): MatrixCell[] {
-  const threshold = state.meta?.lowQualityThreshold ?? LOW_QUALITY_THRESHOLD;
-  const years = periodYears(state);
-  const rows = new Map(
-    chartableRows(state).map((row) => [`${row.zoneId}:${row.year}`, row]),
-  );
-
-  const cells: MatrixCell[] = [];
-  for (const zone of drawnZones(state)) {
-    for (const year of years) {
-      const row = rows.get(`${zone.id}:${year}`);
-      cells.push({
-        zoneId: zone.id,
-        zoneName: zone.name,
-        type: zone.type,
-        year,
-        mean: row?.mean ?? null,
-        lowQuality: isLowQuality(row, threshold),
-        // A row that exists with a null mean is a withheld value, not an
-        // unobserved year: the engine looked and declined to publish it.
-        withheld: row !== undefined && row.mean === null,
-      });
-    }
-  }
-  return cells;
-}
-
-export interface NetChangeRow {
-  zoneId: string;
-  zoneName: string;
-  color: string;
-  type: ZoneType;
-  firstYear: number;
-  lastYear: number;
-  firstMean: number;
-  lastMean: number;
-  /** lastMean - firstMean, in the index's own units and sign. */
-  net: number;
-  /** True where either endpoint came from a year flagged low quality. */
-  lowQuality: boolean;
-}
-
-/**
- * Net change per zone across the period: last good year minus first good year.
- *
- * Deliberately the endpoints of the period rather than a fitted slope. This
- * chart sits beside the matrix and has to answer the same question the matrix
- * is being read for -- "is it higher at the right-hand end than the left?" --
- * and a trend line would answer a different one. The Sen's slope table and the
- * forecast panel are where a rate belongs.
- *
- * Low-quality years are used only when a zone has nothing better: dropping
- * them outright would silently shorten one zone's window against another's.
- */
-export function netChangeRows(state: AppState): NetChangeRow[] {
-  const threshold = state.meta?.lowQualityThreshold ?? LOW_QUALITY_THRESHOLD;
-  const [lo, hi] = state.period;
-  const out: NetChangeRow[] = [];
-
-  for (const zone of drawnZones(state)) {
-    const rows = chartableRows(state)
-      .filter(
-        (row) =>
-          row.zoneId === zone.id &&
-          row.year >= lo &&
-          row.year <= hi &&
-          row.mean !== null,
-      )
-      .sort((a, b) => a.year - b.year);
-    if (rows.length < 2) continue;
-
-    const good = rows.filter((row) => !isLowQuality(row, threshold));
-    const usable = good.length >= 2 ? good : rows;
-    const first = usable[0];
-    const last = usable[usable.length - 1];
-    if (first.year === last.year) continue;
-
-    out.push({
-      zoneId: zone.id,
-      zoneName: zone.name,
-      color: zone.color,
-      type: zone.type,
-      firstYear: first.year,
-      lastYear: last.year,
-      firstMean: first.mean as number,
-      lastMean: last.mean as number,
-      net: (last.mean as number) - (first.mean as number),
-      lowQuality: good.length < 2,
-    });
-  }
-  return out;
-}
-
-// ---------------------------------------------------------------------------
-// Cohort comparison: rehabilitated dunes against forest and against the pit
-// ---------------------------------------------------------------------------
-
-/** The three groups the cohort chart compares, in drawing order. */
-export type CohortId = 'mined' | 'reference' | 'active_mine';
-
-export interface CohortPoint {
-  cohortId: CohortId;
-  label: string;
-  color: string;
-  year: number;
-  /** Unweighted mean across the group's zones; null where none reported. */
-  mean: number | null;
-  /** Spread across the group's zones, for the band. Null for a single zone. */
-  min: number | null;
-  max: number | null;
-  /** How many zones contributed. */
-  n: number;
-  lowQuality: boolean;
-}
-
-export const COHORT_LABEL: Record<CohortId, string> = {
-  mined: 'Rehabilitated dunes',
-  reference: 'Reference forests',
-  active_mine: 'Active mine pit',
-};
-
-/**
- * Deliberately not the zone colours: these are groups, not zones, and reusing
- * a member's colour would make the cohort line look like that one zone.
- */
-export const COHORT_COLOR: Record<CohortId, string> = {
-  mined: '#B45309',
-  reference: '#065F46',
-  active_mine: '#1A1A1A',
-};
-
-/**
- * One line per group: the rehabilitated dunes, the reference forests and the
- * active pit.
- *
- * The means are unweighted across zones rather than area-weighted. South Dune
- * is nine times Bumamani, so weighting by area would make the cohort line very
- * nearly South Dune's own line under a label that claims to describe four
- * blocks. Each block is one rehabilitation outcome and counts once.
- */
-export function cohortSeries(state: AppState): CohortPoint[] {
-  const threshold = state.meta?.lowQualityThreshold ?? LOW_QUALITY_THRESHOLD;
-  const zones = drawnZones(state);
-  const members: Record<CohortId, Set<string>> = {
-    mined: new Set(zones.filter((z) => z.type === 'mined').map((z) => z.id)),
-    reference: new Set(zones.filter((z) => z.type === 'reference').map((z) => z.id)),
-    active_mine: new Set(zones.filter((z) => z.type === 'active_mine').map((z) => z.id)),
+function patternInput(state: AppState): PatternInput {
+  return {
+    rows: chartableRows(state),
+    zones: drawnZones(state).map((z) => ({
+      id: z.id,
+      name: z.name,
+      type: z.type,
+      color: z.color,
+    })),
+    years: periodYears(state),
+    threshold: state.meta?.lowQualityThreshold ?? LOW_QUALITY_THRESHOLD,
   };
+}
 
-  const rows = chartableRows(state);
-  const out: CohortPoint[] = [];
+export function matrixCells(state: AppState): MatrixCell[] {
+  return matrixCellsFrom(patternInput(state));
+}
 
-  for (const cohortId of ['mined', 'reference', 'active_mine'] as CohortId[]) {
-    const ids = members[cohortId];
-    if (ids.size === 0) continue;
-    for (const year of periodYears(state)) {
-      const theseRows = rows.filter(
-        (row) => row.year === year && ids.has(row.zoneId) && row.mean !== null,
-      );
-      const values = theseRows.map((row) => row.mean as number);
-      out.push({
-        cohortId,
-        label: COHORT_LABEL[cohortId],
-        color: COHORT_COLOR[cohortId],
-        year,
-        mean:
-          values.length > 0
-            ? values.reduce((sum, v) => sum + v, 0) / values.length
-            : null,
-        min: values.length > 1 ? Math.min(...values) : null,
-        max: values.length > 1 ? Math.max(...values) : null,
-        n: values.length,
-        lowQuality: theseRows.some((row) => isLowQuality(row, threshold)),
-      });
-    }
-  }
-  return out;
+export function netChangeRows(state: AppState): NetChangeRow[] {
+  return netChangeRowsFrom(patternInput(state));
+}
+
+export function cohortSeries(state: AppState): CohortPoint[] {
+  return cohortSeriesFrom(patternInput(state));
 }

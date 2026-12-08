@@ -1,4 +1,4 @@
-name: Update indices
+name: Update Kwale indices
 
 # Monthly refresh of the Earth Engine derived data, plus manual runs.
 # Authentication is Workload Identity Federation: no service-account JSON key

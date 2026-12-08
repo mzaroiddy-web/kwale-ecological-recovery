@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  base: './',
+  base: '/kwale-ecological-recovery/',
   server: { port: 5173, open: false },
   build: { outDir: 'dist', sourcemap: true },
   test: {

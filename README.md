@@ -1,13 +1,13 @@
-# Kwale Dune Recovery Monitor
+# Kwale Ecological Recovery
 
 Vegetation recovery at the Base Titanium mineral sands mine, Kwale, Kenya: dry-season
 NDVI and SAVI from Landsat, compared between mined/rehabilitated dune blocks and
 natural reference forests, 2000 onwards.
 
-**Live site:** https://mzaroiddy-web.github.io/kwale-dune-recovery-monitor/
+**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery/
 
 - Analysis engine: Google Earth Engine, run monthly by GitHub Actions.
-- Front end: Vite + TypeScript + Leaflet, no UI framework, deployed to GitHub Pages.
+- Front end: Vite + TypeScript + MapLibre GL, no UI framework, deployed to GitHub Pages.
 - No server and no paid cloud services: the engine commits plain JSON, the site reads it.
 
 ---
@@ -28,7 +28,7 @@ engine/update_indices.py          Earth Engine: composites, zonal stats, scene l
    │  commits any change under public/data
    ▼
 .github/workflows/pages.yml               builds the Vite site, deploys to Pages
-   │  also triggered by workflow_run of "Update indices", because a push made with
+   │  also triggered by workflow_run of "Update Kwale indices", because a push made with
    │  GITHUB_TOKEN does not fire push workflows
    ▼
 src/  StaticIndexService reads those JSON files; one store drives map, figures, tables
@@ -73,7 +73,7 @@ front end.
 | Extra APIs enabled | `iam.googleapis.com`, `sts.googleapis.com`, `iamcredentials.googleapis.com` |
 | Workload Identity pool | `github` (global) |
 | OIDC provider | `kwale-repo`, issuer `https://token.actions.githubusercontent.com` |
-| Provider condition | `assertion.repository == 'mzaroiddy-web/kwale-dune-recovery-monitor'` |
+| Provider condition | `assertion.repository == 'mzaroiddy-web/kwale-ecological-recovery'` |
 | Impersonation | that repository holds `roles/iam.workloadIdentityUser` on the service account |
 
 No service-account key exists. GitHub mints a short-lived OIDC token, Google exchanges
@@ -85,7 +85,7 @@ Earth Engine assets live at `projects/environmental-audit-499215/assets/kwale`
 Code Editor inspection script. The scheduled engine does not read them: it reads the
 same `public/data/*.geojson` the front end uses, so the two cannot drift apart.
 
-### GitHub (`mzaroiddy-web/kwale-dune-recovery-monitor`)
+### GitHub (`mzaroiddy-web/kwale-ecological-recovery`)
 
 Repository variables (Settings → Secrets and variables → Actions → Variables).
 No secrets are needed:
@@ -105,9 +105,10 @@ Pages is enabled with **GitHub Actions** as the source, so `.github/workflows/pa
 builds and publishes the site. Every push to `main` redeploys, including the monthly
 data commit.
 
-Because a project site is served from the `/kwale-dune-recovery-monitor/` subpath,
-`vite.config.ts` sets `base: './'` and every fetch goes through `import.meta.env.BASE_URL`.
-Do not change that to `/` unless the site moves to its own domain.
+Because a project site is served from the `/kwale-ecological-recovery/` subpath,
+`vite.config.ts` sets `base: '/kwale-ecological-recovery/'` and every fetch goes through
+`import.meta.env.BASE_URL`. If the repository is ever renamed again, that `base` must be
+renamed with it; change it to `/` only if the site moves to its own domain.
 
 ---
 
@@ -147,7 +148,7 @@ C:\Program Files\GitHub CLI\gh.exe
 
 ### In CI
 
-Actions tab → **Update indices** → *Run workflow*, choosing `incremental` or `full`.
+Actions tab → **Update Kwale indices** → *Run workflow*, choosing `incremental` or `full`.
 Or, with the GitHub CLI:
 
 ```bash

@@ -9,3 +9,26 @@ npm-install.log
 engine_run.log
 ci_watch.log
 dev*.log
+
+# Credentials and secrets: never commit these.
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*-service-account*.json
+*service_account*.json
+gcp-*.json
+credentials.json
+client_secret*.json
+
+# Local database dumps and archives of working data.
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# Unrelated local projects that must not enter this repository.
+dunestore-hub/

@@ -1,16 +1,17 @@
 name: Deploy site
 
-# Builds the Vite front end and publishes it to GitHub Pages.
+# Builds the Vite front end from main and publishes it to GitHub Pages.
 #
-# The workflow_run trigger matters: when "Update indices" commits refreshed data
-# it pushes with GITHUB_TOKEN, and pushes made with that token do not fire push
-# workflows. Without this trigger the site would keep serving the previous data.
+# The workflow_run trigger matters: when "Update Kwale indices" commits refreshed
+# data it pushes with GITHUB_TOKEN, and pushes made with that token do not fire
+# push workflows. Without this trigger the site would keep serving the previous
+# data.
 
 on:
   push:
-    branches: [app]    # change to [main] once you merge app into main as default
+    branches: [main]
   workflow_run:
-    workflows: ["Update indices"]
+    workflows: ["Update Kwale indices"]
     types: [completed]
   workflow_dispatch:
 
@@ -25,6 +26,7 @@ concurrency:
 
 jobs:
   build:
+    # On workflow_run, only publish when the data refresh actually succeeded.
     if: >-
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
@@ -32,9 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # On workflow_run the default ref is the pre-refresh commit; check out
-          # the branch head where "Update indices" just pushed.
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
+          # Always build main. On workflow_run the default ref would be the
+          # pre-refresh commit, so name the branch explicitly.
+          ref: main
 
       - uses: actions/setup-node@v4
         with:

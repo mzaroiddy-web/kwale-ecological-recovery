@@ -3,7 +3,7 @@
 Computes yearly dry-season NDVI/SAVI/LST composites from Landsat 5/7/8/9 Collection 2
 Level-2, annual CHIRPS v2.0 rainfall anomalies (vs. 1991-2020 climatology), zone
 statistics, scene lists and inferred rehabilitation years. Writes
-public/data/{stats,scenes,chirps,change_stats,tests,meta}.json, classified vector index
+public/data/{stats,scenes,chirps,change_stats,tests,validation,meta}.json, classified vector index
 layers to public/data/index_vectors/<INDEX>/<year>.geojson and classified change
 layers to public/data/change_vectors/<INDEX>/<from>_<to>.geojson.
 
@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ee
 
 import stats_tests
+import validation
 
 OUT = "public/data"
 GEO = OUT                                  # zone/water/study-area GeoJSON live here
@@ -393,6 +394,83 @@ def write_vector_layer(landsat, land, region, context_geom, zones_geom, index, y
         "contextScaleM": context_scale, "detailScaleM": detail_scale,
         "sizeKb": round(size_kb, 1),
     }
+
+
+# ---------------------------------------------------------------------------
+# Sentinel-2: an independent check on the Landsat series
+# ---------------------------------------------------------------------------
+# Same January-March season, same zones, same reducer, but a different
+# instrument at 10 m. Only NDVI and SAVI: Sentinel-2 carries no thermal band,
+# so LST has no Sentinel-2 counterpart to compare against.
+
+S2_COLLECTION = "COPERNICUS/S2_SR_HARMONIZED"
+S2_SCALE = 10
+S2_INDICES = ("NDVI", "SAVI")
+S2_MAX_CLOUD = 60                          # scene-level, mirroring MAX_SCENE_CLOUD
+# Scene Classification Layer codes to drop: no data, saturated, cloud shadow,
+# cloud medium and high probability, thin cirrus, snow. Vegetation, bare soil,
+# water and unclassified are kept, exactly as the Landsat QA_PIXEL mask keeps
+# everything that is not cloud or fill.
+S2_SCL_DROP = (0, 1, 3, 8, 9, 10, 11)
+
+
+def s2_mask(img):
+    scl = img.select("SCL")
+    keep = ee.Image(1)
+    for code in S2_SCL_DROP:
+        keep = keep.And(scl.neq(code))
+    sr = img.select(["B4", "B8"]).multiply(0.0001).updateMask(keep)
+    red = sr.select("B4").rename("red")
+    nir = sr.select("B8").rename("nir")
+    valid = red.gte(0.0).And(red.lte(1.0)).And(nir.gte(0.0)).And(nir.lte(1.0))
+    red, nir = red.updateMask(valid), nir.updateMask(valid)
+    ndvi = nir.subtract(red).divide(nir.add(red)).rename("NDVI")
+    savi = (nir.subtract(red).multiply(1.5)
+            .divide(nir.add(red).add(0.5)).rename("SAVI"))
+    return ee.Image.cat(ndvi, savi).copyProperties(img, ["system:time_start"])
+
+
+def build_sentinel2(region):
+    return (ee.ImageCollection(S2_COLLECTION).filterBounds(region)
+            .filter(ee.Filter.calendarRange(SEASON[0], SEASON[1], "month"))
+            .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", S2_MAX_CLOUD))
+            .map(s2_mask))
+
+
+def fetch_s2_zone_means(s2, land, region, zones, years):
+    """Zone means per year from Sentinel-2, one request per year."""
+    out = []
+    usable = [y for y in years if y >= validation.S2_START_YEAR]
+    if not usable:
+        return out
+
+    for y in usable:
+        col = s2.filter(ee.Filter.calendarRange(y, y, "year"))
+        empty = (ee.Image.constant([0, 0]).rename(list(S2_INDICES))
+                 .updateMask(ee.Image(0)))
+        img = ee.Image(ee.Algorithms.If(
+            col.size().gt(0), col.select(list(S2_INDICES)).median(), empty))
+        # Same land mask and the same inward-buffered zones as Landsat, so the
+        # comparison is between sensors and not between footprints.
+        img = img.toFloat().updateMask(land).clip(region)
+        try:
+            fc = img.reduceRegions(collection=zones, reducer=ee.Reducer.mean(),
+                                   scale=S2_SCALE, crs=CRS).getInfo()
+        except ee.EEException as err:
+            print(f"   Sentinel-2 {y}: {str(err)[:70]} - skipped")
+            continue
+        n = 0
+        for f in fc["features"]:
+            p = f["properties"]
+            for index in S2_INDICES:
+                value = p.get(index)
+                if value is None:
+                    continue
+                out.append({"zoneId": p["zone_id"], "index": index,
+                            "year": y, "mean": round(value, 6)})
+                n += 1
+        print(f"   Sentinel-2 {y}: {n} zone-index means")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -803,6 +881,16 @@ def main(mode):
 
     on_disk_change = sorted(existing_change_layers())
 
+    # ---- Sentinel-2 cross-check ----
+    print(f"Sentinel-2 cross-check from {validation.S2_START_YEAR}")
+    s2 = build_sentinel2(region)
+    s2_rows = fetch_s2_zone_means(s2, land, region, zones, years)
+    validation_payload = validation.build_validation(
+        rows, s2_rows, S2_INDICES, sorted({r["zoneId"] for r in rows}), LOW_QUALITY)
+    for index in S2_INDICES:
+        ov = validation_payload["perIndex"][index]["overall"]
+        print(f"   {index}: n={ov['n']} r={ov['r']} RMSE={ov['rmse']} bias={ov['meanBias']}")
+
     # ---- statistical tests ----
     # Every analysed zone is compared, contrasts included: whether the active pit
     # differs from the rehabilitated blocks is one of the questions worth asking.
@@ -904,6 +992,14 @@ def main(mode):
                      "cut at the moderate and strong thresholds above; for LST the sign "
                      "is flipped first, so warming is reported as loss."),
         },
+        "validation": {
+            "file": "data/validation.json",
+            "sensor": S2_COLLECTION,
+            "startYear": validation.S2_START_YEAR,
+            "indices": list(S2_INDICES),
+            "scaleM": S2_SCALE,
+            "note": validation.NOTE,
+        },
         "tests": {
             "file": "data/tests.json",
             "caveat": stats_tests.CAVEAT,
@@ -930,6 +1026,7 @@ def main(mode):
         ("scenes", scenes),
         ("chirps", {"baselineYears": list(CHIRPS_CLIM_YEARS), "rows": chirps_series}),
         ("tests", tests_payload),
+        ("validation", validation_payload),
         ("change_stats", {
             "classes": [{"c": c, "key": k, "label": l} for c, k, l in CHANGE_CLASSES],
             "thresholds": {k: {"moderate": v[0], "strong": v[1]}

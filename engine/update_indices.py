@@ -3,7 +3,7 @@
 Computes yearly dry-season NDVI/SAVI/LST composites from Landsat 5/7/8/9 Collection 2
 Level-2, annual CHIRPS v2.0 rainfall anomalies (vs. 1991-2020 climatology), zone
 statistics, scene lists and inferred rehabilitation years. Writes
-public/data/{stats,scenes,chirps,change_stats,meta}.json, classified vector index
+public/data/{stats,scenes,chirps,change_stats,tests,meta}.json, classified vector index
 layers to public/data/index_vectors/<INDEX>/<year>.geojson and classified change
 layers to public/data/change_vectors/<INDEX>/<from>_<to>.geojson.
 
@@ -21,7 +21,11 @@ import os
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 import ee
+
+import stats_tests
 
 OUT = "public/data"
 GEO = OUT                                  # zone/water/study-area GeoJSON live here
@@ -799,6 +803,18 @@ def main(mode):
 
     on_disk_change = sorted(existing_change_layers())
 
+    # ---- statistical tests ----
+    # Every analysed zone is compared, contrasts included: whether the active pit
+    # differs from the rehabilitated blocks is one of the questions worth asking.
+    # The recovery measures still use mined zones only.
+    tested_zone_ids = sorted({r["zoneId"] for r in rows})
+    tests_payload = stats_tests.build_tests(rows, chirps_series, INDICES, tested_zone_ids)
+    kw_line = ", ".join(
+        f"{idx} H={tests_payload['perIndex'][idx]['kruskalWallis']['statistic']}"
+        f" p={tests_payload['perIndex'][idx]['kruskalWallis']['p']}"
+        for idx in INDICES if idx in tests_payload["perIndex"])
+    print(f"statistical tests: {kw_line}")
+
     available = sorted(existing_layers())
     available_set = set(available)
     merged_layers = {k: v for k, v in existing_meta_layers.items() if k in available_set}
@@ -888,6 +904,11 @@ def main(mode):
                      "cut at the moderate and strong thresholds above; for LST the sign "
                      "is flipped first, so warming is reported as loss."),
         },
+        "tests": {
+            "file": "data/tests.json",
+            "caveat": stats_tests.CAVEAT,
+            "alpha": stats_tests.ALPHA,
+        },
         "rehabYearInferred": inferred,
         "rehabRule": (f"First year after a zone's NDVI minimum whose value stays at least "
                       f"{REHAB_RISE} above that minimum for {REHAB_SUSTAIN} consecutive "
@@ -908,6 +929,7 @@ def main(mode):
         ("stats", {"rows": rows}),
         ("scenes", scenes),
         ("chirps", {"baselineYears": list(CHIRPS_CLIM_YEARS), "rows": chirps_series}),
+        ("tests", tests_payload),
         ("change_stats", {
             "classes": [{"c": c, "key": k, "label": l} for c, k, l in CHANGE_CLASSES],
             "thresholds": {k: {"moderate": v[0], "strong": v[1]}

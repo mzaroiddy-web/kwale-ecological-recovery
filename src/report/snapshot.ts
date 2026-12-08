@@ -29,6 +29,12 @@ export interface SnapshotZone {
 
 export type Phase =
   | 'reference'
+  /**
+   * The active pit and the tailings facility. Neither is recovering, so
+   * neither gets a rehabilitation phase, a baseline ratio or a recovery
+   * class: they are charted as contrasts and nothing more is claimed.
+   */
+  | 'contrast'
   | 'baseline-period'
   | 'disturbed'
   | 'rehabilitating'
@@ -129,6 +135,8 @@ function phaseLabelFor(phase: Phase, rehabYearNumber: number | null): string {
   switch (phase) {
     case 'reference':
       return 'Reference';
+    case 'contrast':
+      return 'Contrast (not under rehabilitation)';
     case 'baseline-period':
       return 'Pre-mining baseline period';
     case 'disturbed':
@@ -195,6 +203,11 @@ export function buildStatusSnapshot(input: SnapshotInput): StatusSnapshot {
     let phase: Phase;
     if (zone.type === 'reference') {
       phase = 'reference';
+    } else if (zone.type !== 'mined') {
+      // An active pit has not begun recovering and a tailings facility is
+      // engineered infrastructure. Falling through to the mined branches here
+      // would print "Rehabilitation: year 12" for ground still being worked.
+      phase = 'contrast';
     } else if (baselineYears && statusYear >= baselineYears[0] && statusYear <= baselineYears[1]) {
       phase = 'baseline-period';
     } else if (rehabYear === null) {

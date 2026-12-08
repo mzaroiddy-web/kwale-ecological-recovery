@@ -47,27 +47,90 @@ export function recoveryClassLegend(): string {
 /** Fewer good-quality years than this and no trend test is reported. */
 export const MIN_YEARS_FOR_TREND = 4;
 
-export type ReportType = 'status' | 'change';
-
-export const REPORT_TYPES: Array<{ id: ReportType; label: string; summary: string }> = [
+/**
+ * The report's structure: eleven numbered sections after the cover.
+ *
+ * The numbering is part of the document, not a rendering detail, because the
+ * written study refers to sections by number. Turning a section off leaves the
+ * rest numbered as they are here rather than renumbering, so a reader quoting
+ * "section 7" means the same section in two reports built with different
+ * options selected.
+ */
+export const REPORT_SECTIONS = [
   {
-    id: 'status',
-    label: 'Recovery status at a point in time',
-    summary: 'Where each zone stood in one year, using only data up to that year.',
+    id: 'summary',
+    number: 1,
+    label: 'Executive summary',
+    default: true,
+    note: 'Generated from the data by fixed rules; no interpretation beyond what the numbers support.',
+  },
+  {
+    id: 'indicators',
+    number: 2,
+    label: 'Key indicators',
+    default: true,
+    note: 'One card per parameter: baseline, latest, forest benchmark, the gap to the active pit and the leading zone.',
+  },
+  {
+    id: 'trajectories',
+    number: 3,
+    label: 'Trajectories',
+    default: true,
+    note: 'Cohort and per-zone charts for each parameter.',
   },
   {
     id: 'change',
-    label: 'Change between two years',
-    summary: 'What changed between a baseline year and a later year.',
+    number: 4,
+    label: 'Change detection',
+    default: true,
+    note: 'A full map page per interval, plus the per-zone change table.',
   },
-];
-
-export const REPORT_SECTIONS = [
-  { id: 'summary', label: 'Status summary', default: true },
-  { id: 'table', label: 'Status table', default: true },
-  { id: 'figures', label: 'Figures', default: true },
-  { id: 'quality', label: 'Data quality', default: true },
-  { id: 'methods', label: 'Methods, limitations and sources', default: true },
+  {
+    id: 'matrices',
+    number: 5,
+    label: 'Zone × year matrices and net change',
+    default: true,
+  },
+  {
+    id: 'quality',
+    number: 6,
+    label: 'Accuracy and data quality',
+    default: true,
+    note: 'Scenes and valid-pixel share per year, and the Sentinel-2 cross-check.',
+  },
+  {
+    id: 'tests',
+    number: 7,
+    label: 'Statistical tests',
+    default: true,
+    note: 'The caveat about treating years as replicates is printed under every table.',
+  },
+  { id: 'rainfall', number: 8, label: 'Rainfall context', default: true },
+  {
+    id: 'limitations',
+    number: 9,
+    label: 'Limitations and recommendations',
+    default: true,
+    note: 'Prefilled and editable.',
+  },
+  {
+    id: 'outlook',
+    number: 10,
+    label: 'Outlook: trend extrapolation',
+    default: false,
+    note: 'Off by default. A straight line through past years is not a forecast of recovery.',
+  },
+  { id: 'conclusion', number: 11, label: 'Conclusion', default: true, note: 'Written by the author.' },
 ] as const;
 
 export type ReportSectionId = (typeof REPORT_SECTIONS)[number]['id'];
+
+export function reportSection(id: ReportSectionId) {
+  return REPORT_SECTIONS.find((s) => s.id === id)!;
+}
+
+/** "4 Change detection", as the heading prints it. */
+export function sectionHeading(id: ReportSectionId): string {
+  const section = reportSection(id);
+  return `${section.number} ${section.label}`;
+}

@@ -306,14 +306,153 @@
   padding: var(--space-1) var(--space-2);
 }
 
-.raster-controls {
-  /* Clear of the attribution control and the scale bar along the bottom edge. */
-  bottom: var(--space-6);
-  left: var(--space-2);
-  width: min(300px, calc(100% - 2 * var(--space-2)));
+/* ---- sliding legend ----------------------------------------------------- */
+
+/*
+ * The dock holds the panel and its tab side by side and slides as one piece,
+ * so the tab travels with the panel and stays clickable in both states.
+ *
+ * It is anchored to the TOP of the map and capped short of the bottom, which
+ * is what keeps the promise that the scale bar and the attribution are never
+ * covered: the dock cannot reach them, however tall the legend's content gets.
+ * The panel scrolls inside the cap instead.
+ */
+.legend-dock {
+  --legend-w: 300px;
+  --legend-bottom-reserve: 64px;
+
+  position: absolute;
+  z-index: 500;
+  top: var(--space-2);
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  max-height: calc(100% - var(--space-2) - var(--legend-bottom-reserve));
+  transform: translateX(calc(-1 * var(--legend-w)));
+  transition: transform 180ms ease;
+}
+
+.legend-dock[data-open='true'] {
+  transform: none;
+}
+
+.legend-panel {
+  width: var(--legend-w);
+  max-height: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  background: var(--surface);
+  border: var(--border);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+.legend-tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-2) 6px;
+  background: var(--surface);
+  border: var(--border);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.legend-tab-text {
+  /* Vertical on the edge tab: it reads as a page marker and costs ~24px of
+     map width rather than the ~70px a horizontal label would. */
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.04em;
+}
+
+.legend-tab-chevron {
+  writing-mode: vertical-rl;
+}
+
+.legend-sheet-handle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legend-dock,
+  .legend-panel {
+    transition: none;
+  }
+}
+
+/*
+ * Mobile: a bottom sheet.
+ *
+ * The sheet collapses to nothing rather than sliding off the bottom edge.
+ * Sliding was tried and was wrong: the panel sits directly under the tab, so
+ * whatever offset put the tab clear of the controls dragged the panel's top
+ * across the scale bar. A collapsed panel with no height cannot cover
+ * anything, which is the property that has to hold.
+ *
+ * The dock itself is lifted clear of the scale bar and the attribution strip,
+ * so with the sheet shut both stay readable.
+ */
+@media (max-width: 760px) {
+  .legend-dock {
+    top: auto;
+    /* Above the attribution strip, which on a narrow screen is a full-width
+       bar roughly 43px deep with the scale bar sitting inside it. */
+    bottom: 56px;
+    left: var(--space-2);
+    right: var(--space-2);
+    flex-direction: column-reverse;
+    align-items: stretch;
+    max-height: 70%;
+    transform: none;
+  }
+
+  .legend-panel {
+    width: auto;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    overflow: hidden;
+    border-left: var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: max-height 180ms ease, padding 180ms ease;
+  }
+
+  .legend-dock[data-open='true'] .legend-panel {
+    max-height: 60vh;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-width: 1px;
+    overflow-y: auto;
+  }
+
+  .legend-tab {
+    justify-content: center;
+    border-left: var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 6px var(--space-2);
+  }
+
+  .legend-tab-text,
+  .legend-tab-chevron {
+    writing-mode: horizontal-tb;
+  }
+
+  .legend-sheet-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 0 auto var(--space-1);
+    border-radius: 2px;
+    background: var(--border-color, #d8e2dc);
+  }
 }
 
 .opacity-row {

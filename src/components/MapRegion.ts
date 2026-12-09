@@ -18,8 +18,8 @@ import type { SurfaceState, TileState } from '../state/appState';
 import { zoneViews } from '../state/selectors';
 import { el } from '../ui/dom';
 import { InfoCard } from './InfoCard';
+import { createLegendPanel } from './LegendPanel';
 import { LAYOUT_CHANGE_EVENT } from './Onboarding';
-import { Legend } from './Legend';
 
 export function MapRegion(controller: AppController): HTMLElement {
   const pair = el('div', { class: 'map-pair' });
@@ -36,9 +36,9 @@ export function MapRegion(controller: AppController): HTMLElement {
   // ---- overlays ---------------------------------------------------------
   const status = statusOverlay(controller);
   const basemapToggle = basemapOverlay(controller);
-  const rasterControls = rasterOverlay(controller);
+  const legendPanel = createLegendPanel(controller);
   const infoCard = InfoCard(controller);
-  region.append(status.element, basemapToggle, rasterControls, infoCard);
+  region.append(status.element, basemapToggle, legendPanel.element, infoCard);
 
   // ---- maps -------------------------------------------------------------
   let geo: GeoBundle | null = null;
@@ -401,58 +401,4 @@ function basemapOverlay(controller: AppController): HTMLElement {
     { class: 'map-overlay basemap-toggle', role: 'group', 'aria-label': 'Basemap' },
     buttons.map((b) => b.button),
   );
-}
-
-/** Legend plus the surface opacity slider. */
-function rasterOverlay(controller: AppController): HTMLElement {
-  const slider = el('input', {
-    type: 'range',
-    min: '0',
-    max: '100',
-    step: '5',
-    value: String(Math.round(controller.state.rasterOpacity * 100)),
-    id: 'raster-opacity',
-    'aria-label': 'Index layer opacity',
-  }) as HTMLInputElement;
-
-  const value = el('span', {
-    class: 'opacity-value',
-    text: `${Math.round(controller.state.rasterOpacity * 100)} %`,
-  });
-
-  slider.addEventListener('input', () => controller.setRasterOpacity(Number(slider.value) / 100));
-
-  controller.store.watch(
-    (s) => s.rasterOpacity,
-    (opacity) => {
-      slider.value = String(Math.round(opacity * 100));
-      value.textContent = `${Math.round(opacity * 100)} %`;
-    },
-  );
-
-  const visible = el('input', {
-    type: 'checkbox',
-    id: 'surface-visible',
-  }) as HTMLInputElement;
-  visible.checked = controller.state.surfaceVisible;
-  visible.addEventListener('change', () => controller.setSurfaceVisible(visible.checked));
-
-  controller.store.watch(
-    (s) => s.surfaceVisible,
-    (on) => {
-      visible.checked = on;
-      slider.disabled = !on;
-    },
-  );
-  slider.disabled = !controller.state.surfaceVisible;
-
-  return el('div', { class: 'map-overlay raster-controls' }, [
-    el('label', { class: 'switch', for: 'surface-visible' }, [visible, 'Show index layer']),
-    Legend(controller),
-    el('div', { class: 'opacity-row' }, [
-      el('label', { class: 'hint', for: 'raster-opacity', text: 'Opacity' }),
-      slider,
-      value,
-    ]),
-  ]);
 }

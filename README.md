@@ -379,10 +379,25 @@ The UI labels an inference "rehab ≈ YEAR (inferred)" and the slope table marks
 so it can never be mistaken for a record. Documented dates from Base Titanium take
 precedence automatically: put them in `rehab_year`.
 
+### The map's legend
+
+The legend, the "Show index layer" switch and the opacity slider live in a panel that
+slides out from the left edge of the map. It is collapsed by default to a `Legend` tab;
+click the tab or press <kbd>L</kbd> to open it, and the choice is remembered per browser
+(`localStorage`, guarded — a private window simply forgets it). On a narrow screen it
+becomes a bottom sheet.
+
+Collapsed, it occupies only the tab, and the dock is height-capped clear of the scale bar
+and the attribution control so neither can ever be covered. That is a property worth
+stating because it used to be false: the old fixed box took a 300 × 140 bite out of every
+view and overlapped the credit line.
+
 ---
 ## Attributions
 
-- **CARTO Positron** basemap — © CARTO, data © OpenStreetMap contributors
+- **OpenFreeMap "positron"** basemap — OpenFreeMap © OpenMapTiles, data from OpenStreetMap.
+  A vector style (`https://tiles.openfreemap.org/styles/positron`), fetched at runtime and
+  merged beneath the app's own layers; no API key, and none is possible on a static site.
 - **Esri World Imagery** — © Esri (Maxar, Earthstar Geographics, and the GIS User Community)
 - **Landsat data: USGS, processed in Google Earth Engine**
 - Fonts: IBM Plex Sans / IBM Plex Mono (Google Fonts)

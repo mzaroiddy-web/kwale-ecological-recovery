@@ -22,7 +22,7 @@ import type {
 import type { ZoneView } from '../state/selectors';
 import {
   BASEMAPS,
-  basemapAttribution,
+  basemapCustomAttribution,
   rasterBasemaps,
   vectorBasemaps,
   type VectorBasemap,
@@ -319,20 +319,17 @@ export class MapView {
   /**
    * Rebuild the attribution control for the active basemap.
    *
-   * The credit is passed as customAttribution rather than set on the source,
-   * which is where it used to live and where it did not survive. A vector
-   * source declared by TileJSON `url` has its fields -- attribution included
-   * -- overwritten by whatever the TileJSON serves once it loads, and
-   * OpenFreeMap's serves none: the control went silently empty and the map
-   * carried no credit at all. customAttribution is ours and nothing can
-   * overwrite it. Source attributions still merge in, so the Earth Engine
-   * tile credit is unaffected.
+   * What goes in customAttribution depends on the basemap, and the difference
+   * is not cosmetic: a vector basemap's TileJSON supplies the provider's own
+   * credit and MapLibre prints it, so adding ours as well printed it twice.
+   * See basemapCustomAttribution. Source attributions still merge in, so the
+   * Earth Engine tile credit is unaffected either way.
    */
   private syncAttribution(): void {
     if (this.attributionControl) this.map.removeControl(this.attributionControl);
     this.attributionControl = new AttributionControl({
       compact: true,
-      customAttribution: basemapAttribution(this.basemapId),
+      customAttribution: basemapCustomAttribution(this.basemapId),
     });
     this.map.addControl(this.attributionControl, 'bottom-right');
   }
@@ -388,7 +385,13 @@ export class MapView {
       console.warn(`Basemap "${def.id}" could not be loaded from ${def.styleUrl}`, error);
       return;
     }
-    if (this.destroyed || !this.map.isStyleLoaded()) return;
+    if (this.destroyed) return;
+    // Deliberately not gated on isStyleLoaded(). It was, and that guard threw
+    // the whole basemap away: the fetch resolves a moment after the load
+    // event, isStyleLoaded() can still be false while tiles settle, and the
+    // merge returned having already claimed the id, so it never ran again.
+    // The symptom was a blank backdrop with the credit line still printed --
+    // the style document was the only request the browser ever made.
 
     const prefix = `bm-${def.id}-`;
 

@@ -336,7 +336,21 @@
   transform: none;
 }
 
+.legend-dock[data-open='true'] .legend-panel {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
 .legend-panel {
+  /*
+   * Hidden outright when collapsed, not merely slid aside. The dock is
+   * positioned against the map region, which does not clip its overflow, so a
+   * panel parked at a negative x stayed painted over the control rail beside
+   * the map. Delaying the switch by the length of the slide keeps it visible
+   * while it travels out, so the transition still reads as a slide.
+   */
+  visibility: hidden;
+  transition: visibility 0s linear 180ms;
   width: var(--legend-w);
   max-height: 100%;
   overflow-y: auto;
@@ -422,7 +436,7 @@
     overflow: hidden;
     border-left: var(--border);
     border-radius: var(--radius) var(--radius) 0 0;
-    transition: max-height 180ms ease, padding 180ms ease;
+    transition: max-height 180ms ease, padding 180ms ease, visibility 0s linear 180ms;
   }
 
   .legend-dock[data-open='true'] .legend-panel {

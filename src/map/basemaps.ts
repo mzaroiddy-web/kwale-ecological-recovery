@@ -63,9 +63,20 @@ export function basemapDefinition(id: BasemapId): BasemapDefinition {
   return BASEMAPS.find((b) => b.id === id) ?? BASEMAPS[0];
 }
 
-export function basemapAttribution(id: BasemapId): string {
+/**
+ * What the map must state itself, over and above what its sources state.
+ *
+ * A vector basemap's own TileJSON carries the provider's credit, and MapLibre
+ * prints it; repeating it here printed it twice, separated by a pipe, because
+ * the two strings differ in markup and so are not de-duplicated. The raster
+ * basemap has no such TileJSON, so its credit is ours to supply.
+ *
+ * The data credit is always ours: no source knows that these tiles are being
+ * shown under Landsat and CHIRPS derivatives.
+ */
+export function basemapCustomAttribution(id: BasemapId): string {
   const def = basemapDefinition(id);
-  return `${def.attribution} &middot; ${DATA_CREDIT}`;
+  return def.kind === 'vector' ? DATA_CREDIT : `${def.attribution} &middot; ${DATA_CREDIT}`;
 }
 
 export function rasterBasemaps(): RasterBasemap[] {

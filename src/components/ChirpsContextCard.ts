@@ -3,6 +3,7 @@
  * so vegetation (NDVI/SAVI) and thermal (LST) shifts can be read in climate context.
  */
 
+import { missingSeasonText, rainfallCardText } from '../content/rainfall';
 import type { AppController } from '../state/controller';
 import { el } from '../ui/dom';
 
@@ -38,25 +39,15 @@ export function ChirpsContextCard(controller: AppController): HTMLElement {
     }
 
     const row = chirpsRows.find((r) => r.year === year);
-    if (!row) {
-      valueEl.textContent = `${year}: N/A`;
-      metaEl.textContent = 'Completed-year CHIRPS record not yet available';
-      card.dataset.regime = 'neutral';
-      return;
-    }
+    const chirpsMeta = controller.state.meta?.chirps;
+    const text = row
+      ? rainfallCardText(row, chirpsBaselineYears)
+      : missingSeasonText(year, chirpsMeta?.latestCoveredDate, chirpsMeta?.version);
 
-    const sign = row.anomalyPct > 0 ? '+' : '';
-    // Name the window: the figure is an October-March season total, and a bare
-    // "mm" next to a year reads as a calendar-year total.
-    const season = row.seasonLabel ?? `Oct ${row.year - 1} – Mar ${row.year}`;
-    valueEl.textContent = `${row.rainfallMm.toFixed(0)} mm (${sign}${row.anomalyPct.toFixed(1)}%)`;
-    // The preliminary marker is not decoration: a near-real-time season total
-    // can be revised, and an unlabelled figure invites a conclusion that the
-    // next engine run may contradict.
-    const prelim = row.preliminary ? ' · preliminary, may be revised' : '';
-    metaEl.textContent = `${row.regime} · ${season} · vs. ${chirpsBaselineYears[0]}–${chirpsBaselineYears[1]} same season (${row.climMm.toFixed(0)} mm)${prelim}`;
-    card.dataset.preliminary = row.preliminary ? 'true' : 'false';
-    card.dataset.regime = row.anomalyPct >= 5 ? 'wet' : row.anomalyPct <= -5 ? 'dry' : 'neutral';
+    valueEl.textContent = text.value;
+    metaEl.textContent = text.meta;
+    card.dataset.preliminary = String(text.preliminary);
+    card.dataset.regime = text.regime;
   }
 
   controller.store.watch((s) => s.year, render);
@@ -64,6 +55,7 @@ export function ChirpsContextCard(controller: AppController): HTMLElement {
   controller.store.watch((s) => s.chirpsBaselineYears, render);
   controller.store.watch((s) => s.chirpsStatus, render);
   controller.store.watch((s) => s.chirpsError, render);
+  controller.store.watch((s) => s.meta, render);
   render();
 
   return card;

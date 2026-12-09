@@ -37,3 +37,6 @@ dunestore-hub/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Screenshots written by scripts/verify-ui.mjs
+.ui-shots/

@@ -379,6 +379,20 @@ The UI labels an inference "rehab ≈ YEAR (inferred)" and the slope table marks
 so it can never be mistaken for a record. Documented dates from Base Titanium take
 precedence automatically: put them in `rehab_year`.
 
+### Checking the rendered page
+
+```bash
+npm run build && npm run preview     # in one terminal
+npm run verify:ui                    # in another
+```
+
+`scripts/verify-ui.mjs` drives a real browser and asserts the things the unit
+suite structurally cannot: that the legend covers neither the scale bar nor the
+attribution in any state, that the light basemap requests OpenFreeMap tiles and
+no Esri ones, that the attribution control is not empty, and that the period
+presets, the subtitle and the Fig. 1 caption all show the range in `meta.json`.
+Every one of those has been false here at some point with the unit suite green.
+
 ### The map's legend
 
 The legend, the "Show index layer" switch and the opacity slider live in a panel that

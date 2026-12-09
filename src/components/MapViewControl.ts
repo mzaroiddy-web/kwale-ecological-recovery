@@ -123,6 +123,18 @@ export function MapViewControl(controller: AppController): HTMLElement {
 
   // ---- period filter ---------------------------------------------------
   const presetButtons: HTMLButtonElement[] = [];
+  /**
+   * What the drawn buttons were built from.
+   *
+   * The presets are rebuilt when this signature changes, not when the button
+   * COUNT changes. Counting was the bug: there are two presets before
+   * meta.json loads and two after, so the buttons were never rebuilt and kept
+   * the labels and ranges derived from the YEAR_START..YEAR_END fallback. The
+   * panel then read "Full record (2000-2025)" beside a To box showing 2026,
+   * and clicking the preset set the period to the stale range -- the handler
+   * closes over it -- so the filter actively dropped the newest season.
+   */
+  let presetSignature = '';
   const presetGroup = el('div', {
     class: 'segmented period-presets',
     role: 'group',
@@ -158,7 +170,9 @@ export function MapViewControl(controller: AppController): HTMLElement {
     const last = years[years.length - 1];
 
     const presets = periodPresets(years);
-    if (presetButtons.length !== presets.length) {
+    const signature = presets.map((p) => `${p.id}:${p.label}:${p.range[0]}-${p.range[1]}`).join('|');
+    if (signature !== presetSignature) {
+      presetSignature = signature;
       presetButtons.length = 0;
       replace(
         presetGroup,

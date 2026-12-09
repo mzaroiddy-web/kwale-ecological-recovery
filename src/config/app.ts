@@ -6,9 +6,30 @@
 
 export type DataSource = 'static' | 'mock' | 'api';
 
-/** First and last year of the fallback analysis range (overridden by meta.years when loaded). */
+/** Dry-season window used for compositing (1-based months, inclusive). */
+export const SEASON = { startMonth: 1, endMonth: 3 } as const;
+
+/** First year on record. Landsat 7 covers the whole study area from here. */
 export const YEAR_START = 2000;
-export const YEAR_END = 2025;
+
+/**
+ * Last year of the fallback range, derived from the clock rather than written
+ * down. meta.years replaces it the moment the engine's file loads, so this
+ * only governs the first paint -- but a literal here went stale and showed
+ * through: the period presets were built from it once and never rebuilt, so
+ * the filter offered "Full record (2000-2025)" months after 2026 was
+ * published. A year that advances by itself cannot drift from the data.
+ *
+ * The Jan-Mar season of year Y is only complete once March of Y has passed,
+ * so before April the newest season on offer is the previous year's.
+ */
+export function latestPlausibleSeason(now: Date = new Date()): number {
+  const year = now.getUTCFullYear();
+  // getUTCMonth is 0-based: 2 is March, so month > 2 means April or later.
+  return now.getUTCMonth() > SEASON.endMonth - 1 ? year : year - 1;
+}
+
+export const YEAR_END: number = Math.max(YEAR_START, latestPlausibleSeason());
 
 /** All analysis years, ascending. */
 export const YEARS: number[] = Array.from(
@@ -20,15 +41,20 @@ export const YEARS: number[] = Array.from(
 export const DEFAULT_YEAR = YEAR_END;
 
 /**
- * The period filter's full range, and the thesis window offered as a preset.
- *
- * The full range is stated rather than derived from YEARS so that the filter
- * keeps saying "the whole record" as seasons are added: a reader who has not
- * moved the filter should always be looking at everything there is.
+ * The period filter's full range: the whole record, whatever the record is.
+ * periodPresets clamps it to the years actually delivered, so a reader who
+ * has not moved the filter is always looking at everything there is.
  */
-export const PERIOD_FULL: readonly [number, number] = [2000, 2026];
+export const PERIOD_FULL: readonly [number, number] = [YEAR_START, YEAR_END];
 
-/** Iddy's study window, the period the written report covers. */
+/**
+ * Iddy's study window, the period the written report covers.
+ *
+ * Deliberately a fixed pair and not "2013 to the present": it names the window
+ * the thesis actually analysed, so it must not quietly widen as new seasons
+ * land. The preset's LABEL is still built from the clamped range, so it can
+ * never advertise a year the data does not have.
+ */
 export const THESIS_PERIOD: readonly [number, number] = [2013, 2026];
 
 export interface PeriodPreset {
@@ -71,9 +97,6 @@ export function defaultPeriod(years: readonly number[]): [number, number] {
   const presets = periodPresets(years);
   return presets[0]?.range ?? [PERIOD_FULL[0], PERIOD_FULL[1]];
 }
-
-/** Dry-season window used for compositing (1-based months, inclusive). */
-export const SEASON = { startMonth: 1, endMonth: 3 } as const;
 
 /** Assumed start of mining disturbance; used by the mock generator only. */
 export const MINING_START_YEAR = 2013;

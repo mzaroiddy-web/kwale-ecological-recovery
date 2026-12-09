@@ -11,6 +11,8 @@ import type { AppController } from '../state/controller';
 import type { TabId } from '../state/appState';
 import { hasSeenOnboarding, markOnboardingSeen } from '../onboarding/storage';
 import { createGuidedTour, type TourSnapshot } from './GuidedTour';
+import { THESIS_PERIOD } from '../config/app';
+import { welcomePages } from '../content/onboarding';
 import { createWelcomeDialog } from './WelcomeDialog';
 
 /** Fired when an overlay closes; MapRegion listens and re-measures. */
@@ -55,6 +57,12 @@ export function createOnboarding(controller: AppController): Onboarding {
   });
 
   const welcome = createWelcomeDialog({
+    pages: () =>
+      welcomePages({
+        years: controller.state.years,
+        baselineYears: controller.state.meta?.baseline?.years ?? null,
+        thesisPeriod: THESIS_PERIOD,
+      }),
     onTakeTour: () => {
       // Let the dialog finish hiding so the tour measures the real layout.
       requestAnimationFrame(() => tour.start());

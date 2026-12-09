@@ -22,13 +22,44 @@ export interface WelcomePage {
   bullets?: string[];
 }
 
-export const WELCOME_PAGES: WelcomePage[] = [
+/**
+ * What the welcome copy needs from the loaded data.
+ *
+ * The pages are built per call rather than declared once, because every year
+ * in them is a fact about the delivered record: a literal "2000 to today" or
+ * "(2000-2012)" is a caption that goes stale silently the first time the
+ * engine publishes a season the sentence does not know about.
+ */
+export interface WelcomeContext {
+  /** meta.years, ascending; empty before the engine's file has loaded. */
+  years: readonly number[];
+  /** meta.baseline.years, the pre-mining window, when the engine has one. */
+  baselineYears: readonly number[] | null;
+  /** The window the written study covers. */
+  thesisPeriod: readonly [number, number];
+}
+
+function span(range: readonly number[] | null | undefined): string | null {
+  if (!range?.length) return null;
+  const first = range[0];
+  const last = range[range.length - 1];
+  return first === last ? String(first) : `${first}–${last}`;
+}
+
+export function welcomePages(ctx: WelcomeContext): WelcomePage[] {
+  const record = span(ctx.years);
+  // "to today" only while the newest season really is the current one.
+  const recordPhrase = record ? `from ${record}` : 'since 2000';
+  const baseline = span(ctx.baselineYears);
+  const thesis = span(ctx.thesisPeriod);
+
+  return [
   {
     title: 'Kwale Ecological Recovery',
     paragraphs: [
       'This app tracks vegetation and thermal recovery on the mineral sands dunes mined by ' +
         'Base Titanium in Kwale County, Kenya. It compares the mined areas with two nearby ' +
-        'natural forests, using Landsat satellite imagery and CHIRPS rainfall records from 2000 to today.',
+        `natural forests, using Landsat satellite imagery and CHIRPS rainfall records ${recordPhrase}.`,
       `It supports a ${STUDY.institution} research study on post-mining ecological recovery, ` +
         `by ${STUDY.author}.`,
     ],
@@ -52,14 +83,16 @@ export const WELCOME_PAGES: WelcomePage[] = [
   {
     title: 'Two ways to look at the map',
     bullets: [
-      'Index: one year at a time, on the colour ramp in the legend.',
-      'Change: the difference between two multi-year epochs, e.g. 2013 → 2026. '
+      'Index: one year at a time, on the colour ramp in the legend. The legend starts '
+        + 'tucked away: open it with the Legend tab on the left edge of the map, or by '
+        + 'pressing L.',
+      `Change: the difference between two multi-year epochs, e.g. ${thesis ?? '2013–2026'}. `
         + 'Each end is the median of the three dry seasons centred on that year, so a single '
         + 'cloudy season cannot move it. Loss is brown, gain is green; for temperature, '
         + 'warming is the loss and is coloured red.',
       'The Period filter narrows every chart to a window of years. It opens on the whole '
-        + 'record, with 2013–2026 offered as a preset: that is the window the written '
-        + 'study covers.',
+        + `record, with ${thesis ?? 'the study window'} offered as a preset: that is the window `
+        + 'the written study covers.',
     ],
   },
   {
@@ -67,7 +100,8 @@ export const WELCOME_PAGES: WelcomePage[] = [
     bullets: [
       "Recovery vs forest: a mined zone's value divided by the forests' value in the same year. " +
         '1.0 means forest-level greenness (or forest-level temperature for LST).',
-      'Recovery vs own baseline: compared with the same zone before mining (2000–2012). The ' +
+      'Recovery vs own baseline: compared with the same zone before mining' +
+        `${baseline ? ` (${baseline})` : ''}. The ` +
         'dunes were not forest before mining, so this is often the fairer test.',
       "Rehabilitation years marked 'inferred' are estimated from the imagery, not from company " +
         'records.',
@@ -78,7 +112,8 @@ export const WELCOME_PAGES: WelcomePage[] = [
         'Base Titanium.',
     ],
   },
-];
+  ];
+}
 
 export const WELCOME_LABELS = {
   back: 'Back',

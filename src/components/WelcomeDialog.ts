@@ -6,11 +6,17 @@
  * maps behind it are never re-created.
  */
 
-import { WELCOME_LABELS, WELCOME_PAGES } from '../content/onboarding';
+import { WELCOME_LABELS, type WelcomePage } from '../content/onboarding';
 import { trapFocus, type FocusTrap } from '../ui/focusTrap';
 import { el, replace } from '../ui/dom';
 
 export interface WelcomeDialogOptions {
+  /**
+   * The pages to show, read afresh every time the dialog opens. A getter
+   * rather than an array: the copy quotes the delivered year range, and on a
+   * first visit the dialog is built before meta.json has arrived.
+   */
+  pages: () => WelcomePage[];
   /** Called when the visitor chooses to start the guided tour. */
   onTakeTour: () => void;
   /** Called whenever the dialog closes, for any reason. */
@@ -28,7 +34,7 @@ export interface WelcomeDialog {
 }
 
 export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialog {
-  const total = WELCOME_PAGES.length;
+  let pages: WelcomePage[] = options.pages();
   let page = 0;
   let open = false;
   let trap: FocusTrap | null = null;
@@ -81,7 +87,9 @@ export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialo
   // ---- rendering ---------------------------------------------------------
 
   function renderPage(): void {
-    const content = WELCOME_PAGES[page];
+    const total = pages.length;
+    const content = pages[page];
+    if (!content) return;
     title.textContent = content.title;
 
     const nodes: Node[] = [];
@@ -103,7 +111,7 @@ export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialo
 
     replace(
       dots,
-      WELCOME_PAGES.map((_, i) =>
+      pages.map((_, i) =>
         el('span', { class: `onb-dot${i === page ? ' is-current' : ''}` }),
       ),
     );
@@ -121,6 +129,7 @@ export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialo
   function openDialog(trigger?: HTMLElement | null): void {
     if (open) return;
     open = true;
+    pages = options.pages();
     page = 0;
     dontShow.checked = false;
     backdrop.hidden = false;
@@ -150,7 +159,7 @@ export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialo
   });
 
   nextButton.addEventListener('click', () => {
-    if (page < total - 1) {
+    if (page < pages.length - 1) {
       page += 1;
       renderPage();
     }
@@ -174,7 +183,7 @@ export function createWelcomeDialog(options: WelcomeDialogOptions): WelcomeDialo
       closeDialog('escape');
       return;
     }
-    if (event.key === 'ArrowRight' && page < total - 1) {
+    if (event.key === 'ArrowRight' && page < pages.length - 1) {
       page += 1;
       renderPage();
     } else if (event.key === 'ArrowLeft' && page > 0) {

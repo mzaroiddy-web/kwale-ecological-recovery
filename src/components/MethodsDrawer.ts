@@ -66,6 +66,12 @@ export function MethodsDrawer(controller: AppController): HTMLElement[] {
           ],
           ['Rainfall citation', meta?.chirps?.citation ?? CHIRPS_CITATION],
           ['Resolution', 'Landsat 30 m (surface reflectance & LST); CHIRPS ~5.5 km'],
+          [
+            'Basemap',
+            'OpenFreeMap "positron" vector style (OpenMapTiles, OpenStreetMap data); ' +
+              'Esri World Imagery for the imagery backdrop. Context only: no measurement ' +
+              'in this app is taken from either.',
+          ],
           ['Processing', 'Google Earth Engine, server-side; this front end only reads results'],
           ['Provenance', state.isSample ? 'SAMPLE DATA — synthetic values from the mock service' : state.sourceLabel],
         ]),

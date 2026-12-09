@@ -20,7 +20,13 @@ import type {
   TileState,
 } from '../state/appState';
 import type { ZoneView } from '../state/selectors';
-import { BASEMAPS, basemapAttribution } from './basemaps';
+import {
+  BASEMAPS,
+  basemapAttribution,
+  rasterBasemaps,
+  vectorBasemaps,
+  type VectorBasemap,
+} from './basemaps';
 import {
   buildSurfaceColorExpression,
   buildZoneFeatureCollection,
@@ -100,6 +106,9 @@ export class MapView {
   private readonly autoFit: boolean;
 
   private basemapId: BasemapId = 'light';
+  /** Layer ids merged in from each vector basemap's style, in draw order. */
+  private readonly vectorLayerIds = new Map<BasemapId, string[]>();
+  private attributionControl: AttributionControl | null = null;
   private rasterUrl: string | null = null;
   /** What is painted into src-surface right now; null when nothing is. */
   private surfaceKey: string | null = null;
@@ -141,13 +150,14 @@ export class MapView {
       { id: 'background', type: 'background', paint: { 'background-color': '#f4f4f0' } },
     ];
 
-    for (const def of BASEMAPS) {
+    // Raster basemaps are part of the initial style. Vector ones are whole
+    // style documents and are fetched and merged in once the map has loaded.
+    for (const def of rasterBasemaps()) {
       sources[`basemap-${def.id}`] = {
         type: 'raster',
         tiles: [def.url],
         tileSize: 256,
         maxzoom: def.maxZoom,
-        attribution: basemapAttribution(def.id),
       };
       layers.push({
         id: `basemap-${def.id}`,
@@ -234,7 +244,7 @@ export class MapView {
 
     this.map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     this.map.addControl(new ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
-    this.map.addControl(new AttributionControl({ compact: true }), 'bottom-right');
+    this.syncAttribution();
 
     this.hoverPopup = new Popup({
       closeButton: false,
@@ -257,6 +267,7 @@ export class MapView {
       }
 
       this.applyBasemap();
+      for (const def of vectorBasemaps()) void this.mergeVectorBasemap(def);
       if (this.latestGeo) this.applyGeo(this.latestGeo.bundle, this.latestGeo.zoneViews);
       if (this.latestTile) this.applyTile(this.latestTile);
       this.paintSurface();
@@ -305,18 +316,117 @@ export class MapView {
     this.labelEl.hidden = text === '';
   }
 
+  /**
+   * Rebuild the attribution control for the active basemap.
+   *
+   * The credit is passed as customAttribution rather than set on the source,
+   * which is where it used to live and where it did not survive. A vector
+   * source declared by TileJSON `url` has its fields -- attribution included
+   * -- overwritten by whatever the TileJSON serves once it loads, and
+   * OpenFreeMap's serves none: the control went silently empty and the map
+   * carried no credit at all. customAttribution is ours and nothing can
+   * overwrite it. Source attributions still merge in, so the Earth Engine
+   * tile credit is unaffected.
+   */
+  private syncAttribution(): void {
+    if (this.attributionControl) this.map.removeControl(this.attributionControl);
+    this.attributionControl = new AttributionControl({
+      compact: true,
+      customAttribution: basemapAttribution(this.basemapId),
+    });
+    this.map.addControl(this.attributionControl, 'bottom-right');
+  }
+
   private applyBasemap(): void {
+    this.syncAttribution();
     if (!this.styleReady) return;
     for (const def of BASEMAPS) {
-      const layerId = `basemap-${def.id}`;
-      if (this.map.getLayer(layerId)) {
-        this.map.setLayoutProperty(
-          layerId,
-          'visibility',
-          def.id === this.basemapId ? 'visible' : 'none',
-        );
+      const visibility = def.id === this.basemapId ? 'visible' : 'none';
+      const ids =
+        def.kind === 'vector'
+          ? this.vectorLayerIds.get(def.id) ?? []
+          : [`basemap-${def.id}`];
+      for (const layerId of ids) {
+        if (this.map.getLayer(layerId)) {
+          this.map.setLayoutProperty(layerId, 'visibility', visibility);
+        }
       }
     }
+  }
+
+  /**
+   * Fetch a vector basemap's style document and merge it into this map.
+   *
+   * Its sources and layers are re-keyed under a prefix so nothing can collide
+   * with this app's own ids, and its glyphs and sprite are adopted -- without
+   * them the symbol layers would have no font to render and every place name
+   * would silently vanish.
+   *
+   * Where each layer lands matters. Everything that is not a label goes BELOW
+   * the index surface, so the backdrop sits under the data. The labels go
+   * above the zone outlines, because the index surface is a near-opaque fill
+   * across the whole study area: left underneath it, every town name would be
+   * painted over, and a basemap whose labels cannot be read is just a texture.
+   *
+   * A failure here is deliberately not fatal. The style is a third-party file
+   * fetched at runtime; if it will not load, the map keeps its background
+   * colour, the zones and the index layer, and stays usable. Falling back to
+   * another provider's tiles instead would quietly reinstate the basemap this
+   * one replaced.
+   */
+  private async mergeVectorBasemap(def: VectorBasemap): Promise<void> {
+    if (this.vectorLayerIds.has(def.id)) return;
+    this.vectorLayerIds.set(def.id, []);
+
+    let style: StyleSpecification;
+    try {
+      const response = await fetch(def.styleUrl);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      style = (await response.json()) as StyleSpecification;
+    } catch (error) {
+      this.vectorLayerIds.delete(def.id);
+      console.warn(`Basemap "${def.id}" could not be loaded from ${def.styleUrl}`, error);
+      return;
+    }
+    if (this.destroyed || !this.map.isStyleLoaded()) return;
+
+    const prefix = `bm-${def.id}-`;
+
+    for (const [sourceId, source] of Object.entries(style.sources ?? {})) {
+      const id = `${prefix}${sourceId}`;
+      if (this.map.getSource(id)) continue;
+      this.map.addSource(id, source);
+    }
+
+    if (style.glyphs) this.map.setGlyphs(style.glyphs);
+    // A style may declare several sprite sheets; MapLibre's setSprite takes one
+    // URL, so the first is adopted and the rest are left behind -- a missing
+    // icon is a cosmetic loss, a thrown error would cost the whole basemap.
+    const sprite = Array.isArray(style.sprite) ? style.sprite[0]?.url : style.sprite;
+    if (sprite) this.map.setSprite(sprite);
+
+    const visibility = def.id === this.basemapId ? 'visible' : 'none';
+    const added: string[] = [];
+    const underData = this.map.getLayer('index-surface') ? 'index-surface' : undefined;
+
+    for (const layer of style.layers ?? []) {
+      const id = `${prefix}${layer.id}`;
+      if (this.map.getLayer(id)) continue;
+      const spec = { ...layer, id } as LayerSpecification;
+      if ('source' in spec && spec.source) {
+        (spec as { source: string }).source = `${prefix}${spec.source}`;
+      }
+      spec.layout = { ...(spec.layout ?? {}), visibility } as LayerSpecification['layout'];
+      try {
+        this.map.addLayer(spec, layer.type === 'symbol' ? undefined : underData);
+        added.push(id);
+      } catch (error) {
+        console.warn(`Basemap "${def.id}" layer ${layer.id} was skipped`, error);
+      }
+    }
+
+    this.vectorLayerIds.set(def.id, added);
+    this.applyBasemap();
   }
 
   setBasemap(id: BasemapId): void {

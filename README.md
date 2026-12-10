@@ -147,7 +147,7 @@ never rehabilitated.
 | Extra APIs enabled | `iam.googleapis.com`, `sts.googleapis.com`, `iamcredentials.googleapis.com` |
 | Workload Identity pool | `github` (global) |
 | OIDC provider | `kwale-repo`, issuer `https://token.actions.githubusercontent.com` |
-| Provider condition | `assertion.repository == 'mzaroiddy-web/kwale-ecological-recovery'` |
+| Provider condition | `assertion.repository == 'kwale-ecological-recovery_monitoring_tool'` |
 | Impersonation | that repository holds `roles/iam.workloadIdentityUser` on the service account |
 
 No service-account key exists. GitHub mints a short-lived OIDC token, Google exchanges

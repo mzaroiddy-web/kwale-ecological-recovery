@@ -29,9 +29,11 @@ builds, and the branch the data refresh commits to.
 
 ## Settings that must stay as they are
 
-**Settings → Pages → Source** must be **GitHub Actions**. If this is ever switched
-to "Deploy from a branch", the workflow's output is ignored and the site goes stale
-or disappears.
+**Settings → Pages → Source** must be **GitHub Actions**. If Pages has not been
+enabled for this repository yet, select **GitHub Actions** there to enable it; the
+deploy workflow cannot create the Pages site without repository-admin permission.
+If the source is switched to "Deploy from a branch", the workflow's output is ignored
+and the site goes stale or disappears.
 
 **Settings → Secrets and variables → Actions → Variables** must contain these three.
 They are variables, not secrets — their values are not sensitive:

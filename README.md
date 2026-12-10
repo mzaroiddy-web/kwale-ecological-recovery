@@ -175,9 +175,10 @@ workflow has a fallback.
 
 ### GitHub Pages
 
-Pages is enabled with **GitHub Actions** as the source, so `.github/workflows/pages.yml`
-builds and publishes the site. Every push to `main` redeploys, including the monthly
-data commit.
+Enable Pages once in **Settings → Pages** by selecting **GitHub Actions** as the source.
+Then `.github/workflows/pages.yml` builds and publishes the site on every push to `main`,
+including the monthly data commit. The deploy workflow cannot create the Pages site
+without repository-admin permission.
 
 Because a project site is served from the `/kwale-ecological-recovery_monitoring_tool/` subpath,
 `vite.config.ts` sets `base: '/kwale-ecological-recovery_monitoring_tool/'` and every fetch goes through

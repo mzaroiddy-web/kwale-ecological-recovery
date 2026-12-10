@@ -21,6 +21,48 @@
   gap: 18px;
 }
 
+/* ---- the way back out of a full-page view ------------------------------- */
+
+.view-exit {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.view-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.view-exit-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.view-exit-arrow {
+  /* Nudged up: the glyph sits low in most faces against a capital B. */
+  position: relative;
+  top: -1px;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.view-exit-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
 .forecast-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));

@@ -66,13 +66,21 @@ function mount(): void {
 
     if (open) {
       forecastPanel.render();
+      forecastPanel.el.querySelector<HTMLButtonElement>('[data-fc="back"]')?.focus();
     } else {
+      // Send focus back to the control that opened the view, or it lands on
+      // <body> and the next Tab starts from the top of the page again.
+      btn?.focus();
       requestAnimationFrame(() => {
         window.dispatchEvent(new CustomEvent(LAYOUT_CHANGE_EVENT));
         window.dispatchEvent(new Event('resize'));
       });
     }
   };
+
+  forecastPanel.el
+    .querySelector<HTMLButtonElement>('[data-fc="back"]')
+    ?.addEventListener('click', () => setForecastOpen(false));
 
   controller.store.watch((s) => s.index, syncBodyParam);
   syncBodyParam();

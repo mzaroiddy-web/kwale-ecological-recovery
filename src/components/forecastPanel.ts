@@ -59,7 +59,24 @@ export function createForecastPanel(controller: AppController): ForecastPanelHan
   el.className = 'forecast-panel view-hidden';
   el.setAttribute('aria-label', 'Recovery trend extrapolation');
 
+  /*
+   * The way out, stated on the page.
+   *
+   * Opening the forecast hides the rail, the map and the analysis panel, so
+   * the only things left were the header's Forecast button -- which still
+   * reads "Forecast", not "close" -- and the Escape key, which is not
+   * signposted anywhere. Readers got here and were stuck. The exit row is
+   * the first thing in the panel and the first thing in its tab order.
+   */
   el.innerHTML = `
+    <div class="view-exit">
+      <button type="button" class="view-exit-btn" data-fc="back">
+        <span class="view-exit-arrow" aria-hidden="true">&#8592;</span>
+        Back to the map
+      </button>
+      <h2 class="view-exit-title">Recovery trend extrapolation</h2>
+    </div>
+
     <p class="forecast-disclaimer" data-fc="disclaimer">
       <strong>${FORECAST_DISCLAIMER}.</strong>
       A single straight line is fitted by least squares to each zone's good-quality

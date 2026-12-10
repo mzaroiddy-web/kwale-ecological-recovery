@@ -11,6 +11,7 @@ import './styles/onboarding.css';
 import './styles/report.css';
 import './styles/forecast.css';
 import './styles/dashboard.css';
+import './styles/attached-theme.css';
 
 import { AnalysisPanel } from './components/AnalysisPanel';
 import { ControlRail } from './components/ControlRail';

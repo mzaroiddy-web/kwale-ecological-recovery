@@ -1,7 +1,7 @@
 # Handover — Kwale Ecological Recovery
 
-**Repository:** https://github.com/mzaroiddy-web/kwale-ecological-recovery
-**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery/
+**Repository:** https://github.com/mzaroiddy-web/kwale-ecological-recovery_monitoring_tool
+**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery_monitoring_tool/
 **Google Cloud project:** `environmental-audit-499215`
 
 Everything the project needs is in this repository and in that one Cloud project.
@@ -93,7 +93,7 @@ run that can add a new year is the one on 1 May.
 
 ## Checking the site is healthy
 
-1. Open https://mzaroiddy-web.github.io/kwale-ecological-recovery/
+1. Open https://mzaroiddy-web.github.io/kwale-ecological-recovery_monitoring_tool/
 2. The map should draw, and the **"Last updated"** date in the header should match
    `generatedAt` in `public/data/meta.json`.
 3. If the page loads but the map is blank, the data files are not being found —
@@ -103,11 +103,11 @@ run that can add a new year is the one on 1 May.
 
 ## The base path, and why it is fragile
 
-GitHub Pages serves this as a *project* site, under the `/kwale-ecological-recovery/`
+GitHub Pages serves this as a *project* site, under the `/kwale-ecological-recovery_monitoring_tool/`
 subpath rather than at the domain root. So `vite.config.ts` sets:
 
 ```ts
-base: '/kwale-ecological-recovery/'
+base: '/kwale-ecological-recovery_monitoring_tool/'
 ```
 
 Every data fetch in the app builds its URL from `import.meta.env.BASE_URL`, which

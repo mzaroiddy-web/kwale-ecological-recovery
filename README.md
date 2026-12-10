@@ -6,7 +6,7 @@ mined/rehabilitated dune blocks and natural reference forests, with the active m
 and the tailings facility carried as contrasts, 2000 onwards. CHIRPS season rainfall is
 published alongside as regional context.
 
-**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery/
+**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery_monitoring_tool/
 
 - Analysis engine: Google Earth Engine, run monthly by GitHub Actions.
 - Front end: Vite + TypeScript + MapLibre GL, no UI framework, deployed to GitHub Pages.
@@ -179,8 +179,8 @@ Pages is enabled with **GitHub Actions** as the source, so `.github/workflows/pa
 builds and publishes the site. Every push to `main` redeploys, including the monthly
 data commit.
 
-Because a project site is served from the `/kwale-ecological-recovery/` subpath,
-`vite.config.ts` sets `base: '/kwale-ecological-recovery/'` and every fetch goes through
+Because a project site is served from the `/kwale-ecological-recovery_monitoring_tool/` subpath,
+`vite.config.ts` sets `base: '/kwale-ecological-recovery_monitoring_tool/'` and every fetch goes through
 `import.meta.env.BASE_URL`. If the repository is ever renamed again, that `base` must be
 renamed with it; change it to `/` only if the site moves to its own domain.
 

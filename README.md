@@ -159,7 +159,7 @@ Earth Engine assets live at `projects/environmental-audit-499215/assets/kwale`
 Code Editor inspection script. The scheduled engine does not read them: it reads the
 same `public/data/*.geojson` the front end uses, so the two cannot drift apart.
 
-### GitHub (`mzaroiddy-web/kwale-ecological-recovery`)
+### GitHub (`mzaroiddy-web/kwale-ecological-recovery_monitoring_tool`)
 
 Repository variables (Settings → Secrets and variables → Actions → Variables).
 No secrets are needed:

@@ -181,6 +181,47 @@ check('the period box ends at the newest season', String(years.to) === String(ye
 check('the subtitle shows the delivered range', years.subtitle.includes(span));
 check('the Fig. 1 caption shows the delivered range', years.caption.includes(span));
 
+// ---- the control rail is actually reachable --------------------------------
+/*
+ * The collapsed legend dock is a 300px box parked at a negative x, which puts
+ * it straight over the rail. It had no pointer-events rule, so it ate every
+ * click there and SAVI, LST and CHIRPS were simply dead. Nothing in the unit
+ * suite can see that: it is a question about hit-testing in a laid-out page.
+ * So: ask the document what it would actually hand the click to, and then
+ * click for real.
+ */
+const rail = await page.evaluate(() => {
+  const group = document.querySelector('[aria-label="Ecological parameter"]');
+  if (!group) return null;
+  const buttons = [...group.querySelectorAll('button')];
+  return {
+    clipped: group.scrollWidth > group.clientWidth + 1,
+    width: `${group.scrollWidth} into ${group.clientWidth}`,
+    obscured: buttons
+      .filter((b) => {
+        const r = b.getBoundingClientRect();
+        return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== b;
+      })
+      .map((b) => b.dataset.index),
+  };
+});
+check('the parameter toggle is rendered', rail !== null);
+check('no parameter button is covered by another element', rail?.obscured.length === 0, `covered: ${rail?.obscured.join(', ')}`);
+check('the parameter toggle does not clip its buttons', rail?.clipped === false, rail?.width);
+
+for (const index of ['SAVI', 'LST', 'CHIRPS', 'NDVI']) {
+  const button = page.locator(`[aria-label="Ecological parameter"] button[data-index="${index}"]`);
+  let state = '';
+  try {
+    await button.click({ timeout: 3000 });
+    await page.waitForTimeout(900);
+    state = (await button.getAttribute('aria-checked')) ?? '';
+  } catch (error) {
+    state = `click refused: ${String(error).slice(0, 90)}`;
+  }
+  check(`${index} responds to a real click`, state === 'true', state);
+}
+
 check('no uncaught page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' / '));
 
 await browser.close();

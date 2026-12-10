@@ -69,12 +69,6 @@
 
 /* ---- segmented control -------------------------------------------------- */
 
-.segmented--grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-}
-
 .segmented {
   display: inline-flex;
   border: var(--border);
@@ -98,6 +92,33 @@
 
 .segmented button:focus-visible {
   outline-offset: -3px;
+}
+
+/*
+ * Two-up variant, for the four parameter names in the narrow control rail.
+ *
+ * Declared AFTER .segmented and with both classes in the selector. It used to
+ * sit above .segmented with a single class, which is the same specificity, so
+ * `display: inline-flex` won on source order and the grid never applied: the
+ * four buttons were laid out in one unwrapped 300px row inside a 253px box
+ * with `overflow: hidden`, which cut CHIRPS off entirely.
+ */
+.segmented.segmented--grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.segmented--grid button {
+  /* The columns share the rail's width; the 72px floor would force overflow. */
+  min-width: 0;
+}
+
+.segmented--grid button:nth-child(2n) {
+  border-right: 0;
+}
+
+.segmented--grid button:nth-child(-n + 2) {
+  border-bottom: var(--border);
 }
 
 /* ---- control rail blocks ------------------------------------------------ */
@@ -330,6 +351,22 @@
   max-height: calc(100% - var(--space-2) - var(--legend-bottom-reserve));
   transform: translateX(calc(-1 * var(--legend-w)));
   transition: transform 180ms ease;
+
+  /*
+   * The dock is a 300px-wide box parked at a negative x, and .map-region does
+   * not clip its overflow, so while collapsed it lies directly over the
+   * control rail beside the map. Hiding the panel was not enough: the dock
+   * itself stayed a live hit target and ate every click on the rail -- the
+   * parameter buttons looked dead. Only the panel and the tab take pointer
+   * events; the box around them is inert, so clicks fall through to whatever
+   * is underneath, rail or map.
+   */
+  pointer-events: none;
+}
+
+.legend-panel,
+.legend-tab {
+  pointer-events: auto;
 }
 
 .legend-dock[data-open='true'] {

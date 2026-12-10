@@ -1,0 +1,189 @@
+/* ---- full-page dashboards ------------------------------------------------ */
+
+.dash-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dash-tab {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.dash-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dash-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dash-subtitle {
+  margin: 0;
+  color: #5b6660;
+  font-size: 0.92rem;
+}
+
+.dash-intervals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-intervals:empty {
+  display: none;
+}
+
+.dash-interval-set button.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---- KPI row ------------------------------------------------------------- */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: 8px;
+}
+
+/*
+ * Tone is carried by the left edge, not by the number's own colour. A red
+ * figure reads as an error; a red edge reads as a direction of travel, which
+ * is what it is. It is also never the only signal: the detail line under each
+ * value says which way the number moved in words.
+ */
+.kpi--good { border-left-color: #2f7a4f; }
+.kpi--bad { border-left-color: #b4482f; }
+.kpi--neutral { border-left-color: var(--border); }
+
+.kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6660;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-detail {
+  font-size: 0.82rem;
+  color: #5b6660;
+}
+
+/* ---- charts and the written reading -------------------------------------- */
+
+.dash-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dash-figure {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.dash-reading {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.dash-reading-head {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6660;
+}
+
+.dash-insight {
+  margin: 0;
+  max-width: 78ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .dash-panel { padding: 14px; }
+  .kpi-value { font-size: 1.35rem; }
+}
+
+/* ---- the header's dashboard links ---------------------------------------- */
+
+.header-dash {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.header-dash-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5b6660;
+}
+
+.header-dash-link {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.header-dash-link:hover,
+.header-dash-link:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .header-dash-label { display: none; }
+}

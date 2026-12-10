@@ -1,7 +1,13 @@
 /**
- * Parameter toggle: NDVI | SAVI | LST | CHIRPS, as a segmented control.
- * Implemented with real buttons in a radiogroup so arrow keys and screen
- * readers behave as expected.
+ * Parameter toggle: NDVI | SAVI | LST, as a segmented control. Implemented
+ * with real buttons in a radiogroup so arrow keys and screen readers behave
+ * as expected.
+ *
+ * CHIRPS is deliberately not here. It is a single study-area rainfall series
+ * with no per-zone geometry and no map surface, so selecting it put the map
+ * into a state where the legend, the zone list and the compare control all
+ * had to special-case an index that could not be drawn. It lives on its own
+ * dashboard instead, where a rainfall series is what the page is for.
  */
 
 import type { IndexName } from '../services/IndexService';
@@ -12,7 +18,6 @@ const OPTIONS: { id: IndexName; label: string }[] = [
   { id: 'NDVI', label: 'NDVI' },
   { id: 'SAVI', label: 'SAVI' },
   { id: 'LST', label: 'LST (°C)' },
-  { id: 'CHIRPS', label: 'CHIRPS' },
 ];
 
 export function IndexToggle(controller: AppController): HTMLElement {
@@ -29,7 +34,7 @@ export function IndexToggle(controller: AppController): HTMLElement {
   const group = el(
     'div',
     {
-      class: 'segmented segmented--grid',
+      class: 'segmented segmented--fit',
       role: 'radiogroup',
       'aria-label': 'Ecological parameter',
     },

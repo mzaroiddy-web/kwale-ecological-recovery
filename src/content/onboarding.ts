@@ -93,6 +93,10 @@ export function welcomePages(ctx: WelcomeContext): WelcomePage[] {
       'The Period filter narrows every chart to a window of years. It opens on the whole '
         + `record, with ${thesis ?? 'the study window'} offered as a preset: that is the window `
         + 'the written study covers.',
+      'Dashboards, in the header, give each parameter a page of its own: the headline '
+        + 'numbers, the charts and a written reading of what they do and do not show. '
+        + 'Rainfall lives there rather than on the map, because CHIRPS is one series for '
+        + 'the whole study area and has no per-zone geometry to draw.',
     ],
   },
   {

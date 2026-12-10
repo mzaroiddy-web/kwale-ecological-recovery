@@ -33,7 +33,7 @@ const MODAL_INDICES: Array<{ id: IndexName; label: string }> = [
   { id: 'NDVI', label: 'NDVI' },
   { id: 'SAVI', label: 'SAVI' },
   { id: 'LST', label: 'LST' },
-  { id: 'CHIRPS', label: 'CHIRPS' },
+  // No CHIRPS: it is not selectable on the map either. See IndexToggle.
 ];
 
 let openModal: (() => void) | null = null;

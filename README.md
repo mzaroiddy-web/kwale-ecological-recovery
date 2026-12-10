@@ -393,6 +393,34 @@ no Esri ones, that the attribution control is not empty, and that the period
 presets, the subtitle and the Fig. 1 caption all show the range in `meta.json`.
 Every one of those has been false here at some point with the unit suite green.
 
+### Dashboards
+
+Each parameter has a page of its own at `#/dashboards/<id>`, for
+`ndvi`, `savi`, `lst`, `chirps` and `change`. They are hash routes because the site is
+served from a project subpath on GitHub Pages, where a real path would 404 on reload;
+the hash costs no server config and survives a refresh, a bookmark and a shared link.
+
+A dashboard owns no arithmetic. Every figure comes from `src/content/dashboards.ts`,
+which is pure and unit-tested against the published `public/data` files, and every chart
+is one the map page already draws — so a dashboard cannot quietly tell a different story
+from the tab it was opened from.
+
+Two of them are worth singling out:
+
+- **Change detection** is the one that is not a restatement of the Patterns tab. That tab
+  shows one epoch interval at a time, chosen by the map; here the six intervals are a
+  toggle and the KPIs, the chart and the written reading are all rebuilt under each one.
+- **CHIRPS** is here rather than on the map's parameter toggle. It is a single
+  study-area rainfall series with no per-zone geometry and no map surface, so selecting
+  it forced the legend, the zone list and the compare control to special-case an index
+  that could not be drawn. None of its tiles carry a good/bad colour either: a wet season
+  is not a success and a dry one is not a failure.
+
+Where a window opens before mining cleared the dunes — which the full record does, since
+it starts in 2000 and mining began in 2013 — the change tiles are shown without a verdict
+and the reading says why. The arithmetic is the same either way; what would be wrong is
+colouring the pit being dug as a failure of the rehabilitation.
+
 ### The map's legend
 
 The legend, the "Show index layer" switch and the opacity slider live in a panel that

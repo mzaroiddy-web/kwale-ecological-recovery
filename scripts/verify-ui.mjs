@@ -209,7 +209,7 @@ check('the parameter toggle is rendered', rail !== null);
 check('no parameter button is covered by another element', rail?.obscured.length === 0, `covered: ${rail?.obscured.join(', ')}`);
 check('the parameter toggle does not clip its buttons', rail?.clipped === false, rail?.width);
 
-for (const index of ['SAVI', 'LST', 'CHIRPS', 'NDVI']) {
+for (const index of ['SAVI', 'LST', 'NDVI']) {
   const button = page.locator(`[aria-label="Ecological parameter"] button[data-index="${index}"]`);
   let state = '';
   try {
@@ -221,6 +221,99 @@ for (const index of ['SAVI', 'LST', 'CHIRPS', 'NDVI']) {
   }
   check(`${index} responds to a real click`, state === 'true', state);
 }
+
+// ---- CHIRPS is off the map and on its own dashboard ------------------------
+const parameters = await page.evaluate(() =>
+  [...document.querySelectorAll('[aria-label="Ecological parameter"] button')].map(
+    (b) => b.dataset.index,
+  ),
+);
+check(
+  'the map toggle offers the three mappable indices only',
+  JSON.stringify(parameters) === JSON.stringify(['NDVI', 'SAVI', 'LST']),
+  parameters.join(', '),
+);
+
+// ---- the dashboards --------------------------------------------------------
+const DASHBOARDS = ['ndvi', 'savi', 'lst', 'chirps', 'change'];
+const links = await page.evaluate(() =>
+  [...document.querySelectorAll('.header-dash-link')].map((a) => a.dataset.dashLink),
+);
+check(
+  'every dashboard is reachable from the header',
+  DASHBOARDS.every((id) => links.includes(id)),
+  links.join(', '),
+);
+
+for (const id of DASHBOARDS) {
+  await page.goto(`${TARGET}#/dashboards/${id}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2200);
+  const view = await page.evaluate(() => {
+    const panel = document.getElementById('dashboardView');
+    const kpis = [...document.querySelectorAll('#dashboardView .kpi')];
+    return {
+      shown: Boolean(panel) && !panel.classList.contains('view-hidden'),
+      mapHidden: document.querySelector('.map-region')?.classList.contains('view-hidden'),
+      kpis: kpis.length,
+      values: kpis.map((k) => k.querySelector('.kpi-value')?.textContent ?? ''),
+      charts: document.querySelectorAll('#dashboardView .dash-figure svg').length,
+      insight: document.querySelector('.dash-insight')?.textContent ?? '',
+    };
+  });
+  check(`${id}: the dashboard replaces the map`, view.shown && view.mapHidden === true);
+  check(`${id}: it carries a full KPI row`, view.kpis === 4, `${view.kpis} tiles`);
+  check(
+    `${id}: no KPI reads NaN or undefined`,
+    view.values.every((v) => !/NaN|undefined|Infinity/.test(v)),
+    view.values.join(' | '),
+  );
+  check(`${id}: it draws at least one chart`, view.charts >= 1, `${view.charts} charts`);
+  check(`${id}: it says in words what the numbers mean`, view.insight.length > 120);
+}
+
+// The change dashboard's whole point: the intervals are a toggle, and the
+// reading is rebuilt under each one rather than restating the period.
+await page.goto(`${TARGET}#/dashboards/change`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(2400);
+const intervals = await page.evaluate(() =>
+  [...document.querySelectorAll('#dashboardView [data-interval]')].map((b) => b.dataset.interval),
+);
+check('the change dashboard offers more than one interval', intervals.length > 1, intervals.join(', '));
+check(
+  'the change dashboard lets the reader pick the parameter',
+  (await page.locator('[data-change-index]').count()) === 3,
+);
+
+const readingFor = async (interval) => {
+  await page.locator(`[data-interval="${interval}"]`).click();
+  await page.waitForTimeout(2000);
+  return page.evaluate(() => ({
+    caption: document.querySelector('#dashboardView .figure-caption')?.textContent ?? '',
+    insight: document.querySelector('.dash-insight')?.textContent ?? '',
+  }));
+};
+const first = await readingFor(intervals[0]);
+const last = await readingFor(intervals[intervals.length - 1]);
+const [fromA] = intervals[0].split('-');
+const [fromB] = intervals[intervals.length - 1].split('-');
+check('the chart follows the interval, not the period', first.caption.includes(fromA) && last.caption.includes(fromB), `${first.caption} / ${last.caption}`);
+check('the written reading is rebuilt per interval', first.insight !== last.insight);
+
+// ---- and the way back ------------------------------------------------------
+await page.locator('[data-dash="back"]').click();
+await page.waitForTimeout(1800);
+const home = await page.evaluate(() => {
+  const canvas = document.querySelector('.map-region canvas');
+  return {
+    hash: location.hash,
+    mapShown: !document.querySelector('.map-region')?.classList.contains('view-hidden'),
+    canvas: canvas ? canvas.clientWidth * canvas.clientHeight : 0,
+  };
+});
+check('"Back to the map" returns to the map', home.mapShown, home.hash);
+// MapLibre sizes to a container that was display:none, so this is the check
+// that it was told to resize on the way back rather than coming back 0x0.
+check('the map is resized on the way back, not left at 0x0', home.canvas > 100000, String(home.canvas));
 
 check('no uncaught page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' / '));
 

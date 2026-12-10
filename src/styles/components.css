@@ -95,30 +95,27 @@
 }
 
 /*
- * Two-up variant, for the four parameter names in the narrow control rail.
+ * Equal-width variant, for the parameter names in the narrow control rail.
  *
- * Declared AFTER .segmented and with both classes in the selector. It used to
- * sit above .segmented with a single class, which is the same specificity, so
- * `display: inline-flex` won on source order and the grid never applied: the
- * four buttons were laid out in one unwrapped 300px row inside a 253px box
- * with `overflow: hidden`, which cut CHIRPS off entirely.
+ * This began as a two-up grid for four names. CHIRPS then moved to its own
+ * dashboard, and three names in a 2x2 grid leave a hole, so the row is a flex
+ * line whose items share the width instead. The rule carries both classes and
+ * sits AFTER .segmented on purpose: as a single class above it, it had the
+ * same specificity and lost on source order, which is how the four buttons
+ * ended up in one unwrapped 300px row inside a 253px box with overflow
+ * hidden, clipping the last one off the page entirely.
  */
-.segmented.segmented--grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.segmented.segmented--fit {
+  display: flex;
 }
 
-.segmented--grid button {
-  /* The columns share the rail's width; the 72px floor would force overflow. */
+.segmented--fit button {
+  /* Share the rail's width; the 72px floor would force an overflow again. */
+  flex: 1 1 0;
   min-width: 0;
-}
-
-.segmented--grid button:nth-child(2n) {
-  border-right: 0;
-}
-
-.segmented--grid button:nth-child(-n + 2) {
-  border-bottom: var(--border);
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
 }
 
 /* ---- control rail blocks ------------------------------------------------ */
@@ -1315,7 +1312,7 @@
 }
 
 /*
- * Not .segmented--grid: the presets are full-width labels of their own length
+ * Not .segmented--fit: the presets are full-width labels of their own length
  * ("2013-2026 (thesis period)"), so they stack rather than share a row.
  */
 .period-presets {

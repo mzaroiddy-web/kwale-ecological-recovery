@@ -6,7 +6,8 @@ mined/rehabilitated dune blocks and natural reference forests, with the active m
 and the tailings facility carried as contrasts, 2000 onwards. CHIRPS season rainfall is
 published alongside as regional context.
 
-**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery/
+**Live site:** https://mzaroiddy-web.github.io/kwale-ecological-recovery_monitoring_tool
+/
 
 - Analysis engine: Google Earth Engine, run monthly by GitHub Actions.
 - Front end: Vite + TypeScript + MapLibre GL, no UI framework, deployed to GitHub Pages.
@@ -159,7 +160,8 @@ Earth Engine assets live at `projects/environmental-audit-499215/assets/kwale`
 Code Editor inspection script. The scheduled engine does not read them: it reads the
 same `public/data/*.geojson` the front end uses, so the two cannot drift apart.
 
-### GitHub (`mzaroiddy-web/kwale-ecological-recovery`)
+### GitHub (`kwale-ecological-recovery_monitoring_tool
+`)
 
 Repository variables (Settings → Secrets and variables → Actions → Variables).
 No secrets are needed:
